@@ -674,6 +674,14 @@ textarea{min-height:72px;resize:vertical}
 .btn.ghost{background:var(--brand-l);color:var(--brand-d);box-shadow:none}
 .btn.danger{background:var(--danger-bg);color:var(--danger);box-shadow:none}
 .btn.sm{padding:6px 12px;min-height:34px;font-size:.8rem;border-radius:10px}
+.cur-seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--surface-2);padding:4px;border-radius:12px;border:1.5px solid var(--line-s)}
+.cur-seg button{
+  appearance:none;border:0;background:transparent;color:var(--muted);
+  padding:8px 6px;border-radius:9px;font:inherit;font-size:.84rem;font-weight:700;cursor:pointer;
+  transition:all .15s ease;
+}
+.cur-seg button.active{background:var(--brand);color:#fff;box-shadow:0 2px 8px -2px rgba(27,59,111,.45)}
+.amt-hint{font-size:.76rem;font-weight:600;color:var(--brand-d);margin-top:4px;min-height:1.1em}
 
 /* ===== Budget Summary & Tables ===== */
 .rate-bar{
@@ -976,27 +984,27 @@ html[data-theme="dark"] .sum .box.hi{background:linear-gradient(145deg,rgba(138,
         <p class="muted" style="margin:4px 0 8px;font-size:.8rem">整理自 Notion「173 一起上網」官方 iPhone 圖文教學（已排好步驟 1→12 正序，離線也能點開放大看細節）。</p>
         <div class="guide-sec">① 出發前 1 鍵安裝（步驟 1–4）</div>
         <div class="guide-grid">
-          <div class="guide-card" data-zoom="esim-guide-01.jpg"><img src="esim-guide-01.jpg" alt="步驟 1：開啟啟用信" loading="lazy"><div class="guide-cap">1. 開啟 173 啟用信</div></div>
-          <div class="guide-card" data-zoom="esim-guide-02.jpg"><img src="esim-guide-02.jpg" alt="步驟 2：長按 QR 加入 eSIM" loading="lazy"><div class="guide-cap">2. 長按 QR 加入 eSIM</div></div>
-          <div class="guide-card" data-zoom="esim-guide-03.jpg"><img src="esim-guide-03.jpg" alt="步驟 3：繼續並選只限數據" loading="lazy"><div class="guide-cap">3. 點繼續選「只限數據」</div></div>
-          <div class="guide-card" data-zoom="esim-guide-04.jpg"><img src="esim-guide-04.jpg" alt="步驟 4：確認 eSIM 設定完成" loading="lazy"><div class="guide-cap">4. 確認 eSIM 設定完成</div></div>
+          <div class="guide-card" data-zoom="esim-guide-01.jpg?v=2"><img src="esim-guide-01.jpg?v=2" alt="步驟 1：開啟啟用信" loading="lazy"><div class="guide-cap">1. 開啟 173 啟用信</div></div>
+          <div class="guide-card" data-zoom="esim-guide-02.jpg?v=2"><img src="esim-guide-02.jpg?v=2" alt="步驟 2：長按 QR 加入 eSIM" loading="lazy"><div class="guide-cap">2. 長按 QR 加入 eSIM</div></div>
+          <div class="guide-card" data-zoom="esim-guide-03.jpg?v=2"><img src="esim-guide-03.jpg?v=2" alt="步驟 3：繼續並選只限數據" loading="lazy"><div class="guide-cap">3. 點繼續選「只限數據」</div></div>
+          <div class="guide-card" data-zoom="esim-guide-04.jpg?v=2"><img src="esim-guide-04.jpg?v=2" alt="步驟 4：確認 eSIM 設定完成" loading="lazy"><div class="guide-cap">4. 確認 eSIM 設定完成</div></div>
         </div>
         <div class="guide-sec">② 備用掃碼安裝（步驟 5–6）</div>
         <div class="guide-grid">
-          <div class="guide-card" data-zoom="esim-guide-05.jpg"><img src="esim-guide-05.jpg" alt="備用 1-2：加入 eSIM 使用行動條碼" loading="lazy"><div class="guide-cap">5. 行動服務→加入 eSIM</div></div>
-          <div class="guide-card" data-zoom="esim-guide-06.jpg"><img src="esim-guide-06.jpg" alt="備用 3-4：掃描 QR Code" loading="lazy"><div class="guide-cap">6. 掃描 QR 選只限數據</div></div>
+          <div class="guide-card" data-zoom="esim-guide-05.jpg?v=2"><img src="esim-guide-05.jpg?v=2" alt="備用 1-2：加入 eSIM 使用行動條碼" loading="lazy"><div class="guide-cap">5. 行動服務→加入 eSIM</div></div>
+          <div class="guide-card" data-zoom="esim-guide-06.jpg?v=2"><img src="esim-guide-06.jpg?v=2" alt="備用 3-4：掃描 QR Code" loading="lazy"><div class="guide-cap">6. 掃描 QR 選只限數據</div></div>
         </div>
         <div class="guide-sec">③ 抵達日本後開啟上網（步驟 7–10）</div>
         <div class="guide-grid">
-          <div class="guide-card" data-zoom="esim-guide-07.jpg"><img src="esim-guide-07.jpg" alt="啟用 1：設定→行動服務" loading="lazy"><div class="guide-cap">7. 落地進「行動服務」</div></div>
-          <div class="guide-card" data-zoom="esim-guide-08.jpg"><img src="esim-guide-08.jpg" alt="啟用 1-2：切換旅遊 eSIM" loading="lazy"><div class="guide-cap">8. 切換日本 eSIM 門號</div></div>
-          <div class="guide-card" data-zoom="esim-guide-09.jpg"><img src="esim-guide-09.jpg" alt="啟用 2：點選開啟此號碼" loading="lazy"><div class="guide-cap">9. 開啟此號碼</div></div>
-          <div class="guide-card" data-zoom="esim-guide-10.jpg"><img src="esim-guide-10.jpg" alt="啟用 3-4：開啟數據漫遊" loading="lazy"><div class="guide-cap">10. 開啟數據漫遊上網</div></div>
+          <div class="guide-card" data-zoom="esim-guide-07.jpg?v=2"><img src="esim-guide-07.jpg?v=2" alt="啟用 1：設定→行動服務" loading="lazy"><div class="guide-cap">7. 落地進「行動服務」</div></div>
+          <div class="guide-card" data-zoom="esim-guide-08.jpg?v=2"><img src="esim-guide-08.jpg?v=2" alt="啟用 1-2：切換旅遊 eSIM" loading="lazy"><div class="guide-cap">8. 切換日本 eSIM 門號</div></div>
+          <div class="guide-card" data-zoom="esim-guide-09.jpg?v=2"><img src="esim-guide-09.jpg?v=2" alt="啟用 2：點選開啟此號碼" loading="lazy"><div class="guide-cap">9. 開啟此號碼</div></div>
+          <div class="guide-card" data-zoom="esim-guide-10.jpg?v=2"><img src="esim-guide-10.jpg?v=2" alt="啟用 3-4：開啟數據漫遊" loading="lazy"><div class="guide-cap">10. 開啟數據漫遊上網</div></div>
         </div>
         <div class="guide-sec">④ 注意事項與回國刪除（步驟 11–12）</div>
         <div class="guide-grid">
-          <div class="guide-card" data-zoom="esim-guide-11.jpg"><img src="esim-guide-11.jpg" alt="注意事項與回國切回主要門號" loading="lazy"><div class="guide-cap">11. 注意事項＆切回原門號</div></div>
-          <div class="guide-card" data-zoom="esim-guide-12.jpg"><img src="esim-guide-12.jpg" alt="回國刪除使用完畢的 eSIM" loading="lazy"><div class="guide-cap">12. 回國刪除 eSIM</div></div>
+          <div class="guide-card" data-zoom="esim-guide-11.jpg?v=2"><img src="esim-guide-11.jpg?v=2" alt="注意事項與回國切回主要門號" loading="lazy"><div class="guide-cap">11. 注意事項＆切回原門號</div></div>
+          <div class="guide-card" data-zoom="esim-guide-12.jpg?v=2"><img src="esim-guide-12.jpg?v=2" alt="回國刪除使用完畢的 eSIM" loading="lazy"><div class="guide-cap">12. 回國刪除 eSIM</div></div>
         </div>
       </div>
     </details>
@@ -1113,8 +1121,15 @@ html[data-theme="dark"] .sum .box.hi{background:linear-gradient(145deg,rgba(138,
       <div><label for="eItem">項目</label><input id="eItem" required maxlength="60" placeholder="例：有鄰庵和牛丼"></div>
       <div><label for="eCat">分類</label><select id="eCat"><option>餐飲</option><option>交通</option><option>住宿</option><option>溫泉／門票</option><option>伴手禮</option><option>購物</option><option value="__custom">自行輸入…</option></select></div>
       <div id="eCatCustomWrap" hidden><label for="eCatCustom">自訂分類</label><input id="eCatCustom" maxlength="20"></div>
-      <div><label for="eAmt">金額</label><input id="eAmt" type="number" min="0" step="any" required inputmode="decimal" placeholder="0"></div>
-      <div><label for="eCur">幣別</label><select id="eCur"><option>JPY</option><option>TWD</option></select></div>
+      <div>
+        <label>幣別（一鍵切換）</label>
+        <div class="cur-seg" id="curSeg">
+          <button type="button" class="active" data-cur="JPY">💴 日幣 JPY</button>
+          <button type="button" data-cur="TWD">💵 台幣 TWD</button>
+        </div>
+        <input type="hidden" id="eCur" value="JPY">
+      </div>
+      <div><label for="eAmt">金額</label><input id="eAmt" type="number" min="0" step="any" required inputmode="decimal" placeholder="輸入日幣或台幣金額"><div class="amt-hint" id="amtHint"></div></div>
       <div><label for="ePayer">誰付款</label><select id="ePayer"></select></div>
       <div id="ePayerCustomWrap" hidden><label for="ePayerCustom">自訂付款人</label><input id="ePayerCustom" maxlength="20" placeholder="輸入付款人名稱"></div>
       <div><button class="btn" type="submit" id="eSubmit" style="width:100%">新增</button></div>
@@ -1316,7 +1331,7 @@ html[data-theme="dark"] .sum .box.hi{background:linear-gradient(145deg,rgba(138,
   <div class="iv-hint">雙指縮放・雙擊放大・放大後可拖曳檢視（最高 500%）</div>
 </dialog>
 <footer>資料來源：2027 關西廣域 9 日行程規劃。私人訂單編號與入境 QR 碼請登入雲端共編後存放。</footer>
-<script src="data.js?v=8"></script>
-<script src="app.js?v=8"></script>
+<script src="data.js?v=9"></script>
+<script src="app.js?v=9"></script>
 </body>
 </html>

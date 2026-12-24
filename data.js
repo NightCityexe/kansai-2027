@@ -2425,4 +2425,13 @@ const DAYS=[
 ];
 
 // === NOTION_GALLERY ===
+const SEED_EXP=[
+ {"id":"exp_f1","date":"行前","item":"台灣虎航去程機票（IT 212，含稅）","cat":"交通","amt":24198,"cur":"TWD","payer":"共同"},
+ {"id":"exp_f2","date":"行前","item":"台灣虎航回程機票（IT 211，含稅）","cat":"交通","amt":12168,"cur":"TWD","payer":"共同"},
+ {"id":"exp_jr","date":"行前","item":"JR 關西廣域周遊券（JR PASS）","cat":"交通","amt":10779,"cur":"TWD","payer":"共同"},
+ {"id":"exp_d1m","date":"01/21","item":"麥當勞","cat":"餐飲","amt":3270,"cur":"JPY","payer":"共同"},
+ {"id":"exp_d2l","date":"01/22","item":"早餐 Lawson","cat":"餐飲","amt":1082,"cur":"JPY","payer":"共同"},
+ {"id":"exp_d2s","date":"01/22","item":"早餐 7-11","cat":"餐飲","amt":1388,"cur":"JPY","payer":"共同"},
+ {"id":"exp_d9t","date":"01/29","item":"桃園機場 → 彰化火車站","cat":"交通","amt":600,"cur":"TWD","payer":"共同"}
+];
 const JR_GALLERY=[{"src": "img-a/n_005_4941ca55.jpg", "cap": "關西機場 JR 綠色窗口／售票機位置"}, {"src": "img-a/n_006_7de34c84.jpg", "cap": "JR 關西廣域周遊券使用範圍路線圖"}, {"src": "img-a/n_007_ff21cd75.jpg", "cap": "關西廣域鐵道路線對照圖"}, {"src": "img-c/n_218_4ccdd161.jpg", "cap": "JR 關西廣域周遊券可搭在來線特急一覽"}];

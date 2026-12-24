@@ -22,7 +22,8 @@ function seedItin(s,u){
  HOTELS.forEach(h=>{s.hotels[h.id]={id:h.id,ci:"",co:"",note:"",u}});
 }
 function seed(){
- const s={people:["旅伴 1","旅伴 2"],rate:"",exp:{},pack:{},itin:{},dayinfo:{},vjw:{},jr:{},hotels:{},esim:{},esimimg:{},passcodes:{},passes:{},migr2:1,migr3:1};
+ const s={people:["旅伴 1","旅伴 2"],rate:"",exp:{},pack:{},itin:{},dayinfo:{},vjw:{},jr:{},hotels:{},esim:{},esimimg:{},passcodes:{},passes:{},migr2:1,migr3:1,migr4:1};
+ if(typeof SEED_EXP!=="undefined")SEED_EXP.forEach(x=>{s.exp[x.id]={...x,u:0}});
  [
   ["護照（確認效期 6 個月以上）","證件票券"],
   ["機票資訊（虎航 IT212／IT211）","證件票券"],
@@ -77,6 +78,10 @@ if(!st.migr3){
   });
  });
  st.migr3=1;save();
+}
+if(!st.migr4){
+ if(typeof SEED_EXP!=="undefined")SEED_EXP.forEach(x=>{if(!st.exp[x.id])st.exp[x.id]={...x,u:0}});
+ st.migr4=1;save();
 }
 const live=k=>Object.values(st[k]).filter(x=>x&&!x.deleted);
 
@@ -636,13 +641,27 @@ if($("#peopleDlgForm"))$("#peopleDlgForm").addEventListener("submit",e=>{
 });
 
 /* ===== 記帳 ===== */
+function setCur(c){
+ $("#eCur").value=c;
+ document.querySelectorAll("#curSeg button").forEach(b=>b.classList.toggle("active",b.dataset.cur===c));
+ updateAmtHint();
+}
+function updateAmtHint(){
+ const el=$("#amtHint");if(!el)return;
+ const v=parseFloat($("#eAmt").value),c=$("#eCur").value,r=parseFloat(st.rate);
+ if(!isFinite(v)||v<=0){el.textContent="";return}
+ if(c==="TWD"){el.textContent=`台幣 NT$${Math.round(v).toLocaleString()} 直接入帳`;return}
+ el.textContent=isFinite(r)&&r>0?`約折台幣 NT$${Math.round(v*r).toLocaleString()}（1 JPY = ${r}）`:"填下方匯率可即時換算台幣";
+}
+document.querySelectorAll("#curSeg button").forEach(b=>b.addEventListener("click",()=>setCur(b.dataset.cur)));
+$("#eAmt").addEventListener("input",updateAmtHint);
 $("#eCat").addEventListener("change",()=>{$("#eCatCustomWrap").hidden=$("#eCat").value!=="__custom"});
 let editExp=null;
 $("#expForm").addEventListener("submit",e=>{e.preventDefault();const amt=parseFloat($("#eAmt").value),item=$("#eItem").value.trim();let cat=$("#eCat").value;if(cat==="__custom")cat=$("#eCatCustom").value.trim();let payer=$("#ePayer").value;if(payer==="__custom")payer=$("#ePayerCustom").value.trim();
  if(!item){$("#expMsg").textContent="請輸入項目";return}if(!isFinite(amt)||amt<0||amt>1e9){$("#expMsg").textContent="請輸入 0 以上的有效金額";return}if(!cat){$("#expMsg").textContent="請輸入自訂分類";return}if(!payer){$("#expMsg").textContent="請輸入自訂付款人";return}
  commit("exp",{id:editExp||uid(),date:$("#eDate").value,item,cat,amt,cur:$("#eCur").value,payer});
- editExp=null;$("#eSubmit").textContent="新增";$("#expMsg").textContent="";$("#eItem").value="";$("#eAmt").value="";$("#ePayerCustom").value="";renderExp()});
-$("#rate").addEventListener("input",()=>{st.rate=$("#rate").value;save();put("rate",st.rate);renderExp()});
+ editExp=null;$("#eSubmit").textContent="新增";$("#expMsg").textContent="";$("#eItem").value="";$("#eAmt").value="";$("#ePayerCustom").value="";updateAmtHint();renderExp()});
+$("#rate").addEventListener("input",()=>{st.rate=$("#rate").value;save();put("rate",st.rate);updateAmtHint();renderExp()});
 const fmt=(n,c)=>(c==="JPY"?"¥":"NT$")+Math.round(n).toLocaleString();
 function renderExp(){const list=live("exp").sort((a,b)=>a.date>b.date?1:a.date<b.date?-1:a.u-b.u);const rate=parseFloat(st.rate),ok=isFinite(rate)&&rate>0;
  if(document.activeElement!==$("#rate"))$("#rate").value=st.rate||"";
@@ -661,7 +680,7 @@ function renderExp(){const list=live("exp").sort((a,b)=>a.date>b.date?1:a.date<b
  $("#expTable").querySelectorAll("[data-ed]").forEach(b=>b.addEventListener("click",()=>{const x=st.exp[b.dataset.ed];editExp=x.id;$("#eDate").value=x.date;$("#eItem").value=x.item;
   const has=[...$("#eCat").options].some(o=>o.value===x.cat);$("#eCat").value=has?x.cat:"__custom";$("#eCatCustomWrap").hidden=has;if(!has)$("#eCatCustom").value=x.cat;
   const hasP=[...$("#ePayer").options].some(o=>o.value===x.payer&&o.value!=="__custom");$("#ePayer").value=hasP?x.payer:"__custom";$("#ePayerCustomWrap").hidden=hasP;if(!hasP)$("#ePayerCustom").value=x.payer;
-  $("#eAmt").value=x.amt;$("#eCur").value=x.cur;$("#eSubmit").textContent="儲存修改";$("#expForm").scrollIntoView({behavior:"smooth"})}))}
+  $("#eAmt").value=x.amt;setCur(x.cur);$("#eSubmit").textContent="儲存修改";$("#expForm").scrollIntoView({behavior:"smooth"})}))}
 
 /* ===== 行李 ===== */
 $("#packForm").addEventListener("submit",e=>{e.preventDefault();const n=$("#pName").value.trim();if(!n)return;commit("pack",{id:uid(),name:n,cat:$("#pCat").value,done:false});$("#pName").value="";renderPack()});
@@ -694,5 +713,5 @@ $("#importFile").addEventListener("change",async e=>{const f=e.target.files[0];i
 function renderAll(){renderPeople();renderVjw();renderEsim();renderJrPass();renderJr();renderHotels();if(!document.querySelector("dialog[open]"))renderDays();renderExp();renderPack()}
 renderAuthUI();renderAll();setSync(!!auth);if(auth){pull();startPoll()}
 window.addEventListener("online",()=>{if(auth)pushAll().then(renderAll)});
-if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js?v=8").catch(()=>{});
+if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js?v=9").catch(()=>{});
 })();
