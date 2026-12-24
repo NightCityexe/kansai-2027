@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>關西廣域九日旅遊手冊 2027</title>
 <meta name="theme-color" content="#1b3b6f">
-<link rel="manifest" href="manifest.webmanifest?v=1">
-<link rel="icon" type="image/png" href="icon-192.png?v=1">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=1">
+<link rel="manifest" href="manifest.webmanifest?v=2">
+<link rel="icon" type="image/png" href="icon-192.png?v=2">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -411,6 +411,17 @@ ul.tips li::marker,ol.tips li::marker{color:var(--red)}
 }
 .esim-note{font-size:.8rem;color:var(--muted);margin-top:6px;white-space:pre-line}
 .pass-subhead{font-size:.8rem;font-weight:700;color:var(--muted);margin:12px 0 4px}
+.guide-sec{font-size:.82rem;font-weight:800;color:var(--brand-d);margin:12px 0 6px}
+.guide-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (min-width:600px){.guide-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.guide-card{
+  background:var(--surface);border:1px solid var(--line);border-radius:14px;
+  padding:7px;display:flex;flex-direction:column;gap:6px;cursor:zoom-in;
+  transition:transform .15s ease,border-color .15s ease;
+}
+.guide-card:hover{border-color:var(--brand);transform:translateY(-1px)}
+.guide-card img{width:100%;aspect-ratio:301/548;object-fit:cover;border-radius:9px;border:1px solid var(--line);background:#fff;display:block}
+.guide-cap{font-size:.73rem;font-weight:700;color:var(--ink-2);line-height:1.3;text-align:center}
 #imgView{
   width:100vw;height:100dvh;max-width:100vw;max-height:100dvh;
   margin:0;padding:0;border-radius:0;background:rgba(8,12,20,.96);overflow:hidden;
@@ -935,25 +946,33 @@ html[data-theme="dark"] .sum .box.hi{background:linear-gradient(145deg,rgba(138,
       <span class="muted" id="esimImgMsg" aria-live="polite" style="align-self:center;font-size:.8rem"></span>
     </div>
     <details class="fold-box" style="margin-top:12px">
-      <summary><span>📱 eSIM 安裝與使用完整教學（iPhone／Android）</span><span class="chev">▼</span></summary>
+      <summary><span>📱 eSIM 圖文教學（12 張步驟圖・點圖可放大至 500%）</span><span class="chev">▼</span></summary>
       <div class="fold-body">
-        <p style="margin:6px 0 4px"><b>① 出發前在台灣先安裝（務必連穩定 Wi-Fi）</b></p>
-        <ul class="tips">
-          <li><b>iPhone（iOS）</b>：設定 → 行動服務 → 加入 eSIM → 使用行動條碼（掃描另一台手機上的 QR 碼，或選「打開照片」選取 QR 截圖，或點下方「手動輸入詳細資訊」貼上 SM-DP+ 位址與啟用碼）→ 標籤可改名為「日本」方便辨識。</li>
-          <li><b>Android（三星／Pixel 等）</b>：設定 → 網路和網際網路（或連接）→ SIM 卡管理員 → 新增 eSIM → 掃描 QR 碼或手動輸入啟用碼。</li>
-          <li><b>⚠️ 台灣尚未出發前</b>：安裝完成後，先將日本 eSIM <b>暫時關閉</b>（或把「行動數據」維持台灣門號、關閉日本 eSIM 漫遊），避免提早開始計算天數。</li>
-        </ul>
-        <p style="margin:10px 0 4px"><b>② 抵達關西機場落地後開通上網</b></p>
-        <ol class="tips">
-          <li>開啟「日本 eSIM」門號，並將「行動數據」切換為<b>日本 eSIM</b>（建議關閉「允許行動數據切換」）。</li>
-          <li>進入日本 eSIM 設定頁，務必將<b>「數據漫遊」開啟</b>；原本台灣 SIM 卡則保持關閉數據漫遊。</li>
-          <li>等待約 1–3 分鐘自動抓到日本訊號（Docomo／SoftBank／KDDI）即可上網。</li>
-        </ol>
-        <p style="margin:10px 0 4px"><b>③ 若連不上網快速排錯</b></p>
-        <ul class="tips">
-          <li>開啟<b>飛航模式 10 秒再關閉</b>，或重開機一次重新搜尋基地台。</li>
-          <li>到日本 eSIM →「網路選擇」關閉自動，手動切換 <b>SoftBank／KDDI／NTT DOCOMO</b> 測試；確認已依購買廠商指示設定 APN（多數免設）。</li>
-        </ul>
+        <p class="muted" style="margin:4px 0 8px;font-size:.8rem">整理自 Notion「173 一起上網」官方 iPhone 圖文教學（已排好步驟 1→12 正序，離線也能點開放大看細節）。</p>
+        <div class="guide-sec">① 出發前 1 鍵安裝（步驟 1–4）</div>
+        <div class="guide-grid">
+          <div class="guide-card" data-zoom="esim-guide-01.jpg"><img src="esim-guide-01.jpg" alt="步驟 1：開啟啟用信" loading="lazy"><div class="guide-cap">1. 開啟 173 啟用信</div></div>
+          <div class="guide-card" data-zoom="esim-guide-02.jpg"><img src="esim-guide-02.jpg" alt="步驟 2：長按 QR 加入 eSIM" loading="lazy"><div class="guide-cap">2. 長按 QR 加入 eSIM</div></div>
+          <div class="guide-card" data-zoom="esim-guide-03.jpg"><img src="esim-guide-03.jpg" alt="步驟 3：繼續並選只限數據" loading="lazy"><div class="guide-cap">3. 點繼續選「只限數據」</div></div>
+          <div class="guide-card" data-zoom="esim-guide-04.jpg"><img src="esim-guide-04.jpg" alt="步驟 4：確認 eSIM 設定完成" loading="lazy"><div class="guide-cap">4. 確認 eSIM 設定完成</div></div>
+        </div>
+        <div class="guide-sec">② 備用掃碼安裝（步驟 5–6）</div>
+        <div class="guide-grid">
+          <div class="guide-card" data-zoom="esim-guide-05.jpg"><img src="esim-guide-05.jpg" alt="備用 1-2：加入 eSIM 使用行動條碼" loading="lazy"><div class="guide-cap">5. 行動服務→加入 eSIM</div></div>
+          <div class="guide-card" data-zoom="esim-guide-06.jpg"><img src="esim-guide-06.jpg" alt="備用 3-4：掃描 QR Code" loading="lazy"><div class="guide-cap">6. 掃描 QR 選只限數據</div></div>
+        </div>
+        <div class="guide-sec">③ 抵達日本後開啟上網（步驟 7–10）</div>
+        <div class="guide-grid">
+          <div class="guide-card" data-zoom="esim-guide-07.jpg"><img src="esim-guide-07.jpg" alt="啟用 1：設定→行動服務" loading="lazy"><div class="guide-cap">7. 落地進「行動服務」</div></div>
+          <div class="guide-card" data-zoom="esim-guide-08.jpg"><img src="esim-guide-08.jpg" alt="啟用 1-2：切換旅遊 eSIM" loading="lazy"><div class="guide-cap">8. 切換日本 eSIM 門號</div></div>
+          <div class="guide-card" data-zoom="esim-guide-09.jpg"><img src="esim-guide-09.jpg" alt="啟用 2：點選開啟此號碼" loading="lazy"><div class="guide-cap">9. 開啟此號碼</div></div>
+          <div class="guide-card" data-zoom="esim-guide-10.jpg"><img src="esim-guide-10.jpg" alt="啟用 3-4：開啟數據漫遊" loading="lazy"><div class="guide-cap">10. 開啟數據漫遊上網</div></div>
+        </div>
+        <div class="guide-sec">④ 注意事項與回國刪除（步驟 11–12）</div>
+        <div class="guide-grid">
+          <div class="guide-card" data-zoom="esim-guide-11.jpg"><img src="esim-guide-11.jpg" alt="注意事項與回國切回主要門號" loading="lazy"><div class="guide-cap">11. 注意事項＆切回原門號</div></div>
+          <div class="guide-card" data-zoom="esim-guide-12.jpg"><img src="esim-guide-12.jpg" alt="回國刪除使用完畢的 eSIM" loading="lazy"><div class="guide-cap">12. 回國刪除 eSIM</div></div>
+        </div>
       </div>
     </details>
   </div>
@@ -1271,7 +1290,7 @@ html[data-theme="dark"] .sum .box.hi{background:linear-gradient(145deg,rgba(138,
   <div class="iv-hint">雙指縮放・雙擊放大・放大後可拖曳檢視（最高 500%）</div>
 </dialog>
 <footer>資料來源：2027 關西廣域 9 日行程規劃。私人訂單編號與入境 QR 碼請登入雲端共編後存放。</footer>
-<script src="data.js?v=5"></script>
-<script src="app.js?v=5"></script>
+<script src="data.js?v=6"></script>
+<script src="app.js?v=6"></script>
 </body>
 </html>
