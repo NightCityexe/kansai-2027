@@ -15,6 +15,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<script>
+(function(){
+  var m="light";
+  try{m=localStorage.getItem("kansai2027_theme")||"light"}catch(e){}
+  var dark=m==="dark"||(m==="auto"&&window.matchMedia&&window.matchMedia("(prefers-color-scheme:dark)").matches);
+  document.documentElement.dataset.theme=dark?"dark":"light";
+})();
+</script>
 <style>
 :root{
   /* 關西和風配色：紺青 × 鳥居朱紅 × 抹茶綠 × 和紙暖白 */
@@ -110,6 +118,14 @@ header.hero p{
   font-size:.84rem;
   color:rgba(255,255,255,.86);
   font-weight:500;
+}
+.hero-actions{
+  flex:0 0 auto;
+  display:flex;
+  align-items:center;
+  gap:6px;
+  flex-wrap:wrap;
+  justify-content:flex-end;
 }
 .hero-pill{
   flex:0 0 auto;
@@ -705,49 +721,47 @@ dialog h2{margin:0;color:var(--ink);font-size:1.1rem;font-weight:800}
   .sum{grid-template-columns:repeat(4,1fr)}
 }
 
-/* ===== Dark Mode ===== */
-@media (prefers-color-scheme:dark){
-  :root{
-    --brand:#7aa2f7;
-    --brand-d:#a9c4ff;
-    --brand-l:rgba(122,162,247,.15);
-    --matcha:#72c07e;
-    --matcha-bg:rgba(114,192,126,.16);
-    --bg:#0f131b;
-    --surface:#171d29;
-    --surface-2:#1f2737;
-    --sand:#2c2516;
-    --red:#f07167;
-    --red-soft:rgba(240,113,103,.16);
-    --ink:#eef2f7;
-    --ink-2:#c4cddb;
-    --muted:#8d99ad;
-    --line:rgba(166,195,255,.13);
-    --line-s:rgba(166,195,255,.22);
-    --ok:#72c07e;
-    --ok-bg:rgba(114,192,126,.16);
-    --warn-bg:rgba(245,158,11,.16);
-    --warn-ink:#fcd34d;
-    --danger:#fca5a5;
-    --danger-bg:rgba(240,113,103,.18);
-    --shadow:0 10px 28px -8px rgba(0,0,0,.48);
-    --shadow-sm:0 4px 12px -4px rgba(0,0,0,.38);
-  }
-  nav.tabs{background:rgba(17,22,34,.92)}
-  .jr-day{background:#2d5196;color:#fff}
-  .jr-note,.stop .note,.bstop .note{color:#f2d699}
-  .stop.stay{background:linear-gradient(135deg,rgba(114,192,126,.16),#171d29)}
-  .backup-box{background:linear-gradient(160deg,#1f1b33 0%,#171d29 100%);border-color:rgba(167,139,250,.35)}
-  .backup-box summary{color:#c4b5fd}
-  .backup-box summary .b-cnt,.bstop .mode{background:rgba(167,139,250,.18);color:#c4b5fd}
-  .bstop{border-color:rgba(167,139,250,.32)}
-  .bstop .time{color:#c4b5fd}
-  .days button.active{background:linear-gradient(145deg,#3b64b3,#284785);border-color:#7aa2f7;color:#fff}
-  .btn{background:linear-gradient(145deg,#3b64b3,#284785);color:#fff}
-  .sum .box.hi{background:linear-gradient(145deg,rgba(122,162,247,.16),rgba(114,192,126,.12))}
-  @media (max-width:680px){
-    nav.tabs button.active{background:rgba(122,162,247,.18);color:#a9c4ff}
-  }
+/* ===== Dark Mode (手動切換或自動跟隨系統) ===== */
+html[data-theme="dark"]{
+  --brand:#8ab4ff;
+  --brand-d:#bdd4ff;
+  --brand-l:rgba(138,180,255,.18);
+  --matcha:#7fd48b;
+  --matcha-bg:rgba(127,212,139,.18);
+  --bg:#111722;
+  --surface:#1a2232;
+  --surface-2:#232d40;
+  --sand:#332b18;
+  --red:#ff847b;
+  --red-soft:rgba(255,132,123,.18);
+  --ink:#f5f7fb;
+  --ink-2:#d5deeb;
+  --muted:#a5b2c7;
+  --line:rgba(189,212,255,.15);
+  --line-s:rgba(189,212,255,.25);
+  --ok:#7fd48b;
+  --ok-bg:rgba(127,212,139,.18);
+  --warn-bg:rgba(245,158,11,.18);
+  --warn-ink:#fde073;
+  --danger:#fca5a5;
+  --danger-bg:rgba(255,132,123,.20);
+  --shadow:0 10px 28px -8px rgba(0,0,0,.48);
+  --shadow-sm:0 4px 12px -4px rgba(0,0,0,.38);
+}
+html[data-theme="dark"] nav.tabs{background:rgba(17,23,34,.94)}
+html[data-theme="dark"] .jr-day{background:#2d5196;color:#fff}
+html[data-theme="dark"] .jr-note,html[data-theme="dark"] .stop .note,html[data-theme="dark"] .bstop .note{color:#f7dea6}
+html[data-theme="dark"] .stop.stay{background:linear-gradient(135deg,rgba(127,212,139,.18),#1a2232)}
+html[data-theme="dark"] .backup-box{background:linear-gradient(160deg,#221e38 0%,#1a2232 100%);border-color:rgba(196,181,253,.38)}
+html[data-theme="dark"] .backup-box summary{color:#d4c7ff}
+html[data-theme="dark"] .backup-box summary .b-cnt,html[data-theme="dark"] .bstop .mode{background:rgba(196,181,253,.20);color:#d4c7ff}
+html[data-theme="dark"] .bstop{border-color:rgba(196,181,253,.35)}
+html[data-theme="dark"] .bstop .time{color:#d4c7ff}
+html[data-theme="dark"] .days button.active{background:linear-gradient(145deg,#3b64b3,#284785);border-color:#8ab4ff;color:#fff}
+html[data-theme="dark"] .btn{background:linear-gradient(145deg,#3b64b3,#284785);color:#fff}
+html[data-theme="dark"] .sum .box.hi{background:linear-gradient(145deg,rgba(138,180,255,.18),rgba(127,212,139,.14))}
+@media (max-width:680px){
+  html[data-theme="dark"] nav.tabs button.active{background:rgba(138,180,255,.20);color:#bdd4ff}
 }
 </style>
 </head>
@@ -759,9 +773,12 @@ dialog h2{margin:0;color:var(--ink);font-size:1.1rem;font-weight:800}
       <h1>關西廣域九日旅遊手冊</h1>
       <p>2027/01/21（四）– 01/29（五）｜和歌山・岡山・神戶・京都・滋賀・大阪</p>
     </div>
-    <button type="button" class="hero-pill" id="syncChip" title="前往共編設定">
-      <span class="dot"></span><span id="syncChipText">本機</span>
-    </button>
+    <div class="hero-actions">
+      <button type="button" class="hero-pill" id="themeBtn" title="切換淺色／深色／自動模式">☀️ 淺色</button>
+      <button type="button" class="hero-pill" id="syncChip" title="前往共編設定">
+        <span class="dot"></span><span id="syncChipText">本機</span>
+      </button>
+    </div>
   </div>
   <svg class="hero-wave" viewBox="0 0 1440 54" preserveAspectRatio="none" aria-hidden="true">
     <path d="M0,26 C240,54 480,0 720,26 C960,52 1200,4 1440,26 L1440,54 L0,54 Z"/>
@@ -998,13 +1015,17 @@ dialog h2{margin:0;color:var(--ink);font-size:1.1rem;font-weight:800}
       <div><label for="eAmt">金額</label><input id="eAmt" type="number" min="0" step="any" required inputmode="decimal" placeholder="0"></div>
       <div><label for="eCur">幣別</label><select id="eCur"><option>JPY</option><option>TWD</option></select></div>
       <div><label for="ePayer">誰付款</label><select id="ePayer"></select></div>
+      <div id="ePayerCustomWrap" hidden><label for="ePayerCustom">自訂付款人</label><input id="ePayerCustom" maxlength="20" placeholder="輸入付款人名稱"></div>
       <div><button class="btn" type="submit" id="eSubmit" style="width:100%">新增</button></div>
     </form>
     <div class="msg" id="expMsg" aria-live="polite"></div>
   </div>
 
   <div class="card">
-    <h2><span class="sec-ico ok">📊</span>花費統計與分攤</h2>
+    <div class="card-head">
+      <h2><span class="sec-ico ok">📊</span>花費統計與分攤</h2>
+      <button type="button" class="btn ghost sm" id="editPeopleBtn">✏️ 編輯付款人名單</button>
+    </div>
     <div class="rate-bar">
       <span>匯率設定：1 JPY =</span>
       <input id="rate" aria-label="匯率" type="number" step="0.0001" min="0" placeholder="0.215">
@@ -1162,6 +1183,16 @@ dialog h2{margin:0;color:var(--ink);font-size:1.1rem;font-weight:800}
 <div><label for="esNote">備註（選填）</label><textarea id="esNote" maxlength="300" placeholder="例：9 日吃到飽、落地再開漫遊"></textarea></div>
 <div class="msg" id="esimMsg" aria-live="polite"></div>
 <div class="toolbar" style="margin:4px 0 0"><button class="btn" type="submit" style="flex:1">儲存</button><button class="btn danger" type="button" id="esimDel" hidden>刪除</button><button class="btn ghost" type="button" id="esimCancel">取消</button></div>
+</form></dialog>
+
+<!-- 付款人／旅伴名單編輯視窗 -->
+<dialog id="peopleDlg"><form method="dialog" id="peopleDlgForm">
+<h2>編輯付款人／旅伴名單</h2>
+<p class="muted" style="margin:0">修改名稱會同步到「誰付款」選單與分攤計算，也可新增或刪除旅伴。</p>
+<div id="peopleInputs" style="display:grid;gap:8px"></div>
+<div><button type="button" class="btn ghost sm" id="addPersonRow">＋ 新增一位旅伴</button></div>
+<div class="msg" id="peopleDlgMsg" aria-live="polite"></div>
+<div class="toolbar" style="margin:4px 0 0"><button class="btn" type="submit" style="flex:1">儲存名單</button><button class="btn ghost" type="button" id="peopleDlgCancel">取消</button></div>
 </form></dialog>
 
 <!-- 飯店私人備註視窗 -->
