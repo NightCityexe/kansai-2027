@@ -3,7 +3,7 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 const ICON=m=>/飛機/.test(m)?"✈️":/新幹線/.test(m)?"🚅":/JR特急/.test(m)?"🚄":/和歌山電鐵/.test(m)?"🐱":/丹鐵/.test(m)?"🚆":/JR電車/.test(m)?"🚃":/私鐵|地鐵/.test(m)?"🚇":/觀光船|纜車/.test(m)?"⛴️":/計程車/.test(m)?"🚕":/巴士/.test(m)?"🚌":/溫泉/.test(m)?"♨️":/購物/.test(m)?"🛍️":/用餐/.test(m)?"🍜":/參觀/.test(m)?"⛩️":"🚶";
-const COLS=["exp","pack","itin","dayinfo","vjw","jr","hotels"];
+const COLS=["exp","pack","itin","dayinfo","vjw","jr","hotels","esim","passes"];
 const KEY="kansai2027_v1";
 
 /* ===== 資料初始化 ===== */
@@ -21,7 +21,7 @@ function seedItin(s,u){
  HOTELS.forEach(h=>{s.hotels[h.id]={id:h.id,ci:"",co:"",note:"",u}});
 }
 function seed(){
- const s={people:["旅伴 1","旅伴 2"],rate:"",exp:{},pack:{},itin:{},dayinfo:{},vjw:{},jr:{},hotels:{}};
+ const s={people:["旅伴 1","旅伴 2"],rate:"",exp:{},pack:{},itin:{},dayinfo:{},vjw:{},jr:{},hotels:{},esim:{},passes:{},migr2:1};
  [
   ["護照（確認效期 6 個月以上）","證件票券"],
   ["機票資訊（虎航 IT212／IT211）","證件票券"],
@@ -49,6 +49,16 @@ if(!st)st=seed();
 COLS.forEach(k=>st[k]=st[k]||{});
 st.people=st.people||["旅伴 1","旅伴 2"];
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){alert("本機儲存空間不足")}};
+if(!st.migr2){
+ DAYS.forEach(d=>d.stops.forEach((x,i)=>{
+  const id=x.id||`s_${d.id}_${i}`,cur=st.itin[id];
+  if(!cur||(cur.u===0&&!cur.deleted)){
+   const links=x.links?JSON.parse(JSON.stringify(x.links)):seedLink(id);
+   st.itin[id]={id,day:d.id,t:x.t,title:x.title,mode:x.mode,dur:x.dur||"",detail:x.detail||"",note:x.note||"",move:!!x.move,backup:!!x.backup,links,imgs:(cur&&cur.imgs)||[],u:0};
+  }
+ }));
+ st.migr2=1;save();
+}
 const live=k=>Object.values(st[k]).filter(x=>x&&!x.deleted);
 
 /* ===== 雲端（沿用 Firebase Auth + Realtime Database REST，獨立 kansai2027 路徑） ===== */
@@ -94,7 +104,7 @@ async function pushAll(){if(!auth)return false;try{const g=await fbFetch(`trips/
 function renderAuthUI(){const on=!!auth;
  $("#authEmail").disabled=on;$("#authPass").disabled=on;if(on)$("#authEmail").value=auth.email||"";
  $("#authLoginBtn").hidden=on;$("#syncNowBtn").hidden=!on;$("#syncOff").hidden=!on;
- if($("#vjwBox"))renderVjw()}
+ if($("#vjwBox"))renderVjw();if($("#esimBox"))renderEsim()}
 function setSync(ok,msg){const el=$("#syncState"),bn=$("#syncBanner"),chip=$("#syncChip"),ct=$("#syncChipText");
  if(!auth){el.className="sync";el.textContent=msg||"目前為「本機模式」：資料只存在這台裝置。登入授權帳號即可同步至 kansai2027。";bn.style.display=msg?"block":"none";bn.textContent=msg||"";if(chip){chip.classList.remove("on");ct.textContent="本機"}return}
  el.className="sync"+(ok?" on":"");el.textContent=ok?`🔒 已登入雲端（${auth.email} · kansai2027），約每 8 秒自動同步。`:msg;
@@ -180,6 +190,84 @@ if($("#vjwFile"))$("#vjwFile").addEventListener("change",async e=>{
   catch(err){bad=1}}
  $("#vjwMsg").textContent=bad?"部分圖片讀不到（HEIC 請改用 JPG）":"已同步至私人雲端！點 QR 碼可全螢幕放大";
  renderVjw()});
+
+/* ===== 私人 eSIM 啟用碼 & 票券截圖（僅關西白名單登入可見） ===== */
+let editEsimId=null;
+function renderEsim(){
+ const box=$("#esimBox"),bar=$("#passBar"),addBtn=$("#addEsim");if(!box)return;
+ if(!auth){
+  bar.hidden=true;if(addBtn)addBtn.hidden=true;
+  box.innerHTML=`<div class="vjw-lock"><span>🔒 eSIM 啟用碼、QR 截圖、機票代號與 JR Pass 憑證含私人資訊，僅登入關西白名單帳號後可檢視與編輯（不放公開網頁）。</span><button type="button" class="btn sm" id="esimGoLogin">前往登入</button></div>`;
+  $("#esimGoLogin").addEventListener("click",()=>goPage("p5"));return;
+ }
+ bar.hidden=false;if(addBtn)addBtn.hidden=false;
+ const codes=live("esim").sort((a,b)=>(a.created||a.u||0)-(b.created||b.u||0));
+ const imgs=live("passes").sort((a,b)=>(a.created||a.u||0)-(b.created||b.u||0));
+ if(!codes.length&&!imgs.length){
+  box.innerHTML=`<div class="vjw-lock"><span>尚未新增 eSIM 代碼或私人票券截圖。點右上角「＋ 新增代碼」存入 eSIM 啟用碼／虎航訂位代號（支援一鍵複製），或點下方按鈕上傳 eSIM QR／JR Pass 截圖，皆只同步在關西專屬雲端！</span></div>`;
+  return;
+ }
+ let html="";
+ if(codes.length){
+  html+=`<div class="esim-list">`+codes.map(c=>`<div class="esim-item">
+   <div class="esim-top"><div class="esim-name">${esc(c.name)}</div><button type="button" class="stop-edit-btn" data-ee="${c.id}">✏️ 編輯</button></div>
+   <div class="esim-code-row"><div class="esim-code">${esc(c.code)}</div><button type="button" class="btn ghost sm" data-ec="${c.id}">📋 複製</button></div>
+   ${c.note?`<div class="esim-note">${esc(c.note)}</div>`:""}
+  </div>`).join("")+`</div>`;
+ }
+ if(imgs.length){
+  html+=`<div class="pass-subhead">🎫 已上傳的 eSIM QR／JR Pass 截圖（點圖片可全螢幕放大）</div><div class="vjw-grid">`+imgs.map(v=>`<div class="vjw-card"><div class="vjw-name">${esc(v.name||"私人票券")}</div>${imgTag({id:v.imgId})}<div class="vjw-acts"><button type="button" class="btn ghost sm" data-pe2="${v.id}">改名</button><button type="button" class="btn danger sm" data-pd2="${v.id}">刪除</button></div></div>`).join("")+`</div>`;
+ }
+ box.innerHTML=html;
+ hydrate(box,true);
+ box.querySelectorAll("[data-ee]").forEach(b=>b.addEventListener("click",()=>openEsim(st.esim[b.dataset.ee])));
+ box.querySelectorAll("[data-ec]").forEach(b=>b.addEventListener("click",async()=>{
+  const it=st.esim[b.dataset.ec];if(!it)return;
+  try{await navigator.clipboard.writeText(it.code);b.textContent="已複製 ✓";setTimeout(()=>b.textContent="📋 複製",1500)}
+  catch(err){prompt("長按複製代碼：",it.code)}
+ }));
+ box.querySelectorAll("[data-pe2]").forEach(b=>b.addEventListener("click",()=>{
+  const it=st.passes[b.dataset.pe2];const n=prompt("輸入截圖名稱（例如：彬 eSIM QR、貞 JR Pass）",it.name||"");
+  if(n&&n.trim()){commit("passes",{...it,name:n.trim().slice(0,40)});renderEsim()}
+ }));
+ box.querySelectorAll("[data-pd2]").forEach(b=>b.addEventListener("click",()=>{
+  if(confirm("確定刪除此張票券截圖？")){
+   const it=st.passes[b.dataset.pd2];
+   if(it&&it.imgId){idb.del(it.imgId).catch(()=>{});if(auth)fbFetch(`tripimg/${FB_CODE}/${it.imgId}`,{method:"DELETE"}).catch(()=>{})}
+   remove("passes",b.dataset.pd2);renderEsim();
+  }
+ }));
+}
+function openEsim(c){
+ editEsimId=c?c.id:null;
+ $("#esimDlgTitle").textContent=c?"編輯 eSIM／票券代碼":"新增 eSIM／票券代碼";
+ $("#esimMsg").textContent="";$("#esimDel").hidden=!c;
+ $("#esName").value=c?c.name:"";$("#esCode").value=c?c.code:"";$("#esNote").value=c?c.note||"":"";
+ $("#esimDlg").showModal();
+}
+if($("#addEsim"))$("#addEsim").addEventListener("click",()=>openEsim(null));
+if($("#esimCancel"))$("#esimCancel").addEventListener("click",()=>$("#esimDlg").close());
+if($("#esimDel"))$("#esimDel").addEventListener("click",()=>{if(editEsimId&&confirm("確定刪除此筆代碼？")){remove("esim",editEsimId);$("#esimDlg").close();renderEsim()}});
+if($("#esimForm"))$("#esimForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const name=$("#esName").value.trim(),code=$("#esCode").value.trim();
+ if(!name||!code){$("#esimMsg").textContent="請填寫名稱與代碼";return}
+ const prev=editEsimId&&st.esim[editEsimId];
+ commit("esim",{id:editEsimId||uid(),name,code,note:$("#esNote").value.trim(),created:(prev&&prev.created)||Date.now()});
+ $("#esimDlg").close();renderEsim();
+});
+if($("#passFile"))$("#passFile").addEventListener("change",async e=>{
+ const fs=[...e.target.files].slice(0,6);e.target.value="";if(!fs.length||!auth)return;
+ $("#passMsg").textContent="上傳與同步中…";let bad=0;
+ const existing=live("passes").length;
+ for(let i=0;i<fs.length;i++){
+  try{const data=await compress(fs[i],0.92,1400);const imgId="pass_"+uid();await putImg(imgId,data);
+   const defName=`eSIM／票券 ${existing+i+1}`;
+   commit("passes",{id:uid(),name:defName,imgId,created:Date.now()+i})}
+  catch(err){bad=1}}
+ $("#passMsg").textContent=bad?"部分圖片讀不到（HEIC 請改用 JPG）":"已同步至私人雲端！點圖片可全螢幕放大";
+ renderEsim();
+});
 
 /* ===== JR 指定席預約 ===== */
 let editJr=null;
@@ -403,7 +491,7 @@ $("#syncOff").addEventListener("click",()=>{auth=null;saveAuth();clearInterval(t
 $("#exportBtn").addEventListener("click",()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(st,null,2)],{type:"application/json"}));a.download="kansai2027_trip_data.json";document.body.appendChild(a);a.click();a.remove()});
 $("#importFile").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;try{merge(JSON.parse(await f.text()));save();await pushAll();renderAll();alert("匯入完成")}catch(x){alert("檔案格式不正確")}e.target.value=""});
 
-function renderAll(){renderPeople();renderVjw();renderJr();renderHotels();if(!document.querySelector("dialog[open]"))renderDays();renderExp();renderPack()}
+function renderAll(){renderPeople();renderVjw();renderEsim();renderJr();renderHotels();if(!document.querySelector("dialog[open]"))renderDays();renderExp();renderPack()}
 renderAuthUI();renderAll();setSync(!!auth);if(auth){pull();startPoll()}
 window.addEventListener("online",()=>{if(auth)pushAll().then(renderAll)});
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});

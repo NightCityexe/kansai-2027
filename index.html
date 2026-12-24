@@ -379,6 +379,22 @@ ul.tips li::marker,ol.tips li::marker{color:var(--red)}
 }
 .vjw-name{font-weight:800;font-size:.88rem;color:var(--ink);word-break:break-word}
 .vjw-acts{display:flex;justify-content:center;gap:6px}
+.esim-list{display:grid;gap:10px;margin-top:4px}
+.esim-item{
+  background:var(--surface-2);border:1px solid var(--line);border-left:4px solid var(--matcha);
+  border-radius:14px;padding:11px 13px;
+}
+.esim-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.esim-name{font-weight:800;font-size:.93rem;color:var(--ink)}
+.esim-code-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.esim-code{
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:.86rem;font-weight:700;padding:5px 10px;border-radius:10px;
+  background:var(--surface);border:1px solid var(--line-s);color:var(--brand-d);
+  word-break:break-all;flex:1;min-width:140px;
+}
+.esim-note{font-size:.8rem;color:var(--muted);margin-top:6px;white-space:pre-line}
+.pass-subhead{font-size:.8rem;font-weight:700;color:var(--muted);margin:12px 0 4px}
 #imgView.qr{background:#fff}
 #imgView.qr img{max-height:88dvh;padding:12px;background:#fff}
 #imgView.qr .cl{background:rgba(27,32,41,.82);color:#fff}
@@ -861,8 +877,33 @@ dialog h2{margin:0;color:var(--ink);font-size:1.1rem;font-weight:800}
 
   <div class="card">
     <div class="card-head">
+      <h2><span class="sec-ico">📶</span>eSIM 與私人票券（登入可見）</h2>
+      <button type="button" class="btn sm" id="addEsim" hidden>＋ 新增代碼</button>
+    </div>
+    <div id="esimBox"></div>
+    <div class="toolbar" id="passBar" style="margin:12px 0 0" hidden>
+      <label class="btn ghost sm" style="margin:0;cursor:pointer">＋ 上傳 eSIM QR／JR Pass 截圖<input type="file" id="passFile" accept="image/*" multiple hidden></label>
+      <span class="muted" id="passMsg" aria-live="polite" style="align-self:center;font-size:.8rem"></span>
+    </div>
+    <details class="fold-box" style="margin-top:12px">
+      <summary><span>📱 eSIM 安裝與啟用步驟速查</span><span class="chev">▼</span></summary>
+      <div class="fold-body">
+        <ol class="tips">
+          <li><b>台灣出發前（連 Wi-Fi）</b>：於手機「設定 → 行動服務 → 加入 eSIM」掃描 QR 碼或手動輸入啟用碼完成下載；先<b>關閉</b>該張 eSIM 的行動數據與漫遊，避免提前計算天數。</li>
+          <li><b>抵達關西機場（落地後）</b>：啟用日本 eSIM、將行動數據切換至日本 eSIM 並<b>開啟數據漫遊</b>（原台灣門號可關閉漫遊）。</li>
+          <li><b>若連不上網</b>：開關飛航模式 10 秒，或手動切換電信商（Docomo／SoftBank／KDDI）。</li>
+        </ol>
+      </div>
+    </details>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
       <h2><span class="sec-ico red">🚄</span>JR 指定席預約 &amp; 關西廣域周遊券</h2>
-      <button type="button" class="btn sm" id="addJr">＋ 新增車次</button>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <a href="https://www.westjr.co.jp/global/tc/ticket/pass/kansai_wide/" target="_blank" rel="noopener noreferrer" class="btn ghost sm" style="text-decoration:none">🗺️ 廣域路線圖 ↗</a>
+        <button type="button" class="btn sm" id="addJr">＋ 新增車次</button>
+      </div>
     </div>
     <p class="muted" style="margin:0 0 12px">集中查閱指定席與特急／新幹線班次；劃位完成後可點「✏️ 編輯」補上車廂與座位號，自動同步至旅伴手機。</p>
     <div class="jr-list" id="jrList"></div>
@@ -881,11 +922,12 @@ dialog h2{margin:0;color:var(--ink);font-size:1.1rem;font-weight:800}
           <span class="train-chip">YAKUMO（岡山–出雲市）</span>
           <span class="train-chip">RAKURAKU BIWAKO／HARIMA／YAMATO</span>
           <span class="train-chip">山陽新幹線（新大阪–岡山）</span>
-          <span class="train-chip">京都丹後鐵道・和歌山電鐵請確認適用範圍</span>
+          <span class="train-chip">京都丹後鐵道全線・和歌山電鐵（貴志川線）皆適用</span>
         </div>
         <ul class="tips" style="margin-top:10px">
           <li><b>有效天數</b>：JR 關西廣域周遊券為<b>連續 5 日</b>有效，請於綠色窗口兌換時確認啟用起始日。</li>
           <li><b>不可搭乘區間</b>：「新大阪 ↔ 京都」為東海道新幹線，不適用本票券，請於新大阪轉搭 JR 在來線新快速。</li>
+          <li><b>官方路線圖與適用範圍</b>：<a href="https://www.westjr.co.jp/global/tc/ticket/pass/kansai_wide/" target="_blank" rel="noopener noreferrer">JR 西日本關西廣域周遊券官網 ↗</a></li>
         </ul>
       </div>
     </details>
@@ -1039,7 +1081,7 @@ dialog h2{margin:0;color:var(--ink);font-size:1.1rem;font-weight:800}
     <h3>1. 編輯行程、JR 指定席與住宿</h3>
     <ul class="tips">
       <li><b>每日行程與備案</b>：每張行程卡右上角按「✏️ 編輯」即可修改或刪除，右下角「＋ 新增一站」隨時新增（時間為純 24 小時制，輸入 <code>1430</code> 自動轉 <code>14:30</code>）。勾選「☂️ 設為備案」會收在當日最下方折疊區，可一鍵「⬆️ 轉主行程」。</li>
-      <li><b>JR 指定席預約</b>：「航班住宿」頁的 JR 專區可直接新增或編輯每趟特急／新幹線的車廂座位與備註，搭車時一目了然。</li>
+      <li><b>JR 指定席預約與 eSIM 私人票券</b>：「航班住宿」頁的 JR 專區可查閱官方廣域路線圖與編輯每趟指定席座位；登入白名單後也可在「eSIM 與私人票券」卡片記錄 eSIM 啟用碼（一鍵複製）並上傳 eSIM QR／JR Pass 截圖。</li>
       <li><b>6 間飯店私人備註</b>：每張飯店卡皆可按「✏️ 編輯」記錄 Check-in/out 時間與私人訂單編號（登入雲端後同步，不進公開網頁）。</li>
       <li><b>連結與圖片</b>：貼網址按「加入」自動抓預覽卡片；「選圖片」可壓縮上傳照片，點縮圖放大檢視。</li>
     </ul>
@@ -1111,6 +1153,16 @@ dialog h2{margin:0;color:var(--ink);font-size:1.1rem;font-weight:800}
 <div><label for="dTheme">當日主題</label><input id="dTheme" maxlength="80"></div>
 <div><label for="dStay">當晚住宿</label><input id="dStay" maxlength="80"></div>
 <div class="toolbar" style="margin:4px 0 0"><button class="btn" type="submit" style="flex:1">儲存</button><button class="btn ghost" type="button" id="dayCancel">取消</button></div></form></dialog>
+
+<!-- eSIM／私人票券編輯視窗 -->
+<dialog id="esimDlg"><form method="dialog" id="esimForm">
+<h2 id="esimDlgTitle">新增 eSIM／私人票券代碼</h2>
+<div><label for="esName">名稱</label><input id="esName" required maxlength="60" placeholder="例：旅伴 1 eSIM、JR Pass 憑證號、虎航訂位代號"></div>
+<div><label for="esCode">啟用碼／訂位代號</label><input id="esCode" required maxlength="160" placeholder="例：啟用碼、SM-DP+ 位址或確認編號"></div>
+<div><label for="esNote">備註（選填）</label><textarea id="esNote" maxlength="300" placeholder="例：9 日吃到飽、落地再開漫遊"></textarea></div>
+<div class="msg" id="esimMsg" aria-live="polite"></div>
+<div class="toolbar" style="margin:4px 0 0"><button class="btn" type="submit" style="flex:1">儲存</button><button class="btn danger" type="button" id="esimDel" hidden>刪除</button><button class="btn ghost" type="button" id="esimCancel">取消</button></div>
+</form></dialog>
 
 <!-- 飯店私人備註視窗 -->
 <dialog id="hotelDlg"><form method="dialog" id="hotelForm"><h2 id="hotelDlgTitle">編輯住宿資訊</h2>
