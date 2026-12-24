@@ -1,0 +1,1366 @@
+// 2027 關西廣域 9 日行程資料（已依隱私規範排除私人訂位代號、姓名、聯絡方式、eSIM 代碼與舊行程範本殘留）
+const SEED_LINKS={};
+
+const HOTELS=[
+ {
+  "id": "h1",
+  "nights": "D1（01/21 四）· 1 晚",
+  "name": "Dormy Inn Premium 和歌山",
+  "jp": "天然温泉 紀州の湯 ドーミーインPREMIUM和歌山",
+  "ciDate": "2027/01/21（四）",
+  "coDate": "2027/01/22（五）",
+  "defaultCi": "15:00",
+  "defaultCo": "11:00",
+  "addr": "〒640-8331 和歌山県和歌山市美園町3-36",
+  "map": "https://maps.app.goo.gl/2jjbEeUxF3X9FaPWA",
+  "station": "JR 和歌山站，步行約 5–6 分",
+  "perk": "有溫泉大浴場（紀州之湯）"
+ },
+ {
+  "id": "h2",
+  "nights": "D2–D3（01/22 五–01/24 日）· 2 晚",
+  "name": "岡山站前 APA 飯店",
+  "jp": "アパホテル〈岡山駅前〉",
+  "ciDate": "2027/01/22（五）",
+  "coDate": "2027/01/24（日）",
+  "defaultCi": "15:00",
+  "defaultCo": "10:00",
+  "addr": "〒700-0907 岡山県岡山市北区下石井1-3-12",
+  "map": "https://maps.app.goo.gl/wpm5o6ZHzhyyGFxT7",
+  "station": "JR 岡山站，步行約 6–10 分",
+  "perk": "有溫泉大浴場（玄要之湯）"
+ },
+ {
+  "id": "h3",
+  "nights": "D4（01/24 日）· 1 晚",
+  "name": "東橫 INN 神戶三宮站前",
+  "jp": "東横INN神戸三宮駅前",
+  "ciDate": "2027/01/24（日）",
+  "coDate": "2027/01/25（一）",
+  "defaultCi": "15:00",
+  "defaultCo": "10:00",
+  "addr": "〒651-0097 兵庫県神戸市中央区布引町4-3-8",
+  "map": "https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E6%A8%AAINN%E7%A5%9E%E6%88%B8%E4%B8%89%E5%AE%AE%E9%A7%85%E5%89%8D",
+  "station": "JR 三ノ宮站，步行約 5 分",
+  "perk": "含免費自助早餐（06:30–09:00）"
+ },
+ {
+  "id": "h4",
+  "nights": "D5–D6（01/25 一–01/27 三）· 2 晚",
+  "name": "APA 飯店〈京都站堀川通〉",
+  "jp": "アパホテル〈京都駅堀川通〉",
+  "ciDate": "2027/01/25（一）",
+  "coDate": "2027/01/27（三）",
+  "defaultCi": "15:00",
+  "defaultCo": "10:00",
+  "addr": "〒600-8236 京都府京都市下京区油小路通塩小路西油小路町1番地",
+  "map": "https://maps.app.goo.gl/haHgaTVKrJ8A92hg9",
+  "station": "JR 京都站，步行約 7–10 分",
+  "perk": "有溫泉大浴場"
+ },
+ {
+  "id": "h5",
+  "nights": "D7（01/27 三）· 1 晚",
+  "name": "近江八幡 Comfort Inn",
+  "jp": "コンフォートイン近江八幡",
+  "ciDate": "2027/01/27（三）",
+  "coDate": "2027/01/28（四）",
+  "defaultCi": "15:00",
+  "defaultCo": "10:00",
+  "addr": "〒523-0891 滋賀県近江八幡市鷹飼町514-1",
+  "map": "https://www.google.com/maps/search/?api=1&query=%E3%82%B3%E3%83%B3%E3%83%95%E3%82%A9%E3%83%BC%E3%83%88%E3%82%A4%E3%83%B3%E8%BF%91%E6%B1%9F%E5%85%AB%E5%B9%A1",
+  "station": "JR 近江八幡站，步行約 2 分",
+  "perk": "含隔日早餐"
+ },
+ {
+  "id": "h6",
+  "nights": "D8（01/28 四）· 1 晚",
+  "name": "VIA INN 阿倍野天王寺",
+  "jp": "JR西日本グループ ヴィアインあべの天王寺",
+  "ciDate": "2027/01/28（四）",
+  "coDate": "2027/01/29（五）",
+  "defaultCi": "15:00",
+  "defaultCo": "10:00",
+  "addr": "〒545-0051 大阪府大阪市阿倍野区旭町1丁目1番7号",
+  "map": "https://www.google.com/maps/search/?api=1&query=%E3%83%B4%E3%82%A3%E3%82%A2%E3%82%A4%E3%83%B3%E3%81%82%E3%81%B9%E3%81%AE%E5%A4%A9%E7%8E%8B%E5%AF%BA",
+  "station": "JR 天王寺站，步行約 3 分",
+  "perk": "JR 西日本集團・隔日搭車直達關西機場"
+ }
+];
+
+const JR_SEATS=[
+ {
+  "id": "jr_1",
+  "date": "2027/01/22",
+  "day": "D2",
+  "t": "11:50–12:08",
+  "train": "JR特急 くろしお 16号（黑潮 16 號）",
+  "route": "JR 和歌山 → JR 日根野",
+  "seat": "指定席（需劃位）",
+  "cost": "¥0（JR Pass）",
+  "note": "抵日根野轉 12:19 往臨空城"
+ },
+ {
+  "id": "jr_2",
+  "date": "2027/01/22",
+  "day": "D2",
+  "t": "17:08–17:51",
+  "train": "JR特急 くろしお 26号（新大阪行）",
+  "route": "JR 日根野 → JR 新大阪",
+  "seat": "指定席（需劃位）",
+  "cost": "¥0（JR Pass）",
+  "note": "抵新大阪轉 18:17 山陽新幹線往岡山"
+ },
+ {
+  "id": "jr_3",
+  "date": "2027/01/22",
+  "day": "D2",
+  "t": "18:17–19:05",
+  "train": "山陽新幹線（往岡山）",
+  "route": "JR 新大阪 → JR 岡山",
+  "seat": "指定席／自由席",
+  "cost": "¥0（JR Pass）",
+  "note": "關西廣域周遊券涵蓋新大阪–岡山段山陽新幹線"
+ },
+ {
+  "id": "jr_4",
+  "date": "2027/01/24",
+  "day": "D4",
+  "t": "07:44–08:15",
+  "train": "山陽新幹線（往新神戶）",
+  "route": "JR 岡山 → JR 新神戶",
+  "seat": "指定席／自由席",
+  "cost": "¥0（JR Pass）",
+  "note": "關西廣域周遊券涵蓋岡山–新神戶段山陽新幹線"
+ },
+ {
+  "id": "jr_5",
+  "date": "2027/01/26",
+  "day": "D6",
+  "t": "07:32–08:47",
+  "train": "JR特急 きのさき 1号（城崎 1 號）",
+  "route": "JR 京都 → JR 福知山",
+  "seat": "全車指定席（必劃位）",
+  "cost": "¥0（JR Pass）",
+  "note": "D6 天橋立・伊根一日遊去程，需提前劃位"
+ },
+ {
+  "id": "jr_6",
+  "date": "2027/01/26",
+  "day": "D6",
+  "t": "08:55–09:33",
+  "train": "丹後接力 1 号（京都丹後鐵道）",
+  "route": "丹鐵 福知山 → 丹鐵 天橋立",
+  "seat": "指定席／自由席",
+  "cost": "¥0（JR Pass）",
+  "note": "關西廣域周遊券適用丹後鐵道；劃位依現場確認"
+ },
+ {
+  "id": "jr_7",
+  "date": "2027/01/26",
+  "day": "D6",
+  "t": "18:09–20:21",
+  "train": "特急 はしだて（丹鐵＋JR 直通）",
+  "route": "丹鐵 天橋立 → JR 京都",
+  "seat": "指定席（必劃位）",
+  "cost": "¥0（JR Pass）",
+  "note": "D6 回程直通京都，需提前劃位"
+ }
+];
+
+const DAYS=[
+ {
+  "id": "D1",
+  "date": "01/21",
+  "wd": "四",
+  "theme": "出發抵關西 → 換 JR Pass → 和歌山溫泉夜",
+  "stay": "Dormy Inn Premium 和歌山（紀州之湯）",
+  "stops": [
+   {
+    "id": "s_D1_0",
+    "t": "05:20–09:03",
+    "title": "彰化出發 → 桃園國際機場第一航廈",
+    "mode": "JR電車",
+    "move": 1,
+    "dur": "約 3h40m",
+    "detail": "家 05:20–05:50 → 台鐵彰化 05:58 → 08:12 台鐵中壢 → 08:15–08:22 機捷老街溪 08:33 → 09:03 桃機一航廈（或機場接送）",
+    "note": "建議 11:40 開始排隊辦理登機報到；行動電源須隨身"
+   },
+   {
+    "id": "s_D1_1",
+    "t": "14:40–17:55",
+    "title": "台灣虎航 IT 212 桃園 T1 → 關西機場 T1",
+    "mode": "飛機",
+    "move": 1,
+    "dur": "2h15m",
+    "detail": "TPE 桃園第一航廈 14:40 起飛 → KIX 關西國際機場第一航廈 17:55 抵達",
+    "note": "下機依序過檢疫、入境審查（各自掃護照＋VJW QR）、領行李、海關電子申報；抵達後開通 eSIM（代碼可登入後存於私人備註）"
+   },
+   {
+    "id": "s_D1_2",
+    "t": "18:10–18:45",
+    "title": "JR 綠色窗口換 JR 關西廣域周遊券 & 劃位指定席",
+    "mode": "參觀",
+    "dur": "約 35 分",
+    "detail": "兌換 JR Pass 並一次劃好 D2 黑潮號（くろしお 16号／26号）及 D6 天橋立特急指定席",
+    "note": "請留意關西廣域周遊券為連續 5 日有效，確認啟用起始日"
+   },
+   {
+    "id": "s_D1_3",
+    "t": "18:48–19:44",
+    "title": "JR 關西空港 → 日根野 → JR 和歌山",
+    "mode": "JR電車",
+    "move": 1,
+    "dur": "56 分",
+    "detail": "JR 関西空港 18:48 発 → 18:58 JR 日根野（轉車）19:13 発 → 19:44 JR 和歌山"
+   },
+   {
+    "id": "s_D1_4",
+    "t": "19:44–20:00",
+    "title": "步行至 Dormy Inn Premium 和歌山 Check-in",
+    "mode": "步行",
+    "move": 1,
+    "dur": "約 6 分",
+    "detail": "JR 和歌山站步行至飯店辦理入住、放行李",
+    "note": "館內有天然溫泉大浴場「紀州之湯」與免費夜鳴拉麵",
+    "links": [
+     {
+      "url": "https://maps.app.goo.gl/2jjbEeUxF3X9FaPWA",
+      "title": "Dormy Inn Premium 和歌山（Google 地圖）",
+      "desc": "〒640-8331 和歌山県和歌山市美園町3-36",
+      "img": "",
+      "site": "maps.app.goo.gl"
+     }
+    ]
+   },
+   {
+    "id": "s_D1_5",
+    "t": "20:00–21:30",
+    "title": "晚餐：サンキョー 和歌山駅前店（Sankyo）",
+    "mode": "用餐",
+    "dur": "約 1.5 小時",
+    "detail": "〒640-8342 和歌山県和歌山市友田町4-130 1階",
+    "note": "飯店步行可達；飯後回飯店泡紀州之湯休息",
+    "links": [
+     {
+      "url": "https://maps.app.goo.gl/v8V3hcvT8XcfoRQe9",
+      "title": "Sankyo Wakayama-Ekimae branch（Google 地圖）",
+      "desc": "サンキョー和歌山駅前店",
+      "img": "",
+      "site": "maps.app.goo.gl"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "D2",
+  "date": "01/22",
+  "wd": "五",
+  "theme": "和歌山電鐵貓站長 → 臨空城 Outlet → 岡山",
+  "stay": "岡山站前 APA 飯店（玄要之湯）",
+  "stops": [
+   {
+    "id": "s_D2_0",
+    "t": "06:20–07:20",
+    "title": "晨間泡湯、自費早餐 → 步行至 JR 和歌山站",
+    "mode": "溫泉",
+    "dur": "1 小時",
+    "detail": "06:20–06:50 泡溫泉｜07:00–07:15 早餐｜07:15–07:20 步行至車站寄行李／搭車"
+   },
+   {
+    "id": "s_D2_1",
+    "t": "07:30–07:52",
+    "title": "和歌山電鐵 貴志川線：和歌山 → 伊太祈曾",
+    "mode": "和歌山電鐵",
+    "move": 1,
+    "dur": "22 分",
+    "detail": "特色列車代碼：ミュ/M（小玉博物館號★★★★★）、たま/T（小玉電車★★★★★）、うめ/U（梅星電車★★★★☆）、いちご/I（草莓電車★★★★☆）、チャ/C（查金頓）、動物/D",
+    "note": "可於車站購買和歌山電鐵一日乘車券"
+   },
+   {
+    "id": "s_D2_2",
+    "t": "07:52–08:35",
+    "title": "伊太祈曾車庫 & 伊太祈曾神社",
+    "mode": "參觀",
+    "dur": "43 分",
+    "detail": "拍攝全線唯一特色電車車庫；步行 5 分鐘參拜伊太祈曾神社（供奉「木之神」，有獨特木製御守）",
+    "note": "四代玉貓站長通常週一、週五公休（由二代玉或實習站長代理）"
+   },
+   {
+    "id": "s_D2_3",
+    "t": "08:37–09:54",
+    "title": "伊太祈曾 → 和歌山 → 貴志站",
+    "mode": "和歌山電鐵",
+    "move": 1,
+    "dur": "1h17m",
+    "detail": "08:37 伊太祈曾 → 08:56 和歌山｜轉乘 09:21 和歌山 → 09:54 貴志"
+   },
+   {
+    "id": "s_D2_4",
+    "t": "09:54–10:25",
+    "title": "貴志站：貓站長拜訪・小玉神社・小玉咖啡廳",
+    "mode": "參觀",
+    "dur": "約 30 分",
+    "detail": "檜木皮貓耳屋頂車站、月台「小玉神社」、站內「たまカフェ」貓掌拉花拿鐵與貓臉甜點",
+    "note": "二代玉貓站長值勤時間 10:00–16:00（通常週三、四公休）"
+   },
+   {
+    "id": "s_D2_5",
+    "t": "10:30–11:02",
+    "title": "和歌山電鐵：貴志 → 和歌山",
+    "mode": "和歌山電鐵",
+    "move": 1,
+    "dur": "32 分",
+    "detail": "回到 JR 和歌山站取行李、準備搭指定席特急"
+   },
+   {
+    "id": "s_D2_6",
+    "t": "11:50–12:35",
+    "title": "JR特急くろしお 16号（指定席）→ 日根野 → 臨空城",
+    "mode": "JR特急",
+    "move": 1,
+    "dur": "45 分",
+    "detail": "JR 和歌山 11:50（くろしお 16号 指定席）→ 12:08 JR 日根野｜轉 12:19 → 12:24 りんくうタウン → 步行約 10 分至餐廳",
+    "links": [
+     {
+      "url": "https://maps.app.goo.gl/CUkBCDx3mJF51y3r6",
+      "title": "大起水産回転寿司 りんくうシークル店（Google 地圖）",
+      "desc": "臨空城站步行直達",
+      "img": "",
+      "site": "maps.app.goo.gl"
+     }
+    ]
+   },
+   {
+    "id": "s_D2_7",
+    "t": "12:35–13:30",
+    "title": "午餐：大起水産回転寿司 りんくうシークル店",
+    "mode": "用餐",
+    "dur": "55 分",
+    "detail": "營業時間 11:00–22:00；飯後步行 10 分前往 Outlet"
+   },
+   {
+    "id": "s_D2_8",
+    "t": "13:40–16:20",
+    "title": "臨空城 Rinku Premium Outlets 逛街",
+    "mode": "購物",
+    "dur": "2h40m",
+    "detail": "16:20 結束逛街，步行 10 分回りんくうタウン車站",
+    "links": [
+     {
+      "url": "https://platinumaps.jp/d/premiumoutlets-rinku?culture=en&category=all&floor=2F",
+      "title": "Rinku Premium Outlets 樓層互動地圖",
+      "desc": "2F 品牌與餐飲分佈",
+      "img": "",
+      "site": "platinumaps.jp"
+     }
+    ]
+   },
+   {
+    "id": "s_D2_9",
+    "t": "16:53–19:05",
+    "title": "臨空城 → 日根野（黑潮 26 號）→ 新大阪（新幹線）→ 岡山",
+    "mode": "新幹線",
+    "move": 1,
+    "dur": "2h12m",
+    "detail": "16:53 りんくうタウン → 16:57 日根野｜17:08 くろしお 26号（指定席）→ 17:51 新大阪｜18:17 山陽新幹線 → 19:05 JR 岡山",
+    "note": "抵達 JR 岡山後步行約 10 分至岡山站前 APA 飯店 Check-in"
+   },
+   {
+    "id": "s_D2_10",
+    "t": "19:30–21:00",
+    "title": "晚餐＆採買：AEON MALL 岡山 ＋ 唐吉訶德岡山駅前店",
+    "mode": "購物",
+    "dur": "1.5 小時",
+    "detail": "1F AEON STYLE 超市熟食與生魚片近 20 排，晚間常有生魚片大打折與岡山晴王點心；唐吉訶德營業至 02:00",
+    "links": [
+     {
+      "url": "https://maps.app.goo.gl/wpm5o6ZHzhyyGFxT7",
+      "title": "岡山站前 APA 飯店（Google 地圖）",
+      "desc": "〒700-0907 岡山県岡山市北区下石井1-3-12",
+      "img": "",
+      "site": "maps.app.goo.gl"
+     },
+     {
+      "url": "https://share.google/YgH89rOQdVK320TYv",
+      "title": "AEON MALL 岡山 永旺夢樂城",
+      "desc": "イオンモール岡山",
+      "img": "",
+      "site": "share.google"
+     },
+     {
+      "url": "https://maps.app.goo.gl/A77S19VZ3siSWCup7",
+      "title": "ドン・キホーテ 岡山駅前店（Google 地圖）",
+      "desc": "營業至凌晨 02:00",
+      "img": "",
+      "site": "maps.app.goo.gl"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "D3",
+  "date": "01/23",
+  "wd": "六",
+  "theme": "倉敷美觀地區一日散策 → 三井 Outlet 倉敷",
+  "stay": "岡山站前 APA 飯店（玄要之湯）",
+  "stops": [
+   {
+    "id": "s_D3_0",
+    "t": "06:40–07:40",
+    "title": "晨間泡湯、自費早餐 → 步行至 JR 岡山站",
+    "mode": "溫泉",
+    "dur": "1 小時",
+    "detail": "06:40–07:10 玄要之湯｜07:20–07:30 早餐｜07:30–07:40 步行至 JR 岡山站"
+   },
+   {
+    "id": "s_D3_1",
+    "t": "07:49–08:06",
+    "title": "JR 山陽本線：岡山 → 倉敷",
+    "mode": "JR電車",
+    "move": 1,
+    "dur": "17 分",
+    "detail": "抵達倉敷站南口，步行 5 分鐘至大橋家住宅"
+   },
+   {
+    "id": "s_D3_2",
+    "t": "08:20–11:00",
+    "title": "倉敷美觀上半場：大橋家住宅 → 阿智神社 → 白壁老街倉敷川畔",
+    "mode": "步行",
+    "dur": "2h40m",
+    "detail": "08:20–09:00 大橋家住宅（1793 年倉敷格子）｜09:05–10:00 阿智神社（鶴形山居高臨下）｜10:00–11:00 白壁老街・倉敷川手搖木船",
+    "note": "順路可逛丹寧街、林源十郎商店、えびす商店街、星野仙一記念館",
+    "links": [
+     {
+      "url": "https://maps.app.goo.gl/nEu266gxw4RmwUok8",
+      "title": "倉敷丹寧街（Google 地圖）",
+      "desc": "牛仔丹寧特色街區",
+      "img": "",
+      "site": "maps.app.goo.gl"
+     },
+     {
+      "url": "https://maps.app.goo.gl/xYRKsmdSbKjeptcZ7",
+      "title": "林源十郎商店（Google 地圖）",
+      "desc": "生活設計選物聚落",
+      "img": "",
+      "site": "maps.app.goo.gl"
+     },
+     {
+      "url": "https://maps.app.goo.gl/qDDQMF8q1krHhbxa8",
+      "title": "えびす商店街（Google 地圖）",
+      "desc": "倉敷在地商店街",
+      "img": "",
+      "site": "maps.app.goo.gl"
+     },
+     {
+      "url": "https://maps.app.goo.gl/pN9ZnUgipbMXjLym7",
+      "title": "星野仙一記念館（Google 地圖）",
+      "desc": "倉敷美觀區域",
+      "img": "",
+      "site": "maps.app.goo.gl"
+     }
+    ]
+   },
+   {
+    "id": "s_D3_3",
+    "t": "11:00–12:00",
+    "title": "午餐：有鄰庵 岡山希少和牛店",
+    "mode": "用餐",
+    "dur": "1 小時",
+    "detail": "主打岡山千屋牛、朝日米、倉敷雞蛋與黃韭特製醬油：肉山雲海烤牛肉丼（乾冰白煙）、炙燒牛排丼、千屋牛烤牛肉三吃、黑毛和牛拉麵、烤牛肉握壽司拼盤",
+    "links": [
+     {
+      "url": "https://maps.app.goo.gl/ZLAwroupux8jnyzm6",
+      "title": "有鄰庵 岡山希少和牛店（Google 地圖）",
+      "desc": "倉敷美觀千屋牛料理",
+      "img": "",
+      "site": "maps.app.goo.gl"
+     },
+     {
+      "url": "https://tabelog.com/tw/okayama/A3302/A330201/33019117/dtlmenu/",
+      "title": "有鄰庵 Tabelog 菜單",
+      "desc": "餐點價位參考",
+      "img": "",
+      "site": "tabelog.com"
+     }
+    ]
+   },
+   {
+    "id": "s_D3_4",
+    "t": "12:00–14:00",
+    "title": "倉敷美觀下半場：舊大原家住宅（語らい座）→ 大原美術館",
+    "mode": "參觀",
+    "dur": "2 小時",
+    "detail": "舊大原家住宅（倉敷海參壁）約 45 分 → 大原美術館（埃爾·格列柯《受胎告知》、莫內、畢卡索真跡）約 1.5 小時"
+   },
+   {
+    "id": "s_D3_5",
+    "t": "14:10–17:00",
+    "title": "Ario 倉敷 ＋ 三井 OUTLET PARK 倉敷",
+    "mode": "購物",
+    "dur": "約 2h50m",
+    "detail": "走天橋約 10 分直通倉敷站北口，連逛 Ario 倉敷與三井 Outlet 倉敷"
+   },
+   {
+    "id": "s_D3_6",
+    "t": "17:00–17:35",
+    "title": "晚餐：梅之木味噌豬排（みそかつ梅の木）",
+    "mode": "用餐",
+    "dur": "約 35–50 分",
+    "detail": "晚間營業 17:00–20:20；若用餐時間拉長可搭下班 JR 回岡山",
+    "links": [
+     {
+      "url": "https://maps.app.goo.gl/ezvvvwHkBVccpgrb6",
+      "title": "みそかつ梅の木（Google 地圖）",
+      "desc": "倉敷人氣味噌豬排老店",
+      "img": "",
+      "site": "maps.app.goo.gl"
+     }
+    ]
+   },
+   {
+    "id": "s_D3_7",
+    "t": "17:39–17:57",
+    "title": "JR 山陽本線：倉敷 → 岡山",
+    "mode": "JR電車",
+    "move": 1,
+    "dur": "18 分",
+    "detail": "返回岡山站前 APA 飯店，泡玄要之湯休息"
+   },
+   {
+    "id": "s_D3_b1",
+    "t": "18:00–19:30",
+    "title": "晚餐備案：岡山そだち（JA 全農千屋牛黑毛和牛燒肉）",
+    "mode": "用餐",
+    "backup": 1,
+    "dur": "1.5 小時",
+    "detail": "位於岡山站附近，JA 全農直營正宗千屋牛燒肉（若不在倉敷吃梅之木可改吃這間）"
+   }
+  ]
+ },
+ {
+  "id": "D4",
+  "date": "01/24",
+  "wd": "日",
+  "theme": "神戶一日：北野異人館 → 神戶牛 → 三宮＆神戶港夜景",
+  "stay": "東橫 INN 神戶三宮站前",
+  "stops": [
+   {
+    "id": "s_D4_0",
+    "t": "06:20–07:30",
+    "title": "晨間泡湯、退房 → 步行至 JR 岡山站",
+    "mode": "溫泉",
+    "dur": "1h10m",
+    "detail": "06:20–07:10 溫泉與整裝｜07:20–07:30 步行至 JR 岡山站"
+   },
+   {
+    "id": "s_D4_1",
+    "t": "07:44–08:15",
+    "title": "山陽新幹線：JR 岡山 → JR 新神戶",
+    "mode": "新幹線",
+    "move": 1,
+    "dur": "31 分",
+    "detail": "關西廣域周遊券可搭乘岡山–新神戶段山陽新幹線；可先至車站或飯店寄放行李"
+   },
+   {
+    "id": "s_D4_2",
+    "t": "08:40–11:00",
+    "title": "北野異人館街散策 ＋ 星巴克神戶北野異人館店",
+    "mode": "步行",
+    "dur": "約 2h20m",
+    "detail": "新神戶站西口步行 8 分鐘；免費入場「萊茵館」、2 館券「風見雞之館＋萌黃之館」¥800；百年木造洋房星巴克拍照打卡",
+    "note": "順路先到東橫 INN 神戶三宮站前寄放行李"
+   },
+   {
+    "id": "s_D4_3",
+    "t": "11:00–12:00",
+    "title": "北野坂下坡散策 → 生田神社（生田之森）",
+    "mode": "參觀",
+    "dur": "1 小時",
+    "detail": "沿北野坂下坡步行約 12 分鐘，參拜 1,800 年歷史的生田神社與後方治癒系森林「生田之森」"
+   },
+   {
+    "id": "s_D4_4",
+    "t": "12:00–13:30",
+    "title": "午餐：神戶牛排 Ishida. 本店",
+    "mode": "用餐",
+    "dur": "1.5 小時",
+    "detail": "Kobe Beef Steak Ishida. Main-Shop（神戶牛鐵板燒）",
+    "links": [
+     {
+      "url": "https://tabelog.com/tw/hyogo/A2801/A280101/28032718/party/",
+      "title": "神戶牛排 Ishida. 本店 Tabelog 套餐清單",
+      "desc": "午間／晚間套餐參考",
+      "img": "",
+      "site": "tabelog.com"
+     }
+    ]
+   },
+   {
+    "id": "s_D4_5",
+    "t": "13:30–16:30",
+    "title": "三宮駅前商店街 → 舊居留地十五番館 → 元町・南京町中華街",
+    "mode": "購物",
+    "dur": "3 小時",
+    "detail": "4 大商店街：三宮中心街（20:00 打烊）、高架商店街 Piazza Kobe（逾 120 間個性小店）、三宮本通（近大丸有 HARBS、歇斯底里果醬可麗餅）、Sankita 通；南京町必吃「老祥記」豚饅頭（3 個約 ¥300）",
+    "links": [
+     {
+      "url": "https://maps.app.goo.gl/E1uxtq9Y25bdSMg7A",
+      "title": "神戶三宮中心街（Google 地圖）",
+      "desc": "Sannomiya Center Gai",
+      "img": "",
+      "site": "maps.app.goo.gl"
+     },
+     {
+      "url": "https://maps.app.goo.gl/TAxdPFLS7JEFB4UH7",
+      "title": "神戶三宮高架商店街 Piazza Kobe（Google 地圖）",
+      "desc": "全長 400 公尺高架下商店街",
+      "img": "",
+      "site": "maps.app.goo.gl"
+     },
+     {
+      "url": "https://www.bring-you.info/zh-tw/kobe",
+      "title": "神戶景點與行程參考攻略",
+      "desc": "Bring You 神戶旅遊指南",
+      "img": "",
+      "site": "bring-you.info"
+     }
+    ]
+   },
+   {
+    "id": "s_D4_6",
+    "t": "16:30–18:30",
+    "title": "美利堅公園・神戶港塔・Harborland 港灣夜景",
+    "mode": "步行",
+    "dur": "2 小時",
+    "detail": "冬季約 17:15 天黑，一次收神戶港塔、BE KOBE 地標與 Mosaic 廣場摩天輪千萬夜景"
+   },
+   {
+    "id": "s_D4_7",
+    "t": "18:30–20:15",
+    "title": "晚餐：Kobe Cook World Buffet 港灣店",
+    "mode": "用餐",
+    "dur": "1h45m",
+    "detail": "科比庫克世界自助餐 Harborland 店（飯後步行前往 JR 神戶站）",
+    "links": [
+     {
+      "url": "https://www.kobecook-wb.jp/shop/detail.php?harborland#epark",
+      "title": "Kobe Cook World Buffet Harborland 官網",
+      "desc": "營業資訊與候位",
+      "img": "",
+      "site": "kobecook-wb.jp"
+     }
+    ]
+   },
+   {
+    "id": "s_D4_8",
+    "t": "20:33–20:50",
+    "title": "JR 神戶 → JR 三宮 → 東橫 INN 神戶三宮站前",
+    "mode": "JR電車",
+    "move": 1,
+    "dur": "約 15 分",
+    "detail": "JR 神戸 20:33 発 → 20:36 JR 三ノ宮 → 步行回飯店休息"
+   },
+   {
+    "id": "s_D4_b1",
+    "t": "12:00–13:00",
+    "title": "午餐備案：吉兵衛 豬排丼 三宮總店",
+    "mode": "用餐",
+    "backup": 1,
+    "dur": "1 小時",
+    "detail": "三宮地下街元祖平價豬排丼（約 ¥800）"
+   },
+   {
+    "id": "s_D4_b2",
+    "t": "20:45–21:30",
+    "title": "宵夜備案：一蘭拉麵 三宮店",
+    "mode": "用餐",
+    "backup": 1,
+    "dur": "45 分",
+    "links": [
+     {
+      "url": "https://maps.app.goo.gl/kTGvSoT4EjcKcKhY9",
+      "title": "一蘭 三宮店（Google 地圖）",
+      "desc": "三宮站周邊",
+      "img": "",
+      "site": "maps.app.goo.gl"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "D5",
+  "date": "01/25",
+  "wd": "一",
+  "theme": "有馬溫泉「太閤之湯」一日慢旅 → 移動至京都",
+  "stay": "APA 飯店〈京都駅堀川通〉",
+  "stops": [
+   {
+    "id": "s_D5_0",
+    "t": "07:30–08:30",
+    "title": "東橫 INN 免費自助早餐 → 步行至三宮地鐵站",
+    "mode": "用餐",
+    "dur": "1 小時",
+    "detail": "免費早餐供應時間 06:30–09:00；08:20 退房出發至三宮站，早上進站前再啟用數位套票 QR Code",
+    "note": "⚠️ 切勿提前誤按「開始使用」神戶市營地鐵太閤之湯 ¥2,700 數位套票！平日全含不需補價差或入湯稅",
+    "links": [
+     {
+      "url": "https://app.surutto-qrtto.com/tabs/home/merchandises/select-ticket?agency-id=KB&item=SA_KB_000006",
+      "title": "神戶市營地下鐵版・有馬溫泉太閤之湯數位套票（¥2,700）",
+      "desc": "Surutto QRtto 購票頁面",
+      "img": "",
+      "site": "app.surutto-qrtto.com"
+     },
+     {
+      "url": "https://www.toyoko-inn.com/china/campaign/breakfast_style/",
+      "title": "東橫 INN 免費自助早餐說明",
+      "desc": "提供時間 06:30–09:00",
+      "img": "",
+      "site": "toyoko-inn.com"
+     }
+    ]
+   },
+   {
+    "id": "s_D5_1",
+    "t": "08:36–09:07",
+    "title": "神戶市營地鐵＋神戶電鐵：三宮 → 谷上 → 有馬口 → 有馬溫泉",
+    "mode": "私鐵／地鐵",
+    "move": 1,
+    "dur": "31 分",
+    "detail": "三宮 08:36 → 08:47 谷上（對面月台免出站轉車）08:51 → 09:02 有馬口 09:04 → 09:07 有馬溫泉",
+    "note": "抵達有馬溫泉站可先寄物、泡太閤之足湯、吃竹中肉店（09:30 開門）黑毛和牛可樂餅"
+   },
+   {
+    "id": "s_D5_2",
+    "t": "09:42–14:00",
+    "title": "有馬溫泉「太閤之湯」＋ 免費接駁車",
+    "mode": "溫泉",
+    "dur": "約 4 小時",
+    "detail": "10:00–22:00 營業（最終入館 21:00）；加購「太閤夢蒸樂」岩盤浴憑套票半價 ¥275\n接駁車（車站→館內）：09:42、09:56、10:12、10:27、10:42、10:56\n接駁車（館內→車站）：13:00、13:20、13:38、14:00、14:20、14:38",
+    "note": "預計搭 09:42 免費接駁小巴上山、14:00 搭回車站",
+    "links": [
+     {
+      "url": "https://maps.app.goo.gl/aozBMRQPfCGE7xfj8",
+      "title": "有馬溫泉 太閤之湯（Google 地圖）",
+      "desc": "金湯・銀湯・碳酸泉一次滿足",
+      "img": "",
+      "site": "maps.app.goo.gl"
+     },
+     {
+      "url": "https://harimap.com/arima-taiko-no-yu-guide/",
+      "title": "太閤之湯完整攻略與接駁車時刻表",
+      "desc": "harimap 參考指南",
+      "img": "",
+      "site": "harimap.com"
+     }
+    ]
+   },
+   {
+    "id": "s_D5_3",
+    "t": "14:00–16:00",
+    "title": "午餐（鰻 おおやま）＋ 有馬溫泉湯本坂散策",
+    "mode": "步行",
+    "dur": "2 小時",
+    "detail": "午餐：Unagi Ōyama 鰻 おおやま（11:00–18:00）\n散策：金之湯、有馬本街道（湯本坂）、有馬の工房、Stagione 義式冰淇淋、神戶市立太閤之湯殿館、湯泉神社",
+    "links": [
+     {
+      "url": "https://maps.app.goo.gl/jN847q9czr3WCXJM7",
+      "title": "Unagi Ōyama 鰻 おおやま（Google 地圖）",
+      "desc": "11:00–18:00",
+      "img": "",
+      "site": "maps.app.goo.gl"
+     },
+     {
+      "url": "https://maps.app.goo.gl/ENqWw8i39naVhurN9",
+      "title": "金の湯（Google 地圖）",
+      "desc": "有馬溫泉名湯",
+      "img": "",
+      "site": "maps.app.goo.gl"
+     },
+     {
+      "url": "https://maps.app.goo.gl/JgQpud2XTyVHcpqJ6",
+      "title": "有馬本街道 湯本坂（Google 地圖）",
+      "desc": "老街逛街吃甜點",
+      "img": "",
+      "site": "maps.app.goo.gl"
+     },
+     {
+      "url": "https://maps.app.goo.gl/ngsfZjBLJLWWxU5n9",
+      "title": "arima gelateria Stagione（Google 地圖）",
+      "desc": "有馬人氣義式冰淇淋",
+      "img": "",
+      "site": "maps.app.goo.gl"
+     },
+     {
+      "url": "https://maps.app.goo.gl/ArCQLdmTavrxMMdF9",
+      "title": "神戶市立太閤の湯殿館（Google 地圖）",
+      "desc": "豐臣秀吉湯殿遺跡資料館",
+      "img": "",
+      "site": "maps.app.goo.gl"
+     },
+     {
+      "url": "https://maps.app.goo.gl/SB55hAE2xzHkbt2bA",
+      "title": "湯泉神社（Google 地圖）",
+      "desc": "有馬溫泉守護神社",
+      "img": "",
+      "site": "maps.app.goo.gl"
+     }
+    ]
+   },
+   {
+    "id": "s_D5_4",
+    "t": "16:39–17:52",
+    "title": "有馬溫泉 → 谷上 → 新神戶 → JR 京都",
+    "mode": "新幹線",
+    "move": 1,
+    "dur": "1h13m",
+    "detail": "有馬溫泉 16:39 → 16:43 有馬口 16:44 → 16:55 谷上 16:59 → 17:07 新神戶（掃 QR 出站）｜17:24 新神戶 → 17:52 京都",
+    "note": "⚠️ 注意：JR 關西廣域周遊券不可搭「新大阪–京都」東海道新幹線！若使用 Pass 須於新大阪改搭 JR 在來線新快速往京都，或另購該段新幹線票"
+   },
+   {
+    "id": "s_D5_5",
+    "t": "18:00–18:30",
+    "title": "步行至 APA 飯店〈京都駅堀川通〉Check-in",
+    "mode": "步行",
+    "move": 1,
+    "dur": "約 10 分",
+    "detail": "JR 京都站步行約 7–10 分至飯店放行李",
+    "links": [
+     {
+      "url": "https://maps.app.goo.gl/haHgaTVKrJ8A92hg9",
+      "title": "APA 飯店〈京都駅堀川通〉（Google 地圖）",
+      "desc": "〒600-8236 京都府京都市下京区油小路通塩小路西油小路町1番地",
+      "img": "",
+      "site": "maps.app.goo.gl"
+     }
+    ]
+   },
+   {
+    "id": "s_D5_6",
+    "t": "19:00–20:30",
+    "title": "晚餐：牛カツ京都勝牛（京都駅前店／京都ヨドバシ店）",
+    "mode": "用餐",
+    "dur": "1.5 小時",
+    "detail": "飯後可順逛京都 Yodobashi，回飯店泡大浴場",
+    "links": [
+     {
+      "url": "https://maps.app.goo.gl/pkWw4duvSmr3QEK9A",
+      "title": "牛カツ京都勝牛 京都ヨドバシ店（Google 地圖）",
+      "desc": "炸牛排人氣名店",
+      "img": "",
+      "site": "maps.app.goo.gl"
+     },
+     {
+      "url": "https://maps.app.goo.gl/X6aeM8a3UviWGxEUA",
+      "title": "京都ヨドバシ（Google 地圖）",
+      "desc": "京都站前電器與商場",
+      "img": "",
+      "site": "maps.app.goo.gl"
+     }
+    ]
+   },
+   {
+    "id": "s_D5_b1",
+    "t": "19:00–20:30",
+    "title": "晚餐備案：すし酒場 さしす ／ 拉麵小路 ／ がんこ迴轉壽司",
+    "mode": "用餐",
+    "backup": 1,
+    "dur": "1.5 小時",
+    "detail": "京都站周邊替代美食：すし酒場 さしす、京都拉麵小路、海鮮回転寿司がんこ 京都ヨドバシ店",
+    "links": [
+     {
+      "url": "https://maps.app.goo.gl/NE5DN5xbQxZKtWPs6",
+      "title": "すし酒場 さしす（Google 地圖）",
+      "desc": "京都人氣壽司酒場",
+      "img": "",
+      "site": "maps.app.goo.gl"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "D6",
+  "date": "01/26",
+  "wd": "二",
+  "theme": "海之京都：天橋立・傘松公園・成相寺・伊根舟屋",
+  "stay": "APA 飯店〈京都駅堀川通〉",
+  "stops": [
+   {
+    "id": "s_D6_0",
+    "t": "06:10–07:10",
+    "title": "晨間泡湯 → 步行至 JR 京都站",
+    "mode": "溫泉",
+    "dur": "1 小時",
+    "detail": "06:10–06:50 溫泉整裝｜07:00–07:10 步行至 JR 京都站準備搭特急"
+   },
+   {
+    "id": "s_D6_1",
+    "t": "07:32–09:33",
+    "title": "JR特急城崎 1 號 → 福知山 → 丹鐵丹後接力 1 號 → 天橋立",
+    "mode": "JR特急",
+    "move": 1,
+    "dur": "2h01m",
+    "detail": "JR 京都 07:32（きのさき 1号 全車指定席）→ 08:47 福知山｜丹鐵福知山 08:55（丹後接力 1 号）→ 09:33 天橋立",
+    "note": "抵站後至天橋立觀光協會（09:00–16:45）或天橋立碼頭買「海的京都 天橋立・伊根周遊券 1Day」"
+   },
+   {
+    "id": "s_D6_2",
+    "t": "09:40–10:12",
+    "title": "智恩寺・迴旋橋 → 天橋立觀光船（天橋立棧橋 → 一之宮棧橋）",
+    "mode": "觀光船／纜車",
+    "move": 1,
+    "dur": "32 分",
+    "detail": "09:50 抵智恩寺與天橋立棧橋｜10:00–10:12 搭天橋立觀光船至一之宮棧橋",
+    "links": [
+     {
+      "url": "https://maps.app.goo.gl/S3hQ9sJCgkyG8kmA8",
+      "title": "智恩寺・迴旋橋・天橋立棧橋（Google 地圖）",
+      "desc": "出站步行約 5 分鐘",
+      "img": "",
+      "site": "maps.app.goo.gl"
+     }
+    ]
+   },
+   {
+    "id": "s_D6_3",
+    "t": "10:15–13:10",
+    "title": "元伊勢籠神社 → 傘松公園纜車 → 成相寺登山巴士往返",
+    "mode": "觀光船／纜車",
+    "dur": "2h55m",
+    "detail": "10:15–10:40 にしがき府中店｜10:45–11:00 元伊勢籠神社｜11:00–11:10 府中駅→笠松駅纜車｜11:10–11:25 傘松公園（股のぞき發祥地）｜11:30–11:36 登山巴士→成相寺（11:40–12:00 參拜）｜12:10–12:16 或 12:40–12:46 登山巴士下山｜13:00–13:10 纜車回府中駅",
+    "note": "平日登山巴士：傘松公園每小時 :00、:30 發車；成相寺回程每小時 :10、:40 發車",
+    "links": [
+     {
+      "url": "https://www.tankai.jp/tw/bus/nariai-mountain-bus/",
+      "title": "成相寺登山巴士時刻表（丹海官網）",
+      "desc": "平日 09:30–16:00 每半小時一班",
+      "img": "",
+      "site": "tankai.jp"
+     }
+    ]
+   },
+   {
+    "id": "s_D6_4",
+    "t": "13:15–14:10",
+    "title": "午餐：籠屋 mizunoto オーベルジュ",
+    "mode": "用餐",
+    "dur": "55 分",
+    "detail": "籠神社旁用餐，準備銜接 14:26 丹海巴士前往伊根",
+    "links": [
+     {
+      "url": "https://maps.app.goo.gl/2PvCChzAUeQNUXio8",
+      "title": "籠屋 mizunoto オーベルジュ（Google 地圖）",
+      "desc": "元伊勢籠神社周邊餐廳",
+      "img": "",
+      "site": "maps.app.goo.gl"
+     }
+    ]
+   },
+   {
+    "id": "s_D6_5",
+    "t": "14:26–15:35",
+    "title": "丹海巴士往伊根 → 伊根灣遊覽船 → 巴士至平田",
+    "mode": "巴士",
+    "move": 1,
+    "dur": "1h09m",
+    "detail": "14:26 元伊勢籠神社 → 14:53 伊根湾めぐり・日出｜15:00–15:25 伊根灣遊覽船｜15:32 日出 → 15:35 平田",
+    "note": "元伊勢籠神社往伊根參考班次：12:10、13:31、14:26",
+    "links": [
+     {
+      "url": "https://www.tankai.jp/routebus/timetable/",
+      "title": "丹後海陸交通 路線巴士時刻表",
+      "desc": "天橋立・伊根巴士即時查詢",
+      "img": "",
+      "site": "tankai.jp"
+     }
+    ]
+   },
+   {
+    "id": "s_D6_6",
+    "t": "15:35–16:40",
+    "title": "伊根舟屋精華不回頭散步（平田 → 向井酒造 → 伊根浦公園）",
+    "mode": "步行",
+    "dur": "約 1 小時",
+    "detail": "1. 向井酒造（平田站走 1 分，免費試飲伊根滿開）\n2. 伊根浦公園（往北走 2 分，海邊平視舟屋群）\n3. ともぶと屋 Tomobuto-Ya（¥300 參觀或 ¥1,000 關東煮暖身）\n4. 幸洋丸（¥200 拍船庫望向青島）",
+    "links": [
+     {
+      "url": "https://maps.app.goo.gl/opsbzAJJR8aakCPq9",
+      "title": "平田 巴士站（Google 地圖）",
+      "desc": "伊根散步起點",
+      "img": "",
+      "site": "maps.app.goo.gl"
+     },
+     {
+      "url": "https://maps.app.goo.gl/4d9pRu1xbny3gHt99",
+      "title": "向井酒造（Google 地圖）",
+      "desc": "伊根滿開名酒試飲",
+      "img": "",
+      "site": "maps.app.goo.gl"
+     },
+     {
+      "url": "https://maps.app.goo.gl/8KbUu5q9sgc8TWxT7",
+      "title": "伊根浦公園（Google 地圖）",
+      "desc": "舟屋群海景視角",
+      "img": "",
+      "site": "maps.app.goo.gl"
+     },
+     {
+      "url": "https://maps.app.goo.gl/YR7KcACNXQpJXqT9A",
+      "title": "ともぶと屋 Tomobuto-Ya（Google 地圖）",
+      "desc": "舟屋參觀與關東煮",
+      "img": "",
+      "site": "maps.app.goo.gl"
+     },
+     {
+      "url": "https://maps.app.goo.gl/U8E2EW6KjrkV3erk8",
+      "title": "幸洋丸（Google 地圖）",
+      "desc": "船庫內部參觀拍照",
+      "img": "",
+      "site": "maps.app.goo.gl"
+     }
+    ]
+   },
+   {
+    "id": "s_D6_7",
+    "t": "16:47–20:21",
+    "title": "丹海巴士回天橋立 → 特急はしだて（指定席）直通 JR 京都",
+    "mode": "JR特急",
+    "move": 1,
+    "dur": "3h34m",
+    "detail": "16:47 伊根 → 17:47 天橋立駅｜18:09 天橋立（特急はしだて 指定席）→ 20:21 JR 京都",
+    "note": "此段特急直通京都，務必提前劃位"
+   },
+   {
+    "id": "s_D6_8",
+    "t": "20:30–21:45",
+    "title": "京都 AVANTI（B1F GEO Mobile）＋ 晚餐 AEON MALL KYOTO",
+    "mode": "購物",
+    "dur": "1h15m",
+    "detail": "Market Garden KOHYO AEON MALL KYOTO Store 晚餐與採買，隨後回 APA 飯店京都駅堀川通",
+    "links": [
+     {
+      "url": "https://maps.app.goo.gl/oVm76Gx479JFpArr8",
+      "title": "京都 AVANTI B1F GEO Mobile（Google 地圖）",
+      "desc": "京都站八條口對面",
+      "img": "",
+      "site": "maps.app.goo.gl"
+     },
+     {
+      "url": "https://maps.app.goo.gl/zqnvri3ZkSq4zZRk9",
+      "title": "Market Garden KOHYO AEON MALL KYOTO（Google 地圖）",
+      "desc": "生鮮熟食與晚餐",
+      "img": "",
+      "site": "maps.app.goo.gl"
+     }
+    ]
+   },
+   {
+    "id": "s_D6_b1",
+    "t": "21:30–22:15",
+    "title": "備案：飯店附近 2nd STREET",
+    "mode": "購物",
+    "backup": 1,
+    "dur": "45 分",
+    "note": "體力還行再順路逛，先不強排",
+    "links": [
+     {
+      "url": "https://maps.app.goo.gl/Ka92F66nP7vRc9Zd7",
+      "title": "2nd STREET（Google 地圖）",
+      "desc": "京都站飯店周邊二手選物店",
+      "img": "",
+      "site": "maps.app.goo.gl"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "D7",
+  "date": "01/27",
+  "wd": "三",
+  "theme": "琵琶湖鐵道巡禮：彥根城 → 長濱黑壁 → 雄琴溫泉 → 近江八幡",
+  "stay": "近江八幡 Comfort Inn",
+  "stops": [
+   {
+    "id": "s_D7_0",
+    "t": "06:10–07:20",
+    "title": "晨間泡湯、退房 → 步行至 JR 京都站",
+    "mode": "溫泉",
+    "dur": "1h10m",
+    "detail": "06:10–06:50 溫泉｜07:10–07:20 步行至 JR 京都站"
+   },
+   {
+    "id": "s_D7_1",
+    "t": "07:33–08:45",
+    "title": "JR 琵琶湖線：京都 → 彥根 → 步行至彥根城",
+    "mode": "JR電車",
+    "move": 1,
+    "dur": "1h12m",
+    "detail": "JR 京都 07:33 → 08:24 JR 彥根（車站寄放行李）→ 08:30–08:45 步行至彥根城"
+   },
+   {
+    "id": "s_D7_2",
+    "t": "08:50–10:40",
+    "title": "國寶彥根城（08:50–09:50）→ 夢京橋城堡大道（09:50–10:40）",
+    "mode": "參觀",
+    "dur": "1h50m",
+    "detail": "國寶彥根城＆玄宮園共通券 ¥1,000（若晚一班車可看 10:30 彥根貓登場）；夢京橋全長約 350 公尺，東側緊鄰「四番町廣場」",
+    "links": [
+     {
+      "url": "https://maps.app.goo.gl/xyPS5r8HWu37bhCt7",
+      "title": "夢京橋 キャッスルロード（Google 地圖）",
+      "desc": "彥根城下町江戶風情老街",
+      "img": "",
+      "site": "maps.app.goo.gl"
+     },
+     {
+      "url": "https://www.biwako-visitors.jp/spot/detail/913/",
+      "title": "夢京橋城堡大道官方介紹",
+      "desc": "滋賀琵琶湖觀光資訊",
+      "img": "",
+      "site": "biwako-visitors.jp"
+     }
+    ]
+   },
+   {
+    "id": "s_D7_3",
+    "t": "10:50–11:15",
+    "title": "JR 琵琶湖線：彥根 → 長濱 → 步行至餐廳",
+    "mode": "JR電車",
+    "move": 1,
+    "dur": "25 分",
+    "detail": "JR 彥根 10:50 → 11:10 JR 長濱 → 步行 5 分鐘至せんなり亭 橙"
+   },
+   {
+    "id": "s_D7_4",
+    "t": "11:30–12:10",
+    "title": "午餐：近江肉料理 せんなり亭 橙",
+    "mode": "用餐",
+    "dur": "40 分",
+    "detail": "品嚐滋賀名產「近江牛」料理",
+    "links": [
+     {
+      "url": "https://maps.app.goo.gl/gzpFcWbu4CJxnUMH7",
+      "title": "近江肉料理 せんなり亭 橙（Google 地圖）",
+      "desc": "長濱人氣近江牛餐廳",
+      "img": "",
+      "site": "maps.app.goo.gl"
+     },
+     {
+      "url": "https://www.sennaritei.jp/site/daidai/",
+      "title": "せんなり亭 橙 官網",
+      "desc": "菜單與營業資訊",
+      "img": "",
+      "site": "sennaritei.jp"
+     }
+    ]
+   },
+   {
+    "id": "s_D7_5",
+    "t": "12:10–13:00",
+    "title": "長濱黑壁廣場散策",
+    "mode": "步行",
+    "dur": "50 分",
+    "detail": "黑壁一號館（黑壁玻璃館，10:00–17:00 免費入館）、黑壁五號館（在地特產與甜點）、黑壁音樂盒館（免費入館）",
+    "links": [
+     {
+      "url": "https://www.kurokabe.co.jp/",
+      "title": "黑壁廣場 Kurokabe Square 官網",
+      "desc": "玻璃工藝與歷史老街",
+      "img": "",
+      "site": "kurokabe.co.jp"
+     }
+    ]
+   },
+   {
+    "id": "s_D7_6",
+    "t": "13:11–14:45",
+    "title": "繞琵琶湖北岸：長濱 → 近江塩津 → 堅田 → 雄琴溫泉",
+    "mode": "JR電車",
+    "move": 1,
+    "dur": "1h34m",
+    "detail": "JR 長浜 13:11 → 13:34 近江塩津（黃金 3 分鐘轉乘）13:37 → 14:38 堅田 14:42 → 14:45 JR おごと温泉",
+    "note": "近江塩津轉車時間僅 3 分鐘，請提前移往車門準備換月台"
+   },
+   {
+    "id": "s_D7_7",
+    "t": "15:10–18:15",
+    "title": "雄琴溫泉渡假村 Agaryanse（あがりゃんせ）",
+    "mode": "溫泉",
+    "dur": "約 3 小時",
+    "detail": "琵琶湖畔大型日歸溫泉與岩盤浴（從雄琴溫泉站搭免費接駁車前往）",
+    "note": "⚠️ 若搭 18:27 JR 回程，請最晚 18:05 前搭免費接駁車回雄琴溫泉站（原筆記寫到 18:55，建議出發前確認接駁時刻）",
+    "links": [
+     {
+      "url": "https://www.agaryanse.co.jp/",
+      "title": "スパリゾート雄琴 あがりゃんせ 官網",
+      "desc": "接駁車時刻與入館資訊",
+      "img": "",
+      "site": "agaryanse.co.jp"
+     }
+    ]
+   },
+   {
+    "id": "s_D7_8",
+    "t": "18:27–19:25",
+    "title": "JR 湖西線→琵琶湖線：雄琴溫泉 → 山科 → 野洲 → 近江八幡",
+    "mode": "JR電車",
+    "move": 1,
+    "dur": "58 分",
+    "detail": "おごと温泉 18:27 → 18:41 山科 18:51 → 19:16 野洲 19:17 → 19:25 JR 近江八幡 → 步行至 Comfort Inn Check-in"
+   },
+   {
+    "id": "s_D7_9",
+    "t": "19:45–21:15",
+    "title": "晚餐＆採買：AEON 近江八幡店 1F 食品賣場",
+    "mode": "購物",
+    "dur": "1.5 小時",
+    "detail": "營業至 22:00；熟食生鮮晚間折扣參考：19:00–20:00 約 7–8 折，20:30–21:15 常見半額（5 折）！",
+    "links": [
+     {
+      "url": "https://takamap.hatenablog.jp/entry/2025/05/03/175524",
+      "title": "AEON 晚間熟食折扣時段參考文章",
+      "desc": "日本超市貼標時段經驗分享",
+      "img": "",
+      "site": "takamap.hatenablog.jp"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "D8",
+  "date": "01/28",
+  "wd": "四",
+  "theme": "近江八幡 → 大阪難波二手古著巡禮 → 天王寺",
+  "stay": "VIA INN 阿倍野天王寺",
+  "stops": [
+   {
+    "id": "s_D8_0",
+    "t": "07:00–08:30",
+    "title": "Comfort Inn 近江八幡 飯店早餐＆退房",
+    "mode": "用餐",
+    "dur": "1.5 小時",
+    "detail": "享用免費早餐並整理行李"
+   },
+   {
+    "id": "s_D8_1",
+    "t": "09:00–10:30",
+    "title": "JR 近江八幡 → JR 天王寺（移動與寄放行李）",
+    "mode": "JR電車",
+    "move": 1,
+    "dur": "約 1h20m",
+    "detail": "由 JR 近江八幡搭新快速經大阪轉大阪環狀線至 JR 天王寺，先至 VIA INN 阿倍野天王寺寄放行李",
+    "note": "待出發前確認 JR 近江八幡往大阪／天王寺確切班次，可點右上角「✏️ 編輯」填入"
+   },
+   {
+    "id": "s_D8_2",
+    "t": "12:44–12:50",
+    "title": "JR 大和路線：JR 天王寺 → JR 難波",
+    "mode": "JR電車",
+    "move": 1,
+    "dur": "6 分",
+    "detail": "直達 JR 難波站，開始市區午餐與購物"
+   },
+   {
+    "id": "s_D8_3",
+    "t": "13:00–14:00",
+    "title": "午餐：一蘭拉麵 難波御堂筋店",
+    "mode": "用餐",
+    "dur": "1 小時",
+    "detail": "位於難波御堂筋商圈"
+   },
+   {
+    "id": "s_D8_4",
+    "t": "14:00–19:00",
+    "title": "難波・心齋橋・美國村 二手古著商店吃到飽",
+    "mode": "購物",
+    "dur": "約 5 小時",
+    "detail": "清單：Kindal、KINJI、Thank You Mart（サンキューマート）、WEGO 等二手與古著選物店"
+   },
+   {
+    "id": "s_D8_5",
+    "t": "19:00–20:45",
+    "title": "晚餐：難波／道頓堀周邊（待決定）",
+    "mode": "用餐",
+    "dur": "1h45m",
+    "detail": "可依當日體力於難波或回天王寺阿倍野周邊用餐"
+   },
+   {
+    "id": "s_D8_6",
+    "t": "21:01–21:15",
+    "title": "JR 難波 → JR 天王寺 → VIA INN 阿倍野天王寺",
+    "mode": "JR電車",
+    "move": 1,
+    "dur": "14 分",
+    "detail": "JR 難波 21:01 → 21:08 JR 天王寺 → 步行 3 分回飯店整理最後行李（準備隔日早班搭車往機場）"
+   },
+   {
+    "id": "s_D8_b1",
+    "t": "16:50–18:30",
+    "title": "備案：JR 新今宮 → 通天閣・新世界",
+    "mode": "步行",
+    "backup": 1,
+    "dur": "1h40m",
+    "detail": "JR 新今宮 16:50–17:00 步行至通天閣、新世界吃串炸與拍夜景"
+   }
+  ]
+ },
+ {
+  "id": "D9",
+  "date": "01/29",
+  "wd": "五",
+  "theme": "天王寺直達關西機場 → 平安返台",
+  "stay": "—（回台）",
+  "stops": [
+   {
+    "id": "s_D9_0",
+    "t": "05:00–07:15",
+    "title": "起床整理行李、退房 → 步行至 JR 天王寺站",
+    "mode": "步行",
+    "dur": "2h15m",
+    "detail": "檢查護照、免稅液體超過 100ml 須放托運、行動電源與鋰電池務必隨身攜帶"
+   },
+   {
+    "id": "s_D9_1",
+    "t": "07:29–08:17",
+    "title": "JR 天王寺 → JR 關西空港（關空快速／HARUKA）",
+    "mode": "JR特急",
+    "move": 1,
+    "dur": "48 分",
+    "detail": "JR 天王寺 07:29 発 → 08:17 JR 関西空港（距離起飛約 3 小時 13 分，時間非常充裕）"
+   },
+   {
+    "id": "s_D9_2",
+    "t": "08:30–11:30",
+    "title": "關西機場 T1 報到、托運、安檢、免稅補貨與出境",
+    "mode": "參觀",
+    "dur": "3 小時",
+    "detail": "1. 虎航櫃檯報到托運（現場看行李過 X 光再離開）\n2. 隨身安檢（行動電源隨身）\n3. 海關確認\n4. 出境審查：台灣晶片護照直接走人臉辨識自動通關，完全不需開啟 VJW"
+   },
+   {
+    "id": "s_D9_3",
+    "t": "11:30–13:50",
+    "title": "台灣虎航 IT 211 關西機場 T1 → 桃園 T1",
+    "mode": "飛機",
+    "move": 1,
+    "dur": "3h20m",
+    "detail": "KIX 關西國際機場第一航廈 11:30 起飛 → TPE 桃園國際機場第一航廈 13:50 抵達",
+    "note": "航班編號已依虎航訂位確認為 IT 211（更正原筆記誤植 IT221）"
+   },
+   {
+    "id": "s_D9_4",
+    "t": "14:30–17:55",
+    "title": "桃園機場 → 返回彰化溫暖的家",
+    "mode": "JR電車",
+    "move": 1,
+    "dur": "約 3h25m",
+    "detail": "入境領行李後搭車返回彰化，預計 17:55 返抵"
+   }
+  ]
+ }
+];

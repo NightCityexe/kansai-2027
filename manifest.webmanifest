@@ -1,0 +1,15 @@
+{
+  "name": "關西廣域九日旅遊手冊 2027",
+  "short_name": "關西手冊",
+  "lang": "zh-Hant",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f8f6f1",
+  "theme_color": "#1b3b6f",
+  "icons": [
+    {"src": "icon-192.png?v=1", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png?v=1", "sizes": "512x512", "type": "image/png"},
+    {"src": "icon-512.png?v=1", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
