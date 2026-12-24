@@ -772,9 +772,13 @@ dialog h2{margin:0;color:var(--ink);font-size:1.1rem;font-weight:800}
 .drag-hint{font-size:.75rem;color:var(--muted);margin-top:6px}
 .drag-ghost{position:fixed;pointer-events:none;z-index:99999;opacity:.9;transform:scale(1.06);box-shadow:0 16px 36px rgba(15,23,42,.35);border-radius:14px;overflow:hidden;background:var(--surface)}
 /* ===== v18 Flagship Features CSS ===== */
-.wx-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}
-.wx-pill{display:inline-flex;align-items:center;gap:5px;font-size:.78rem;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--brand-l);color:var(--brand-d)}
-.wx-rain{display:inline-flex;align-items:center;gap:4px;font-size:.76rem;font-weight:700;padding:4px 10px;border-radius:999px;border:0;background:rgba(108,82,168,.14);color:#5a3f9c;cursor:pointer}
+.day-summary-head{align-items:flex-start;flex-wrap:wrap}
+.day-head-r{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.wx-pill{display:inline-flex;align-items:center;gap:6px;font-size:.84rem;font-weight:800;padding:5px 12px;border-radius:999px;background:linear-gradient(135deg,var(--brand),var(--brand-d));color:#fff;box-shadow:0 4px 12px -4px rgba(27,59,111,.45);white-space:nowrap}
+html[data-theme="dark"] .wx-pill{background:linear-gradient(135deg,#3b64b3,#284785);color:#fff}
+.wx-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px}
+.wx-row:empty{display:none}
+.wx-rain{display:inline-flex;align-items:center;gap:4px;font-size:.78rem;font-weight:700;padding:5px 11px;border-radius:999px;border:0;background:rgba(108,82,168,.16);color:#5a3f9c;cursor:pointer}
 html[data-theme="dark"] .wx-rain{background:rgba(196,181,253,.22);color:#d4c7ff}
 .stop.is-now{border:2px solid var(--ok);box-shadow:0 0 0 4px rgba(62,115,70,.14)}
 .stop.is-now::before{border-color:var(--ok);background:var(--ok)}
@@ -1469,7 +1473,7 @@ html[data-theme="dark"] .sum .box.hi{background:linear-gradient(145deg,rgba(138,
 <div id="toastBar" role="status" aria-live="polite"><span id="toastMsg"></span><button type="button" id="toastUndo" hidden>↩ 復原</button></div>
 
 <footer>資料來源：2027 關西廣域 9 日行程規劃。私人訂單編號與入境 QR 碼請登入雲端共編後存放。</footer>
-<script src="data.js?v=18"></script>
-<script src="app.js?v=18"></script>
+<script src="data.js?v=19"></script>
+<script src="app.js?v=19"></script>
 </body>
 </html>

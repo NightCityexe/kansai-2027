@@ -6,7 +6,7 @@ const ICON=m=>/飛機/.test(m)?"✈️":/新幹線/.test(m)?"🚅":/JR特急/.te
 const COLS=["exp","pack","itin","dayinfo","vjw","jr","hotels","esim","esimimg","passcodes","passes"];
 const KEY="kansai2027_v1";
 const TRIP_YEAR=2027;
-const OFFLINE_CACHE="kansai-guide-v18";
+const OFFLINE_CACHE="kansai-guide-v19";
 
 /* ===== Toast 與 5 秒誤刪復原（Undo） ===== */
 let toastTimer=null,toastUndoFn=null;
@@ -762,6 +762,11 @@ $("#hotelForm").addEventListener("submit",e=>{
 
 /* ===== 日本即時時間 & 天氣預報（Open-Meteo 免費免 Key，離線快取） ===== */
 function jpNow(){
+ try{
+  const dm=new URLSearchParams(location.search).get("demoNow");
+  const m=dm&&/^(\d{2})\/(\d{2})[T ](\d{1,2}):(\d{2})$/.exec(dm.trim());
+  if(m)return{y:TRIP_YEAR,mmdd:`${m[1]}/${m[2]}`,ymd:`${TRIP_YEAR}-${m[1]}-${m[2]}`,mins:+m[3]*60+ +m[4],demo:true};
+ }catch(e){}
  const d=new Date(Date.now()+9*3600000);
  const y=d.getUTCFullYear(),m=String(d.getUTCMonth()+1).padStart(2,"0"),dd=String(d.getUTCDate()).padStart(2,"0");
  return{y,mmdd:`${m}/${dd}`,ymd:`${y}-${m}-${dd}`,mins:d.getUTCHours()*60+d.getUTCMinutes()};
@@ -818,13 +823,14 @@ function renderDays(){
    if(sm>jn.mins&&!nextId){nextId=s.id;nextDiff=sm-jn.mins}
   }
  }
- $("#daySummary").innerHTML=`<div class="day-summary-head"><h2>${d.id} · ${TRIP_YEAR}/${d.date}（${d.wd}）${isToday?' <span class="live-badge now">今天</span>':""}</h2><div class="stop-acts">${(nowId||nextId)?`<button type="button" class="btn sm" id="jumpNow">📍 跳到現在</button>`:""}<button type="button" class="btn ghost sm" id="editDay">✏️ 主題／住宿</button></div></div><div class="day-theme">${esc(info.theme)}</div><div class="day-stay">🏨 ${esc(info.stay)}</div><div class="wx-row" id="wxRow"></div>`;
+ $("#daySummary").innerHTML=`<div class="day-summary-head"><h2>${d.id} · ${TRIP_YEAR}/${d.date}（${d.wd}）${isToday?` <span class="live-badge now">${jn.demo?"模擬今天":"今天"}</span>`:""}</h2><div class="day-head-r"><span id="wxTop"></span>${(nowId||nextId)?`<button type="button" class="btn sm" id="jumpNow">📍 跳到現在</button>`:""}<button type="button" class="btn ghost sm" id="editDay">✏️ 主題／住宿</button></div></div><div class="day-theme">${esc(info.theme)}</div><div class="day-stay">🏨 ${esc(info.stay)}</div><div class="wx-row" id="wxRow"></div>`;
  $("#editDay").addEventListener("click",()=>{const i=st.dayinfo[d.id]||d;$("#dTheme").value=i.theme||"";$("#dStay").value=i.stay||"";$("#dayDlg").showModal()});
  if($("#jumpNow"))$("#jumpNow").addEventListener("click",()=>{const el=$(`[data-stop-id="${nowId||nextId}"]`);if(el){el.scrollIntoView({behavior:"smooth",block:"center"});el.classList.add("hl-flash");setTimeout(()=>el.classList.remove("hl-flash"),1800)}});
  loadWeather(d.id,d.date).then(wx=>{
-  const wr=$("#wxRow");if(!wr||DAYS[cur].id!==d.id||!wx)return;
-  const tag=wx.isLive?`${wx.loc}即時` : `${wx.loc}預報`;
-  wr.innerHTML=`<span class="wx-pill">${wxIco(wx.code)} ${tag} ${wx.hi}° / ${wx.lo}° · 降雨 ${wx.rain}%</span>`+(wx.rain>=50&&backups.length?`<button type="button" class="wx-rain" id="wxRainBtn">☔ 降雨機率高・點我看備案 (${backups.length})</button>`:"");
+  const wt=$("#wxTop"),wr=$("#wxRow");if(!wt||DAYS[cur].id!==d.id||!wx)return;
+  const tag=wx.isLive?`${wx.loc}`:`${wx.loc}`;
+  wt.innerHTML=`<span class="wx-pill" title="${wx.isLive?"當地即時天氣":"當日天氣預報"}">${wxIco(wx.code)} ${tag} ${wx.hi}°/${wx.lo}° · ☔${wx.rain}%</span>`;
+  if(wr)wr.innerHTML=(wx.rain>=50&&backups.length)?`<button type="button" class="wx-rain" id="wxRainBtn">☔ 降雨機率 ${wx.rain}%・點我看雨天備案 (${backups.length})</button>`:"";
   if($("#wxRainBtn"))$("#wxRainBtn").addEventListener("click",()=>{const bx=$("#backupBox");if(bx){bx.open=true;backupOpen[d.id]=true;bx.scrollIntoView({behavior:"smooth",block:"start"})}});
  });
  const tl=$("#timeline");
@@ -1126,7 +1132,7 @@ initOfflineStat();
 if($("#offlineBtn"))$("#offlineBtn").addEventListener("click",async()=>{
  const btn=$("#offlineBtn"),bar=$("#offlineBar"),pct=$("#offlinePct"),stat=$("#offlineStat");
  btn.disabled=true;stat.textContent="正在整理所有圖片與檔案清單…";
- const urls=new Set(["./","./index.html","./data.js?v=18","./app.js?v=18","./manifest.webmanifest?v=3","./icon-192.png?v=2","./icon-512.png?v=2","./apple-touch-icon.png?v=2"]);
+ const urls=new Set(["./","./index.html","./data.js?v=19","./app.js?v=19","./manifest.webmanifest?v=3","./icon-192.png?v=2","./icon-512.png?v=2","./apple-touch-icon.png?v=2"]);
  for(let i=1;i<=12;i++)urls.add(`./esim-guide-${String(i).padStart(2,"0")}.jpg?v=2`);
  if(typeof JR_GALLERY!=="undefined")JR_GALLERY.forEach(g=>{if(g.src)urls.add(g.src)});
  live("itin").forEach(s=>(s.imgs||[]).forEach(im=>{if(im.url&&!/^https?:\/\//i.test(im.url))urls.add(im.url)}));
@@ -1162,5 +1168,5 @@ renderAuthUI();renderAll();setSync(!!auth);if(auth){pull();startPoll()}
 setInterval(()=>{if(!document.querySelector("dialog[open]")&&$("#p2").classList.contains("active"))renderDays()},60000);
 window.addEventListener("offline",()=>setSync(false,"📴 目前離線中，變更會暫存本機"));
 window.addEventListener("online",()=>{if(auth){setSync(false,"",true);pushAll().then(ok=>{renderAll();if(ok)showToast("☁️ 網路已恢復，已自動同步資料")})}});
-if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js?v=18").catch(()=>{});
+if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js?v=19").catch(()=>{});
 })();
