@@ -210,30 +210,37 @@ window.addEventListener("keydown",e=>{
 });
 const ivStage=$("#ivStage");
 if(ivStage){
+ let ivMoved=false,ivDownX=0,ivDownY=0;
  ivStage.addEventListener("wheel",e=>{e.preventDefault();ivScale=Math.min(5,Math.max(1,ivScale+(e.deltaY<0?0.35:-0.35)));applyIv()},{passive:false});
  ivStage.addEventListener("dblclick",e=>{e.preventDefault();if(ivScale>1.1){ivScale=1;ivX=0;ivY=0}else ivScale=2.5;applyIv()});
- ivStage.addEventListener("mousedown",e=>{if(ivScale<=1)return;ivDrag=true;ivSX=e.clientX-ivX;ivSY=e.clientY-ivY;ivStage.classList.add("dragging")});
- window.addEventListener("mousemove",e=>{if(!ivDrag)return;ivX=e.clientX-ivSX;ivY=e.clientY-ivSY;applyIv()});
+ ivStage.addEventListener("mousedown",e=>{ivMoved=false;ivDownX=e.clientX;ivDownY=e.clientY;if(ivScale<=1)return;ivDrag=true;ivSX=e.clientX-ivX;ivSY=e.clientY-ivY;ivStage.classList.add("dragging")});
+ window.addEventListener("mousemove",e=>{if(!ivDrag)return;if(Math.hypot(e.clientX-ivDownX,e.clientY-ivDownY)>6)ivMoved=true;ivX=e.clientX-ivSX;ivY=e.clientY-ivSY;applyIv()});
  window.addEventListener("mouseup",()=>{ivDrag=false;ivStage.classList.remove("dragging")});
+ ivStage.addEventListener("click",e=>{
+  if(ivMoved){ivMoved=false;return}
+  const r=$("#imgViewImg").getBoundingClientRect();
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$("#imgView").close();
+ });
  const tDist=ts=>Math.hypot(ts[0].clientX-ts[1].clientX,ts[0].clientY-ts[1].clientY);
  ivStage.addEventListener("touchstart",e=>{
-  if(e.touches.length===2){ivDrag=false;ivSwiping=false;ivPinchDist=tDist(e.touches);ivPinchStart=ivScale}
+  ivMoved=false;
+  if(e.touches.length===2){ivDrag=false;ivSwiping=false;ivMoved=true;ivPinchDist=tDist(e.touches);ivPinchStart=ivScale}
   else if(e.touches.length===1){
    const now=Date.now();
-   if(now-ivLastTap<280){e.preventDefault();if(ivScale>1.1){ivScale=1;ivX=0;ivY=0}else ivScale=2.5;applyIv();ivLastTap=0;return}
+   if(now-ivLastTap<280){e.preventDefault();ivMoved=true;if(ivScale>1.1){ivScale=1;ivX=0;ivY=0}else ivScale=2.5;applyIv();ivLastTap=0;return}
    ivLastTap=now;
    if(ivScale>1.05){ivDrag=true;ivSwiping=false;ivSX=e.touches[0].clientX-ivX;ivSY=e.touches[0].clientY-ivY}
    else{ivSwiping=true;ivSwipeX=e.touches[0].clientX;ivSwipeY=e.touches[0].clientY}
   }
  },{passive:false});
  ivStage.addEventListener("touchmove",e=>{
-  if(e.touches.length===2&&ivPinchDist>0){e.preventDefault();ivScale=ivPinchStart*(tDist(e.touches)/ivPinchDist);applyIv()}
-  else if(e.touches.length===1&&ivDrag&&ivScale>1.05){e.preventDefault();ivX=e.touches[0].clientX-ivSX;ivY=e.touches[0].clientY-ivSY;applyIv()}
+  if(e.touches.length===2&&ivPinchDist>0){e.preventDefault();ivMoved=true;ivScale=ivPinchStart*(tDist(e.touches)/ivPinchDist);applyIv()}
+  else if(e.touches.length===1&&ivDrag&&ivScale>1.05){e.preventDefault();ivMoved=true;ivX=e.touches[0].clientX-ivSX;ivY=e.touches[0].clientY-ivSY;applyIv()}
  },{passive:false});
  ivStage.addEventListener("touchend",e=>{
   if(ivSwiping&&ivScale<=1.05&&e.changedTouches.length===1){
    const dx=e.changedTouches[0].clientX-ivSwipeX,dy=e.changedTouches[0].clientY-ivSwipeY;
-   if(Math.abs(dx)>48&&Math.abs(dx)>Math.abs(dy)*1.2){ivStep(dx<0?1:-1)}
+   if(Math.abs(dx)>48&&Math.abs(dx)>Math.abs(dy)*1.2){ivMoved=true;ivStep(dx<0?1:-1)}
   }
   if(e.touches.length<2)ivPinchDist=0;
   if(e.touches.length===0){ivDrag=false;ivSwiping=false}
@@ -318,49 +325,68 @@ function enableDragSort(container,sel,onMove){
  if(!container)return;
  const items=[...container.querySelectorAll(sel)];
  if(items.length<2)return;
- let dragFrom=-1,overIdx=-1,tTimer=null,tActive=false;
  const clearCls=()=>items.forEach(x=>x.classList.remove("dragging","drag-over"));
  items.forEach((el,i)=>{
-  el.setAttribute("draggable","true");
-  el.addEventListener("dragstart",e=>{
-   dragFrom=i;el.classList.add("dragging");
-   if(e.dataTransfer){e.dataTransfer.effectAllowed="move";try{e.dataTransfer.setData("text/plain",String(i))}catch(err){}}
+  el.classList.add("sortable");
+  el.querySelectorAll("img").forEach(im=>im.setAttribute("draggable","false"));
+  el.addEventListener("pointerdown",e=>{
+   if(e.button&&e.button!==0)return;
+   if(e.target.closest("button"))return;
+   const isTouch=e.pointerType==="touch";
+   const sx=e.clientX,sy=e.clientY,pid=e.pointerId;
+   const rect=el.getBoundingClientRect();
+   const ox=sx-rect.left,oy=sy-rect.top;
+   let active=false,overIdx=i,ghost=null,timer=null;
+   const startDrag=()=>{
+    active=true;el.classList.add("dragging");
+    ghost=el.cloneNode(true);
+    ghost.classList.remove("dragging","drag-over");
+    ghost.classList.add("drag-ghost");
+    ghost.style.width=rect.width+"px";ghost.style.height=rect.height+"px";
+    ghost.style.left=rect.left+"px";ghost.style.top=rect.top+"px";
+    (el.closest("dialog")||document.body).appendChild(ghost);
+    try{el.setPointerCapture(pid)}catch(err){}
+   };
+   if(isTouch)timer=setTimeout(startDrag,180);
+   const onPtrMove=ev=>{
+    if(ev.pointerId!==pid)return;
+    const dx=ev.clientX-sx,dy=ev.clientY-sy;
+    if(!active){
+     if(isTouch){if(Math.hypot(dx,dy)>10){clearTimeout(timer);cleanup()}}
+     else if(Math.hypot(dx,dy)>6)startDrag();
+     return;
+    }
+    ev.preventDefault();
+    if(ghost){ghost.style.left=(ev.clientX-ox)+"px";ghost.style.top=(ev.clientY-oy)+"px"}
+    const hit=document.elementFromPoint(ev.clientX,ev.clientY);
+    const target=hit&&hit.closest(sel);
+    const ti=target?items.indexOf(target):-1;
+    items.forEach(x=>x.classList.remove("drag-over"));
+    if(ti>=0&&ti!==i){items[ti].classList.add("drag-over");overIdx=ti}else overIdx=i;
+   };
+   const cleanup=()=>{
+    clearTimeout(timer);
+    if(ghost){ghost.remove();ghost=null}
+    clearCls();
+    window.removeEventListener("pointermove",onPtrMove);
+    window.removeEventListener("pointerup",onPtrUp);
+    window.removeEventListener("pointercancel",onPtrUp);
+   };
+   const onPtrUp=ev=>{
+    if(ev.pointerId!==pid)return;
+    const wasActive=active,to=overIdx;
+    cleanup();
+    if(wasActive){
+     const stopClk=ce=>{ce.stopPropagation();ce.preventDefault()};
+     window.addEventListener("click",stopClk,{capture:true,once:true});
+     setTimeout(()=>window.removeEventListener("click",stopClk,{capture:true}),80);
+     if(to>=0&&to!==i)onMove(i,to);
+    }
+   };
+   window.addEventListener("pointermove",onPtrMove,{passive:false});
+   window.addEventListener("pointerup",onPtrUp);
+   window.addEventListener("pointercancel",onPtrUp);
   });
-  el.addEventListener("dragover",e=>{
-   if(dragFrom<0||dragFrom===i)return;
-   e.preventDefault();if(e.dataTransfer)e.dataTransfer.dropEffect="move";
-   items.forEach(x=>x.classList.remove("drag-over"));
-   el.classList.add("drag-over");overIdx=i;
-  });
-  el.addEventListener("dragleave",()=>el.classList.remove("drag-over"));
-  el.addEventListener("drop",e=>{
-   e.preventDefault();const from=dragFrom,to=i;
-   dragFrom=-1;overIdx=-1;clearCls();
-   if(from>=0&&from!==to)onMove(from,to);
-  });
-  el.addEventListener("dragend",()=>{dragFrom=-1;overIdx=-1;clearCls()});
-  /* 手機觸控長按 180ms 拖曳排序 */
-  el.addEventListener("touchstart",e=>{
-   if(e.touches.length!==1||e.target.closest("button"))return;
-   tActive=false;clearTimeout(tTimer);
-   tTimer=setTimeout(()=>{tActive=true;dragFrom=i;overIdx=i;el.classList.add("dragging")},180);
-  },{passive:true});
-  el.addEventListener("touchmove",e=>{
-   if(!tActive){clearTimeout(tTimer);return}
-   e.preventDefault();
-   const t=e.touches[0];
-   const hit=document.elementFromPoint(t.clientX,t.clientY);
-   const target=hit&&hit.closest(sel);
-   const ti=target?items.indexOf(target):-1;
-   items.forEach(x=>x.classList.remove("drag-over"));
-   if(ti>=0&&ti!==dragFrom){items[ti].classList.add("drag-over");overIdx=ti}else overIdx=dragFrom;
-  },{passive:false});
-  const endTouch=()=>{
-   clearTimeout(tTimer);
-   if(tActive){const from=dragFrom,to=overIdx;tActive=false;dragFrom=-1;overIdx=-1;clearCls();if(from>=0&&to>=0&&from!==to)onMove(from,to)}
-  };
-  el.addEventListener("touchend",endTouch);
-  el.addEventListener("touchcancel",endTouch);
  });
 }
 function swapImgOrder(col,list,i,j,renderFn){reorderByIdx(col,list,i,j,renderFn)}
@@ -823,5 +849,5 @@ $("#importFile").addEventListener("change",async e=>{const f=e.target.files[0];i
 function renderAll(){renderPeople();renderVjw();renderEsim();renderJrPass();renderJr();renderHotels();if(!document.querySelector("dialog[open]"))renderDays();renderExp();renderPack()}
 renderAuthUI();renderAll();setSync(!!auth);if(auth){pull();startPoll()}
 window.addEventListener("online",()=>{if(auth)pushAll().then(renderAll)});
-if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js?v=13").catch(()=>{});
+if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js?v=14").catch(()=>{});
 })();
