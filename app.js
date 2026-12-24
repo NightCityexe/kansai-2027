@@ -6,7 +6,7 @@ const ICON=m=>/飛機/.test(m)?"✈️":/新幹線/.test(m)?"🚅":/JR特急/.te
 const COLS=["exp","pack","itin","dayinfo","vjw","jr","hotels","esim","esimimg","passcodes","passes"];
 const KEY="kansai2027_v1";
 const TRIP_YEAR=2027;
-const OFFLINE_CACHE="kansai-guide-v20";
+const OFFLINE_CACHE="kansai-guide-v22";
 
 /* ===== Toast 與 5 秒誤刪復原（Undo） ===== */
 let toastTimer=null,toastUndoFn=null;
@@ -1146,7 +1146,7 @@ initOfflineStat();
 if($("#offlineBtn"))$("#offlineBtn").addEventListener("click",async()=>{
  const btn=$("#offlineBtn"),bar=$("#offlineBar"),pct=$("#offlinePct"),stat=$("#offlineStat");
  btn.disabled=true;stat.textContent="正在整理所有圖片與檔案清單…";
- const urls=new Set(["./","./index.html","./data.js?v=20","./app.js?v=20","./manifest.webmanifest?v=3","./icon-192.png?v=2","./icon-512.png?v=2","./apple-touch-icon.png?v=2"]);
+ const urls=new Set(["./","./index.html","./data.js?v=22","./app.js?v=22","./manifest.webmanifest?v=3","./icon-192.png?v=2","./icon-512.png?v=2","./apple-touch-icon.png?v=2"]);
  for(let i=1;i<=12;i++)urls.add(`./esim-guide-${String(i).padStart(2,"0")}.jpg?v=2`);
  if(typeof JR_GALLERY!=="undefined")JR_GALLERY.forEach(g=>{if(g.src)urls.add(g.src)});
  live("itin").forEach(s=>(s.imgs||[]).forEach(im=>{if(im.url&&!/^https?:\/\//i.test(im.url))urls.add(im.url)}));
@@ -1192,5 +1192,5 @@ if(getLiveState().di>=0)jumpToNow(false);
 setInterval(()=>{if(!document.querySelector("dialog[open]")&&$("#p2").classList.contains("active"))renderDays()},60000);
 window.addEventListener("offline",()=>setSync(false,"📴 目前離線中，變更會暫存本機"));
 window.addEventListener("online",()=>{if(auth){setSync(false,"",true);pushAll().then(ok=>{renderAll();if(ok)showToast("☁️ 網路已恢復，已自動同步資料")})}});
-if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js?v=20").catch(()=>{});
+if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js?v=22").catch(()=>{});
 })();
