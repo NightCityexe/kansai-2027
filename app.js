@@ -328,24 +328,26 @@ function enableDragSort(container,sel,onMove){
  const clearCls=()=>items.forEach(x=>x.classList.remove("dragging","drag-over"));
  items.forEach((el,i)=>{
   el.classList.add("sortable");
-  el.querySelectorAll("img").forEach(im=>im.setAttribute("draggable","false"));
+  el.addEventListener("dragstart",e=>e.preventDefault());
+  el.querySelectorAll("img").forEach(im=>{im.setAttribute("draggable","false");im.addEventListener("dragstart",e=>e.preventDefault())});
   el.addEventListener("pointerdown",e=>{
    if(e.button&&e.button!==0)return;
    if(e.target.closest("button"))return;
    const isTouch=e.pointerType==="touch";
+   if(!isTouch)e.preventDefault();
    const sx=e.clientX,sy=e.clientY,pid=e.pointerId;
    const rect=el.getBoundingClientRect();
    const ox=sx-rect.left,oy=sy-rect.top;
-   let active=false,overIdx=i,ghost=null,timer=null;
+   let active=false,overIdx=i,ghost=null,timer=null,rects=[];
    const startDrag=()=>{
     active=true;el.classList.add("dragging");
+    rects=items.map(x=>x.getBoundingClientRect());
     ghost=el.cloneNode(true);
     ghost.classList.remove("dragging","drag-over");
     ghost.classList.add("drag-ghost");
     ghost.style.width=rect.width+"px";ghost.style.height=rect.height+"px";
     ghost.style.left=rect.left+"px";ghost.style.top=rect.top+"px";
     (el.closest("dialog")||document.body).appendChild(ghost);
-    try{el.setPointerCapture(pid)}catch(err){}
    };
    if(isTouch)timer=setTimeout(startDrag,180);
    const onPtrMove=ev=>{
@@ -353,14 +355,16 @@ function enableDragSort(container,sel,onMove){
     const dx=ev.clientX-sx,dy=ev.clientY-sy;
     if(!active){
      if(isTouch){if(Math.hypot(dx,dy)>10){clearTimeout(timer);cleanup()}}
-     else if(Math.hypot(dx,dy)>6)startDrag();
+     else if(Math.hypot(dx,dy)>5)startDrag();
      return;
     }
     ev.preventDefault();
     if(ghost){ghost.style.left=(ev.clientX-ox)+"px";ghost.style.top=(ev.clientY-oy)+"px"}
-    const hit=document.elementFromPoint(ev.clientX,ev.clientY);
-    const target=hit&&hit.closest(sel);
-    const ti=target?items.indexOf(target):-1;
+    let ti=-1;
+    for(let k=0;k<rects.length;k++){
+     const r=rects[k];
+     if(ev.clientX>=r.left-6&&ev.clientX<=r.right+6&&ev.clientY>=r.top-6&&ev.clientY<=r.bottom+6){ti=k;break}
+    }
     items.forEach(x=>x.classList.remove("drag-over"));
     if(ti>=0&&ti!==i){items[ti].classList.add("drag-over");overIdx=ti}else overIdx=i;
    };
@@ -849,5 +853,5 @@ $("#importFile").addEventListener("change",async e=>{const f=e.target.files[0];i
 function renderAll(){renderPeople();renderVjw();renderEsim();renderJrPass();renderJr();renderHotels();if(!document.querySelector("dialog[open]"))renderDays();renderExp();renderPack()}
 renderAuthUI();renderAll();setSync(!!auth);if(auth){pull();startPoll()}
 window.addEventListener("online",()=>{if(auth)pushAll().then(renderAll)});
-if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js?v=14").catch(()=>{});
+if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js?v=15").catch(()=>{});
 })();
