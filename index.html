@@ -581,18 +581,20 @@ ul.tips li::marker,ol.tips li::marker{color:var(--red)}
 .bstop .note{font-size:.82rem;background:var(--sand);border-left:3px solid #d99b38;border-radius:0 10px 10px 0;padding:8px 11px;margin-top:8px;color:#5c4518;white-space:pre-line}
 .b-acts{display:flex;align-items:center;gap:6px;flex:0 0 auto}
 
-.timeline::before{
-  content:"";position:absolute;left:0;top:14px;bottom:24px;width:2px;
-  background:linear-gradient(180deg,var(--brand),rgba(27,59,111,.20));border-radius:2px;
-}
 .stop{
   position:relative;background:var(--surface);border-radius:18px;
   padding:14px 15px;margin:0 0 12px;border:1px solid var(--line);box-shadow:var(--shadow-sm);
 }
 .stop.move{background:var(--surface-2);border-color:rgba(200,62,55,.22)}
+.stop::after{
+  content:"";position:absolute;left:-23px;top:25px;bottom:-37px;width:2px;
+  background:var(--brand);opacity:.55;z-index:0;
+}
+.stop.move::after{background:var(--red);opacity:.78}
+.stop:last-child::after{display:none}
 .stop::before{
   content:"";position:absolute;left:-29px;top:18px;width:14px;height:14px;border-radius:50%;
-  background:var(--surface);border:3.5px solid var(--brand);box-shadow:0 0 0 4px var(--bg);
+  background:var(--surface);border:3.5px solid var(--brand);box-shadow:0 0 0 4px var(--bg);z-index:1;
 }
 .stop.move::before{border-color:var(--red)}
 .stop.stay{
@@ -1354,7 +1356,7 @@ html[data-theme="dark"] .sum .box.hi{background:linear-gradient(145deg,rgba(138,
   <div class="iv-hint">左右滑／方向鍵換張・雙指縮放・雙擊放大（最高 500%）</div>
 </dialog>
 <footer>資料來源：2027 關西廣域 9 日行程規劃。私人訂單編號與入境 QR 碼請登入雲端共編後存放。</footer>
-<script src="data.js?v=11"></script>
-<script src="app.js?v=11"></script>
+<script src="data.js?v=12"></script>
+<script src="app.js?v=12"></script>
 </body>
 </html>
