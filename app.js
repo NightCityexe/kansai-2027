@@ -144,6 +144,10 @@ function openImgView(src,qrMode){
 function hydrate(el,qrMode=false){el.querySelectorAll("img[data-img]").forEach(async i=>{const s=await getImg(JSON.parse(i.dataset.img));if(s)i.src=s;else i.alt="圖片尚未同步";
  i.onerror=()=>{i.style.display="none"};i.onclick=()=>{if(i.src)openImgView(i.src,qrMode)}})}
 document.querySelectorAll("[data-zoom]").forEach(el=>el.addEventListener("click",()=>openImgView(el.dataset.zoom,true)));
+if($("#jrGal")&&typeof JR_GALLERY!=="undefined"){
+ $("#jrGal").innerHTML=JR_GALLERY.map(g=>`<div class="guide-card" data-zsrc="${esc(g.src)}"><img src="${esc(g.src)}" alt="${esc(g.cap)}" loading="lazy"><div class="guide-cap">${esc(g.cap)}</div></div>`).join("");
+ $("#jrGal").querySelectorAll("[data-zsrc]").forEach(el=>el.addEventListener("click",()=>openImgView(el.dataset.zsrc,true)));
+}
 $("#imgViewClose").addEventListener("click",()=>$("#imgView").close());
 if($("#ivIn"))$("#ivIn").addEventListener("click",()=>{ivScale=Math.min(5,ivScale+0.5);applyIv()});
 if($("#ivOut"))$("#ivOut").addEventListener("click",()=>{ivScale=Math.max(1,ivScale-0.5);applyIv()});
@@ -506,7 +510,7 @@ $("#hotelForm").addEventListener("submit",e=>{
 });
 
 /* ===== 每日行程 ===== */
-let cur=0,editing=null,dLinks=[],dImgs=[],pend={},backupOpen={};
+let cur=0,editing=null,dLinks=[],dImgs=[],pend={},backupOpen={},galOpen={};
 function renderDays(){
  const d=DAYS[cur];const info=st.dayinfo[d.id]&&!st.dayinfo[d.id].deleted?st.dayinfo[d.id]:d;
  $("#dayTabs").innerHTML=DAYS.map((x,i)=>`<button type="button" class="${i===cur?"active":""}" data-i="${i}" role="tab"><b>${x.id}</b><span>${x.date}(${x.wd})</span></button>`).join("");
@@ -531,7 +535,18 @@ function renderDays(){
    box.addEventListener("toggle",()=>{backupOpen[d.id]=box.open});
    hydrate(bw);
    bw.querySelectorAll("[data-se]").forEach(b=>b.addEventListener("click",()=>openStop(st.itin[b.dataset.se])));
-   bw.querySelectorAll("[data-bp]").forEach(b=>b.addEventListener("click",()=>{const it=st.itin[b.dataset.bp];if(it){commit("itin",{...it,backup:false});renderDays()}}))}}}
+   bw.querySelectorAll("[data-bp]").forEach(b=>b.addEventListener("click",()=>{const it=st.itin[b.dataset.bp];if(it){commit("itin",{...it,backup:false});renderDays()}}))}}
+ const gw=$("#dayGalleryWrap");
+ if(gw&&typeof DAY_GALLERY!=="undefined"){
+  const gList=DAY_GALLERY[d.id]||[];
+  if(!gList.length){gw.innerHTML=""}
+  else{
+   gw.innerHTML=`<details class="card day-gal-box" id="dayGalBox" ${galOpen[d.id]?"open":""}><summary><span class="g-left">📸 當日 Notion 參考圖庫 <span class="g-cnt">${gList.length} 張</span></span><span class="g-chev">▼</span></summary><div class="day-gal-grid">${gList.map((src,i)=>`<div class="day-gal-item" data-dg="${esc(src)}"><img src="${esc(src)}" alt="${d.id} 參考圖 ${i+1}" loading="lazy"><span class="day-gal-num">${i+1}</span></div>`).join("")}</div></details>`;
+   const gbox=$("#dayGalBox");
+   gbox.addEventListener("toggle",()=>{galOpen[d.id]=gbox.open});
+   gw.querySelectorAll("[data-dg]").forEach(el=>el.addEventListener("click",()=>openImgView(el.dataset.dg,true)));
+  }
+ }}
 $("#sMode").addEventListener("change",()=>{$("#sModeCustomWrap").hidden=$("#sMode").value!=="__custom"});
 function renderAttach(){
  $("#sLinks").innerHTML=dLinks.map((L,i)=>`<div class="lrow">${linkCard(L)}<button type="button" class="x" data-lx="${i}" aria-label="移除">✕</button><input data-lt="${i}" value="${esc(L.title)}" maxlength="120" placeholder="自訂標題"></div>`).join("");
@@ -671,5 +686,5 @@ $("#importFile").addEventListener("change",async e=>{const f=e.target.files[0];i
 function renderAll(){renderPeople();renderVjw();renderEsim();renderJrPass();renderJr();renderHotels();if(!document.querySelector("dialog[open]"))renderDays();renderExp();renderPack()}
 renderAuthUI();renderAll();setSync(!!auth);if(auth){pull();startPoll()}
 window.addEventListener("online",()=>{if(auth)pushAll().then(renderAll)});
-if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js?v=6").catch(()=>{});
+if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js?v=7").catch(()=>{});
 })();
