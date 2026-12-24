@@ -6,7 +6,7 @@ const ICON=m=>/飛機/.test(m)?"✈️":/新幹線/.test(m)?"🚅":/JR特急/.te
 const COLS=["exp","pack","itin","dayinfo","vjw","jr","hotels","esim","esimimg","passcodes","passes"];
 const KEY="kansai2027_v1";
 const TRIP_YEAR=2027;
-const OFFLINE_CACHE="kansai-guide-v19";
+const OFFLINE_CACHE="kansai-guide-v20";
 
 /* ===== Toast 與 5 秒誤刪復原（Undo） ===== */
 let toastTimer=null,toastUndoFn=null;
@@ -803,40 +803,54 @@ function endOf(t,startM){
 }
 
 /* ===== 每日行程 ===== */
-let cur=0,editing=null,dLinks=[],dImgs=[],pend={},backupOpen={};
-{const jn=jpNow();if(jn.y===TRIP_YEAR){const ti=DAYS.findIndex(x=>x.date===jn.mmdd);if(ti>=0)cur=ti}}
+let cur=0,editing=null,dLinks=[],dImgs=[],pend={},backupOpen={},liveTargetId=null,liveDayIdx=-1;
+const fmtDiff=m=>m>=60?`${Math.floor(m/60)} 小時${m%60?` ${m%60} 分`:""}`:`${m} 分`;
+function getLiveState(){
+ const jn=jpNow();
+ const di=jn.y===TRIP_YEAR?DAYS.findIndex(x=>x.date===jn.mmdd):-1;
+ if(di<0)return{di:-1,nowId:null,nowRem:0,nextId:null,nextDiff:0,jn};
+ const d=DAYS[di];
+ const stops=live("itin").filter(x=>x.day===d.id&&!x.backup).sort((a,b)=>startOf(a.t)-startOf(b.t));
+ let nowId=null,nowRem=0,nextId=null,nextDiff=0;
+ for(const s of stops){
+  const sm=startOf(s.t),em=endOf(s.t,sm);
+  if(!nowId&&sm<=jn.mins&&jn.mins<em){nowId=s.id;nowRem=em-jn.mins}
+  else if(!nextId&&sm>jn.mins){nextId=s.id;nextDiff=sm-jn.mins}
+ }
+ return{di,nowId,nowRem,nextId,nextDiff,jn};
+}
+function jumpToNow(smooth=true){
+ const ls=getLiveState();if(ls.di<0)return;
+ cur=ls.di;goPage("p2");renderDays();
+ const tid=ls.nowId||ls.nextId;
+ if(tid)setTimeout(()=>{const el=$(`[data-stop-id="${tid}"]`);if(el){el.scrollIntoView({behavior:smooth?"smooth":"auto",block:"center"});el.classList.add("hl-flash");setTimeout(()=>el.classList.remove("hl-flash"),1800)}},90);
+}
+if($("#jumpNowBtn"))$("#jumpNowBtn").addEventListener("click",()=>jumpToNow(true));
 function renderDays(){
  const d=DAYS[cur];const info=st.dayinfo[d.id]&&!st.dayinfo[d.id].deleted?st.dayinfo[d.id]:d;
- const jn=jpNow(),isToday=(jn.y===TRIP_YEAR&&d.date===jn.mmdd);
- $("#dayTabs").innerHTML=DAYS.map((x,i)=>`<button type="button" class="${i===cur?"active":""}" data-i="${i}" role="tab"><b>${x.id}${jn.y===TRIP_YEAR&&x.date===jn.mmdd?" 📍":""}</b><span>${x.date}(${x.wd})</span></button>`).join("");
+ const ls=getLiveState(),jn=ls.jn,isToday=(ls.di===cur);
+ liveDayIdx=ls.di;liveTargetId=ls.nowId||ls.nextId;
+ if($("#jumpNowBtn"))$("#jumpNowBtn").hidden=(ls.di<0||!liveTargetId);
+ $("#dayTabs").innerHTML=DAYS.map((x,i)=>`<button type="button" class="${i===cur?"active":""}" data-i="${i}" role="tab"><b>${x.id}${ls.di===i?" 📍":""}</b><span>${x.date}(${x.wd})</span></button>`).join("");
  $("#dayTabs").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{
   cur=+b.dataset.i;renderDays();
   const ab=$("#dayTabs button.active");if(ab)ab.scrollIntoView({behavior:"smooth",inline:"center",block:"nearest"});
  }));
  const allStops=live("itin").filter(x=>x.day===d.id).sort((a,b)=>startOf(a.t)-startOf(b.t));
  const stops=allStops.filter(x=>!x.backup),backups=allStops.filter(x=>x.backup);
- let nowId=null,nextId=null,nextDiff=0;
- if(isToday){
-  for(const s of stops){
-   const sm=startOf(s.t),em=endOf(s.t,sm);
-   if(sm<=jn.mins&&jn.mins<em){nowId=s.id;break}
-   if(sm>jn.mins&&!nextId){nextId=s.id;nextDiff=sm-jn.mins}
-  }
- }
- $("#daySummary").innerHTML=`<div class="day-summary-head"><h2>${d.id} · ${TRIP_YEAR}/${d.date}（${d.wd}）${isToday?` <span class="live-badge now">${jn.demo?"模擬今天":"今天"}</span>`:""}</h2><div class="day-head-r"><span id="wxTop"></span>${(nowId||nextId)?`<button type="button" class="btn sm" id="jumpNow">📍 跳到現在</button>`:""}<button type="button" class="btn ghost sm" id="editDay">✏️ 主題／住宿</button></div></div><div class="day-theme">${esc(info.theme)}</div><div class="day-stay">🏨 ${esc(info.stay)}</div><div class="wx-row" id="wxRow"></div>`;
+ const nowId=isToday?ls.nowId:null,nowRem=isToday?ls.nowRem:0,nextId=isToday?ls.nextId:null,nextDiff=isToday?ls.nextDiff:0;
+ $("#daySummary").innerHTML=`<div class="day-summary-head"><h2>${d.id} · ${TRIP_YEAR}/${d.date}（${d.wd}）${isToday?` <span class="live-badge now">${jn.demo?"模擬今天":"今天"}</span>`:""}</h2><div class="day-head-r"><span id="wxTop"></span><button type="button" class="btn ghost sm" id="editDay">✏️ 主題／住宿</button></div></div><div class="day-theme">${esc(info.theme)}</div><div class="day-stay">🏨 ${esc(info.stay)}</div><div class="wx-row" id="wxRow"></div>`;
  $("#editDay").addEventListener("click",()=>{const i=st.dayinfo[d.id]||d;$("#dTheme").value=i.theme||"";$("#dStay").value=i.stay||"";$("#dayDlg").showModal()});
- if($("#jumpNow"))$("#jumpNow").addEventListener("click",()=>{const el=$(`[data-stop-id="${nowId||nextId}"]`);if(el){el.scrollIntoView({behavior:"smooth",block:"center"});el.classList.add("hl-flash");setTimeout(()=>el.classList.remove("hl-flash"),1800)}});
  loadWeather(d.id,d.date).then(wx=>{
   const wt=$("#wxTop"),wr=$("#wxRow");if(!wt||DAYS[cur].id!==d.id||!wx)return;
-  const tag=wx.isLive?`${wx.loc}`:`${wx.loc}`;
-  wt.innerHTML=`<span class="wx-pill" title="${wx.isLive?"當地即時天氣":"當日天氣預報"}">${wxIco(wx.code)} ${tag} ${wx.hi}°/${wx.lo}° · ☔${wx.rain}%</span>`;
+  wt.innerHTML=`<span class="wx-pill" title="${wx.isLive?"當地即時天氣":"當日天氣預報"}">${wxIco(wx.code)} ${wx.loc} ${wx.hi}°/${wx.lo}° · ☔${wx.rain}%</span>`;
   if(wr)wr.innerHTML=(wx.rain>=50&&backups.length)?`<button type="button" class="wx-rain" id="wxRainBtn">☔ 降雨機率 ${wx.rain}%・點我看雨天備案 (${backups.length})</button>`:"";
   if($("#wxRainBtn"))$("#wxRainBtn").addEventListener("click",()=>{const bx=$("#backupBox");if(bx){bx.open=true;backupOpen[d.id]=true;bx.scrollIntoView({behavior:"smooth",block:"start"})}});
  });
  const tl=$("#timeline");
  tl.innerHTML=(stops.length?stops.map(s=>{
   const isN=s.id===nowId,isNx=s.id===nextId;
-  const liveTag=isN?`<span class="live-badge now">🟢 進行中</span>`:(isNx?`<span class="live-badge next">⏳ ${nextDiff<=180?`還有 ${nextDiff} 分`:"下一站"}</span>`:"");
+  const liveTag=isN?`<span class="live-badge now">🟢 進行中${nowRem>0?` · 剩 ${fmtDiff(nowRem)}`:""}</span>`:(isNx?`<span class="live-badge next">⏳ 還有 ${fmtDiff(nextDiff)}</span>`:"");
   return `<div class="stop ${s.move?"move":""} ${isN?"is-now":""} ${isNx?"is-next":""}" data-stop-id="${s.id}"><div class="stop-top"><div class="stop-top-l"><span class="time">${esc(s.t)}</span>${s.dur?`<span class="dur">⏱ ${esc(s.dur)}</span>`:""}${liveTag}</div><div class="stop-acts"><button type="button" class="stop-edit-btn" data-sbc="${s.id}" title="放大出示給司機或店員看">🗣️</button><button type="button" class="stop-edit-btn" data-se="${s.id}" aria-label="編輯此站">✏️ 編輯</button></div></div><div class="title">${esc(s.title)}</div><div class="badges"><span class="mode">${ICON(s.mode)} ${esc(s.mode)}</span></div>${s.detail?`<div class="detail">${esc(s.detail)}</div>`:""}${s.note?`<div class="note">${esc(s.note)}</div>`:""}${(s.imgs||[]).length?`<div class="gallery">${s.imgs.map(imgTag).join("")}</div>`:""}${(s.links||[]).map(linkCard).join("")}</div>`;
  }).join(""):`<div class="stop muted">這天還沒有主行程。</div>`)+`<div class="stop stay"><div class="title" style="margin:0">🏨 今晚住宿：${esc(info.stay)}</div></div>`;
  hydrate(tl);
@@ -1132,7 +1146,7 @@ initOfflineStat();
 if($("#offlineBtn"))$("#offlineBtn").addEventListener("click",async()=>{
  const btn=$("#offlineBtn"),bar=$("#offlineBar"),pct=$("#offlinePct"),stat=$("#offlineStat");
  btn.disabled=true;stat.textContent="正在整理所有圖片與檔案清單…";
- const urls=new Set(["./","./index.html","./data.js?v=19","./app.js?v=19","./manifest.webmanifest?v=3","./icon-192.png?v=2","./icon-512.png?v=2","./apple-touch-icon.png?v=2"]);
+ const urls=new Set(["./","./index.html","./data.js?v=20","./app.js?v=20","./manifest.webmanifest?v=3","./icon-192.png?v=2","./icon-512.png?v=2","./apple-touch-icon.png?v=2"]);
  for(let i=1;i<=12;i++)urls.add(`./esim-guide-${String(i).padStart(2,"0")}.jpg?v=2`);
  if(typeof JR_GALLERY!=="undefined")JR_GALLERY.forEach(g=>{if(g.src)urls.add(g.src)});
  live("itin").forEach(s=>(s.imgs||[]).forEach(im=>{if(im.url&&!/^https?:\/\//i.test(im.url))urls.add(im.url)}));
@@ -1162,11 +1176,21 @@ if($("#offlineBtn"))$("#offlineBtn").addEventListener("click",async()=>{
  stat.textContent=`✅ 100% 離線就緒！（已預載 ${ok} / ${total} 項，下飛機沒網路也能秒開）`;
  btn.disabled=false;showToast("✈️ 全離線預載完成！");
 });
+if($("#offlineClearBtn"))$("#offlineClearBtn").addEventListener("click",async()=>{
+ if(!confirm("確定清除本機離線圖片快取？（你的行程文字、記帳與雲端資料完全不受影響，之後有網路仍可隨時重新載入）"))return;
+ try{if("caches" in window){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}}catch(e){}
+ try{localStorage.removeItem(KEY+"_offline")}catch(e){}
+ if($("#offlineBar"))$("#offlineBar").style.width="0%";
+ if($("#offlinePct"))$("#offlinePct").textContent="0%";
+ if($("#offlineStat"))$("#offlineStat").textContent="已清除離線快取（下次有網路可隨時再預載）";
+ showToast("🗑️ 已清除離線快取，釋放空間完成");
+});
 
 function renderAll(){renderPeople();renderVjw();renderEsim();renderJrPass();renderJr();renderHotels();if(!document.querySelector("dialog[open]"))renderDays();renderExp();renderPack()}
 renderAuthUI();renderAll();setSync(!!auth);if(auth){pull();startPoll()}
+if(getLiveState().di>=0)jumpToNow(false);
 setInterval(()=>{if(!document.querySelector("dialog[open]")&&$("#p2").classList.contains("active"))renderDays()},60000);
 window.addEventListener("offline",()=>setSync(false,"📴 目前離線中，變更會暫存本機"));
 window.addEventListener("online",()=>{if(auth){setSync(false,"",true);pushAll().then(ok=>{renderAll();if(ok)showToast("☁️ 網路已恢復，已自動同步資料")})}});
-if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js?v=19").catch(()=>{});
+if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js?v=20").catch(()=>{});
 })();

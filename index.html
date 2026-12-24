@@ -781,7 +781,7 @@ html[data-theme="dark"] .wx-pill{background:linear-gradient(135deg,#3b64b3,#2847
 .wx-rain{display:inline-flex;align-items:center;gap:4px;font-size:.78rem;font-weight:700;padding:5px 11px;border-radius:999px;border:0;background:rgba(108,82,168,.16);color:#5a3f9c;cursor:pointer}
 html[data-theme="dark"] .wx-rain{background:rgba(196,181,253,.22);color:#d4c7ff}
 .stop.is-now{border:2px solid var(--ok);box-shadow:0 0 0 4px rgba(62,115,70,.14)}
-.stop.is-now::before{border-color:var(--ok);background:var(--ok)}
+.stop.is-now::before{box-shadow:0 0 0 4px var(--bg),0 0 0 7px rgba(62,115,70,.38)}
 .stop.is-next{border:1.5px solid var(--red)}
 .live-badge{display:inline-flex;align-items:center;gap:4px;font-size:.72rem;font-weight:800;padding:2px 8px;border-radius:999px}
 .live-badge.now{background:var(--ok-bg);color:var(--ok)}
@@ -923,6 +923,7 @@ html[data-theme="dark"] .sum .box.hi{background:linear-gradient(145deg,rgba(138,
       <p>2027/01/21（四）– 01/29（五）｜和歌山・岡山・神戶・京都・滋賀・大阪</p>
     </div>
     <div class="hero-actions">
+      <button type="button" class="hero-pill on" id="jumpNowBtn" title="自動定位到目前進行中或下一站行程" hidden>📍 跳到現在</button>
       <button type="button" class="hero-pill" id="searchBtn" title="全手冊快速搜尋">🔍 搜尋</button>
       <button type="button" class="hero-pill" id="themeBtn" title="切換淺色／深色／自動模式">☀️ 淺色</button>
       <button type="button" class="hero-pill" id="syncChip" title="前往共編設定">
@@ -1308,7 +1309,10 @@ html[data-theme="dark"] .sum .box.hi{background:linear-gradient(145deg,rgba(138,
       <span class="muted" id="offlinePct" style="white-space:nowrap;font-weight:700">0%</span>
     </div>
     <div class="muted" id="offlineStat" style="margin-bottom:10px;font-weight:600">尚未執行離線預載</div>
-    <button class="btn" type="button" id="offlineBtn" style="width:100%">📥 一鍵預載全部照片與資料</button>
+    <div class="toolbar" style="margin:0">
+      <button class="btn" type="button" id="offlineBtn" style="flex:1">📥 一鍵預載全部照片與資料</button>
+      <button class="btn ghost" type="button" id="offlineClearBtn">🗑️ 清除快取</button>
+    </div>
   </div>
 
   <div class="card">
@@ -1473,7 +1477,7 @@ html[data-theme="dark"] .sum .box.hi{background:linear-gradient(145deg,rgba(138,
 <div id="toastBar" role="status" aria-live="polite"><span id="toastMsg"></span><button type="button" id="toastUndo" hidden>↩ 復原</button></div>
 
 <footer>資料來源：2027 關西廣域 9 日行程規劃。私人訂單編號與入境 QR 碼請登入雲端共編後存放。</footer>
-<script src="data.js?v=19"></script>
-<script src="app.js?v=19"></script>
+<script src="data.js?v=20"></script>
+<script src="app.js?v=20"></script>
 </body>
 </html>
