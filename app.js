@@ -14,14 +14,15 @@ function seedItin(s,u){
   d.stops.forEach((x,i)=>{
    const id=x.id||`s_${d.id}_${i}`;
    const links=x.links?JSON.parse(JSON.stringify(x.links)):seedLink(id);
-   s.itin[id]={id,day:d.id,t:x.t,title:x.title,mode:x.mode,dur:x.dur||"",detail:x.detail||"",note:x.note||"",move:!!x.move,backup:!!x.backup,links,imgs:[],u};
+   const imgs=x.imgs?JSON.parse(JSON.stringify(x.imgs)):[];
+   s.itin[id]={id,day:d.id,t:x.t,title:x.title,mode:x.mode,dur:x.dur||"",detail:x.detail||"",note:x.note||"",move:!!x.move,backup:!!x.backup,links,imgs,u};
   });
  });
  JR_SEATS.forEach(j=>{s.jr[j.id]={...j,u}});
  HOTELS.forEach(h=>{s.hotels[h.id]={id:h.id,ci:"",co:"",note:"",u}});
 }
 function seed(){
- const s={people:["旅伴 1","旅伴 2"],rate:"",exp:{},pack:{},itin:{},dayinfo:{},vjw:{},jr:{},hotels:{},esim:{},esimimg:{},passcodes:{},passes:{},migr2:1};
+ const s={people:["旅伴 1","旅伴 2"],rate:"",exp:{},pack:{},itin:{},dayinfo:{},vjw:{},jr:{},hotels:{},esim:{},esimimg:{},passcodes:{},passes:{},migr2:1,migr3:1};
  [
   ["護照（確認效期 6 個月以上）","證件票券"],
   ["機票資訊（虎航 IT212／IT211）","證件票券"],
@@ -58,6 +59,24 @@ if(!st.migr2){
   }
  }));
  st.migr2=1;save();
+}
+if(!st.migr3){
+ DAYS.forEach(d=>{
+  if(st.dayinfo[d.id]&&st.dayinfo[d.id].u===0&&!st.dayinfo[d.id].deleted)st.dayinfo[d.id].theme=d.theme;
+  d.stops.forEach((x,i)=>{
+   const id=x.id||`s_${d.id}_${i}`,cur=st.itin[id];
+   const seedImgs=x.imgs?JSON.parse(JSON.stringify(x.imgs)):[];
+   if(!cur){
+    const links=x.links?JSON.parse(JSON.stringify(x.links)):seedLink(id);
+    st.itin[id]={id,day:d.id,t:x.t,title:x.title,mode:x.mode,dur:x.dur||"",detail:x.detail||"",note:x.note||"",move:!!x.move,backup:!!x.backup,links,imgs:seedImgs,u:0};
+   }else if(!cur.deleted){
+    if(cur.u===0){cur.t=x.t;cur.title=x.title;cur.detail=x.detail||""}
+    cur.imgs=cur.imgs||[];
+    seedImgs.forEach(im=>{if(!cur.imgs.some(e=>e.id===im.id||e.url===im.url))cur.imgs.push(im)});
+   }
+  });
+ });
+ st.migr3=1;save();
 }
 const live=k=>Object.values(st[k]).filter(x=>x&&!x.deleted);
 
@@ -510,7 +529,7 @@ $("#hotelForm").addEventListener("submit",e=>{
 });
 
 /* ===== 每日行程 ===== */
-let cur=0,editing=null,dLinks=[],dImgs=[],pend={},backupOpen={},galOpen={};
+let cur=0,editing=null,dLinks=[],dImgs=[],pend={},backupOpen={};
 function renderDays(){
  const d=DAYS[cur];const info=st.dayinfo[d.id]&&!st.dayinfo[d.id].deleted?st.dayinfo[d.id]:d;
  $("#dayTabs").innerHTML=DAYS.map((x,i)=>`<button type="button" class="${i===cur?"active":""}" data-i="${i}" role="tab"><b>${x.id}</b><span>${x.date}(${x.wd})</span></button>`).join("");
@@ -535,18 +554,7 @@ function renderDays(){
    box.addEventListener("toggle",()=>{backupOpen[d.id]=box.open});
    hydrate(bw);
    bw.querySelectorAll("[data-se]").forEach(b=>b.addEventListener("click",()=>openStop(st.itin[b.dataset.se])));
-   bw.querySelectorAll("[data-bp]").forEach(b=>b.addEventListener("click",()=>{const it=st.itin[b.dataset.bp];if(it){commit("itin",{...it,backup:false});renderDays()}}))}}
- const gw=$("#dayGalleryWrap");
- if(gw&&typeof DAY_GALLERY!=="undefined"){
-  const gList=DAY_GALLERY[d.id]||[];
-  if(!gList.length){gw.innerHTML=""}
-  else{
-   gw.innerHTML=`<details class="card day-gal-box" id="dayGalBox" ${galOpen[d.id]?"open":""}><summary><span class="g-left">📸 當日 Notion 參考圖庫 <span class="g-cnt">${gList.length} 張</span></span><span class="g-chev">▼</span></summary><div class="day-gal-grid">${gList.map((src,i)=>`<div class="day-gal-item" data-dg="${esc(src)}"><img src="${esc(src)}" alt="${d.id} 參考圖 ${i+1}" loading="lazy"><span class="day-gal-num">${i+1}</span></div>`).join("")}</div></details>`;
-   const gbox=$("#dayGalBox");
-   gbox.addEventListener("toggle",()=>{galOpen[d.id]=gbox.open});
-   gw.querySelectorAll("[data-dg]").forEach(el=>el.addEventListener("click",()=>openImgView(el.dataset.dg,true)));
-  }
- }}
+   bw.querySelectorAll("[data-bp]").forEach(b=>b.addEventListener("click",()=>{const it=st.itin[b.dataset.bp];if(it){commit("itin",{...it,backup:false});renderDays()}}))}}}
 $("#sMode").addEventListener("change",()=>{$("#sModeCustomWrap").hidden=$("#sMode").value!=="__custom"});
 function renderAttach(){
  $("#sLinks").innerHTML=dLinks.map((L,i)=>`<div class="lrow">${linkCard(L)}<button type="button" class="x" data-lx="${i}" aria-label="移除">✕</button><input data-lt="${i}" value="${esc(L.title)}" maxlength="120" placeholder="自訂標題"></div>`).join("");
@@ -686,5 +694,5 @@ $("#importFile").addEventListener("change",async e=>{const f=e.target.files[0];i
 function renderAll(){renderPeople();renderVjw();renderEsim();renderJrPass();renderJr();renderHotels();if(!document.querySelector("dialog[open]"))renderDays();renderExp();renderPack()}
 renderAuthUI();renderAll();setSync(!!auth);if(auth){pull();startPoll()}
 window.addEventListener("online",()=>{if(auth)pushAll().then(renderAll)});
-if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js?v=7").catch(()=>{});
+if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js?v=8").catch(()=>{});
 })();
