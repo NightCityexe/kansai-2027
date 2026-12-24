@@ -579,10 +579,10 @@ ul.tips li::marker,ol.tips li::marker{color:var(--red)}
 }
 .backup-box summary .b-chev{transition:transform .2s ease;font-size:.85rem;color:#6e52b5}
 .backup-box[open] summary .b-chev{transform:rotate(180deg)}
-.backup-list{padding:0 14px 14px;display:grid;gap:10px}
+.backup-list{padding:0 14px 14px;display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
 .bstop{
   background:var(--surface);border:1px dashed rgba(108,82,168,.38);
-  border-radius:16px;padding:13px 14px;box-shadow:var(--shadow-sm);
+  border-radius:16px;padding:13px 14px;box-shadow:var(--shadow-sm);min-width:0;max-width:100%;overflow:hidden;
 }
 .bstop .time{font-weight:800;font-size:.86rem;color:#6244ab;font-variant-numeric:tabular-nums}
 .bstop .title{font-weight:800;font-size:.96rem;color:var(--ink);margin:2px 0 6px}
@@ -1589,8 +1589,8 @@ html[data-theme="dark"] .sum .box.hi{background:linear-gradient(145deg,rgba(138,
 <div id="toastBar" role="status" aria-live="polite"><span id="toastMsg"></span><button type="button" id="toastUndo" hidden>↩ 復原</button></div>
 <div id="printSheet" aria-hidden="true"></div>
 
-<footer>資料來源：2027 關西廣域 9 日行程規劃（v30）。私人訂單編號與入境 QR 碼請登入雲端共編後存放。</footer>
-<script src="data.js?v=30"></script>
-<script src="app.js?v=30"></script>
+<footer>資料來源：2027 關西廣域 9 日行程規劃（v31）。私人訂單編號與入境 QR 碼請登入雲端共編後存放。</footer>
+<script src="data.js?v=31"></script>
+<script src="app.js?v=31"></script>
 </body>
 </html>
