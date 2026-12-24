@@ -455,15 +455,16 @@ ul.tips li::marker,ol.tips li::marker{color:var(--red)}
 #imgView.qr{background:#fff}
 .iv-bar{
   position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);
-  z-index:10;display:flex;align-items:center;gap:6px;
+  z-index:10;display:flex;align-items:center;gap:6px;max-width:calc(100vw - 16px);white-space:nowrap;
   background:rgba(15,23,42,.84);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
   padding:6px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.16);
   box-shadow:0 8px 24px rgba(0,0,0,.35);
 }
 .iv-bar button{
   appearance:none;border:0;background:rgba(255,255,255,.15);color:#fff;
-  min-width:36px;height:36px;padding:0 10px;border-radius:999px;
-  font:inherit;font-size:.84rem;font-weight:700;cursor:pointer;
+  min-width:36px;height:36px;padding:0 12px;border-radius:999px;
+  font:inherit;font-size:.84rem;font-weight:700;line-height:1;cursor:pointer;
+  white-space:nowrap;flex:0 0 auto;
   display:inline-flex;align-items:center;justify-content:center;
 }
 .iv-bar button:active{transform:scale(.94)}
@@ -1331,7 +1332,7 @@ html[data-theme="dark"] .sum .box.hi{background:linear-gradient(145deg,rgba(138,
   <div class="iv-hint">雙指縮放・雙擊放大・放大後可拖曳檢視（最高 500%）</div>
 </dialog>
 <footer>資料來源：2027 關西廣域 9 日行程規劃。私人訂單編號與入境 QR 碼請登入雲端共編後存放。</footer>
-<script src="data.js?v=9"></script>
-<script src="app.js?v=9"></script>
+<script src="data.js?v=10"></script>
+<script src="app.js?v=10"></script>
 </body>
 </html>
