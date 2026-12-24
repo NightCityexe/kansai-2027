@@ -198,6 +198,24 @@ if($("#jrGal")&&typeof JR_GALLERY!=="undefined"){
  $("#jrGal").querySelectorAll("[data-zidx]").forEach(el=>el.addEventListener("click",()=>openImgView(jrSrcs[+el.dataset.zidx],true,jrSrcs,+el.dataset.zidx)));
 }
 $("#imgViewClose").addEventListener("click",()=>$("#imgView").close());
+if($("#ivSave"))$("#ivSave").addEventListener("click",async()=>{
+ const src=$("#imgViewImg").src;if(!src)return;
+ const btn=$("#ivSave");btn.disabled=true;const orig=btn.textContent;btn.textContent="處理中…";
+ try{
+  const res=await fetch(src);const blob=await res.blob();
+  const ext=(blob.type&&blob.type.includes("png"))?"png":"jpg";
+  const fn=`kansai2027_${Date.now().toString().slice(-6)}.${ext}`;
+  const isTouch=window.matchMedia&&window.matchMedia("(pointer: coarse)").matches;
+  const file=new File([blob],fn,{type:blob.type||"image/jpeg"});
+  if(isTouch&&navigator.canShare&&navigator.canShare({files:[file]})){
+   await navigator.share({files:[file],title:"關西旅遊手冊圖片"});
+  }else{
+   const u=URL.createObjectURL(blob);const a=document.createElement("a");a.href=u;a.download=fn;
+   document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);
+  }
+ }catch(err){if(err&&err.name!=="AbortError")window.open(src,"_blank","noopener")}
+ finally{btn.disabled=false;btn.textContent=orig}
+});
 if($("#ivPrev"))$("#ivPrev").addEventListener("click",()=>ivStep(-1));
 if($("#ivNext"))$("#ivNext").addEventListener("click",()=>ivStep(1));
 if($("#ivIn"))$("#ivIn").addEventListener("click",()=>{ivScale=Math.min(5,ivScale+0.5);applyIv()});
@@ -326,67 +344,97 @@ function enableDragSort(container,sel,onMove){
  const items=[...container.querySelectorAll(sel)];
  if(items.length<2)return;
  const clearCls=()=>items.forEach(x=>x.classList.remove("dragging","drag-over"));
+ const hitIdx=(rects,cx,cy)=>{
+  for(let k=0;k<rects.length;k++){
+   const r=rects[k];
+   if(cx>=r.left-10&&cx<=r.right+10&&cy>=r.top-10&&cy<=r.bottom+10)return k;
+  }
+  return -1;
+ };
  items.forEach((el,i)=>{
   el.classList.add("sortable");
   el.addEventListener("dragstart",e=>e.preventDefault());
   el.addEventListener("contextmenu",e=>{if(e.target.closest("img"))e.preventDefault()});
   el.querySelectorAll("img").forEach(im=>{im.setAttribute("draggable","false");im.addEventListener("dragstart",e=>e.preventDefault())});
-  el.addEventListener("pointerdown",e=>{
-   if(e.button&&e.button!==0)return;
-   if(e.target.closest("button"))return;
+
+  /* === 1. 手機觸控（原生 touchstart / touchmove / touchend，100% 相容 iOS / Android PWA 與 dialog） === */
+  let tActive=false,tSx=0,tSy=0,tOx=0,tOy=0,tOver=i,tGhost=null,tRects=[];
+  const tClean=()=>{if(tGhost){tGhost.remove();tGhost=null}clearCls();tActive=false};
+  el.addEventListener("touchstart",e=>{
+   if(e.touches.length!==1||e.target.closest("button"))return;
+   const t=e.touches[0],r=el.getBoundingClientRect();
+   tActive=false;tOver=i;tSx=t.clientX;tSy=t.clientY;tOx=t.clientX-r.left;tOy=t.clientY-r.top;
+  },{passive:true});
+  el.addEventListener("touchmove",e=>{
+   if(e.touches.length!==1)return;
+   const t=e.touches[0];
+   if(!tActive){
+    if(Math.hypot(t.clientX-tSx,t.clientY-tSy)<8)return;
+    tActive=true;el.classList.add("dragging");
+    const r=el.getBoundingClientRect();
+    tRects=items.map(x=>x.getBoundingClientRect());
+    tGhost=el.cloneNode(true);
+    tGhost.classList.remove("dragging","drag-over");
+    tGhost.classList.add("drag-ghost");
+    tGhost.style.width=r.width+"px";tGhost.style.height=r.height+"px";
+    tGhost.style.left=r.left+"px";tGhost.style.top=r.top+"px";
+    (el.closest("dialog")||document.body).appendChild(tGhost);
+   }
    e.preventDefault();
-   const sx=e.clientX,sy=e.clientY,pid=e.pointerId;
-   const rect=el.getBoundingClientRect();
-   const ox=sx-rect.left,oy=sy-rect.top;
+   if(tGhost){tGhost.style.left=(t.clientX-tOx)+"px";tGhost.style.top=(t.clientY-tOy)+"px"}
+   const ti=hitIdx(tRects,t.clientX,t.clientY);
+   items.forEach(x=>x.classList.remove("drag-over"));
+   if(ti>=0&&ti!==i){items[ti].classList.add("drag-over");tOver=ti}else tOver=i;
+  },{passive:false});
+  const tEnd=()=>{
+   if(!tActive)return;
+   const to=tOver;tClean();
+   const stopClk=ce=>{ce.stopPropagation();ce.preventDefault()};
+   window.addEventListener("click",stopClk,{capture:true,once:true});
+   setTimeout(()=>window.removeEventListener("click",stopClk,{capture:true}),250);
+   if(to>=0&&to!==i)onMove(i,to);
+  };
+  el.addEventListener("touchend",tEnd);
+  el.addEventListener("touchcancel",tClean);
+
+  /* === 2. 電腦滑鼠（mousedown / mousemove / mouseup） === */
+  el.addEventListener("mousedown",e=>{
+   if(e.button!==0||e.target.closest("button"))return;
+   e.preventDefault();
+   const sx=e.clientX,sy=e.clientY,r=el.getBoundingClientRect(),ox=sx-r.left,oy=sy-r.top;
    let active=false,overIdx=i,ghost=null,rects=[];
-   const startDrag=()=>{
-    active=true;el.classList.add("dragging");
-    rects=items.map(x=>x.getBoundingClientRect());
-    ghost=el.cloneNode(true);
-    ghost.classList.remove("dragging","drag-over");
-    ghost.classList.add("drag-ghost");
-    ghost.style.width=rect.width+"px";ghost.style.height=rect.height+"px";
-    ghost.style.left=rect.left+"px";ghost.style.top=rect.top+"px";
-    (el.closest("dialog")||document.body).appendChild(ghost);
-   };
-   const onPtrMove=ev=>{
-    if(ev.pointerId!==pid)return;
-    const dx=ev.clientX-sx,dy=ev.clientY-sy;
+   const onMv=ev=>{
     if(!active){
-     if(Math.hypot(dx,dy)>6)startDrag();
-     return;
+     if(Math.hypot(ev.clientX-sx,ev.clientY-sy)<6)return;
+     active=true;el.classList.add("dragging");
+     rects=items.map(x=>x.getBoundingClientRect());
+     ghost=el.cloneNode(true);
+     ghost.classList.remove("dragging","drag-over");
+     ghost.classList.add("drag-ghost");
+     ghost.style.width=r.width+"px";ghost.style.height=r.height+"px";
+     ghost.style.left=r.left+"px";ghost.style.top=r.top+"px";
+     (el.closest("dialog")||document.body).appendChild(ghost);
     }
     ev.preventDefault();
     if(ghost){ghost.style.left=(ev.clientX-ox)+"px";ghost.style.top=(ev.clientY-oy)+"px"}
-    let ti=-1;
-    for(let k=0;k<rects.length;k++){
-     const r=rects[k];
-     if(ev.clientX>=r.left-8&&ev.clientX<=r.right+8&&ev.clientY>=r.top-8&&ev.clientY<=r.bottom+8){ti=k;break}
-    }
+    const ti=hitIdx(rects,ev.clientX,ev.clientY);
     items.forEach(x=>x.classList.remove("drag-over"));
     if(ti>=0&&ti!==i){items[ti].classList.add("drag-over");overIdx=ti}else overIdx=i;
    };
-   const cleanup=()=>{
+   const onUp=()=>{
     if(ghost){ghost.remove();ghost=null}
     clearCls();
-    window.removeEventListener("pointermove",onPtrMove);
-    window.removeEventListener("pointerup",onPtrUp);
-    window.removeEventListener("pointercancel",onPtrUp);
-   };
-   const onPtrUp=ev=>{
-    if(ev.pointerId!==pid)return;
-    const wasActive=active,to=overIdx;
-    cleanup();
-    if(wasActive){
+    window.removeEventListener("mousemove",onMv);
+    window.removeEventListener("mouseup",onUp);
+    if(active){
      const stopClk=ce=>{ce.stopPropagation();ce.preventDefault()};
      window.addEventListener("click",stopClk,{capture:true,once:true});
      setTimeout(()=>window.removeEventListener("click",stopClk,{capture:true}),120);
-     if(to>=0&&to!==i)onMove(i,to);
+     if(overIdx>=0&&overIdx!==i)onMove(i,overIdx);
     }
    };
-   window.addEventListener("pointermove",onPtrMove,{passive:false});
-   window.addEventListener("pointerup",onPtrUp);
-   window.addEventListener("pointercancel",onPtrUp);
+   window.addEventListener("mousemove",onMv);
+   window.addEventListener("mouseup",onUp);
   });
  });
 }
@@ -841,5 +889,5 @@ $("#importFile").addEventListener("change",async e=>{const f=e.target.files[0];i
 function renderAll(){renderPeople();renderVjw();renderEsim();renderJrPass();renderJr();renderHotels();if(!document.querySelector("dialog[open]"))renderDays();renderExp();renderPack()}
 renderAuthUI();renderAll();setSync(!!auth);if(auth){pull();startPoll()}
 window.addEventListener("online",()=>{if(auth)pushAll().then(renderAll)});
-if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js?v=16").catch(()=>{});
+if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js?v=17").catch(()=>{});
 })();
