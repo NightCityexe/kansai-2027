@@ -6,8 +6,8 @@ const ICON=m=>/飛機/.test(m)?"✈️":/新幹線/.test(m)?"🚅":/JR特急/.te
 const COLS=["exp","pack","shop","itin","dayinfo","vjw","jr","hotels","esim","esimimg","passcodes","passes"];
 const KEY="kansai2027_v1";
 const TRIP_YEAR=2027;
-const APP_VER=28;
-const OFFLINE_CACHE="kansai-guide-v28";
+const APP_VER=29;
+const OFFLINE_CACHE="kansai-guide-v29";
 
 /* ===== Toast 與 5 秒誤刪復原（Undo） ===== */
 let toastTimer=null,toastUndoFn=null;
@@ -404,28 +404,33 @@ function enableDragSort(container,sel,onMove){
   el.addEventListener("contextmenu",e=>{if(e.target.closest("img"))e.preventDefault()});
   el.querySelectorAll("img").forEach(im=>{im.setAttribute("draggable","false");im.addEventListener("dragstart",e=>e.preventDefault())});
 
-  /* === 1. 手機觸控（原生 touchstart / touchmove / touchend，100% 相容 iOS / Android PWA 與 dialog） === */
-  let tActive=false,tSx=0,tSy=0,tOx=0,tOy=0,tOver=i,tGhost=null,tRects=[];
-  const tClean=()=>{if(tGhost){tGhost.remove();tGhost=null}clearCls();tActive=false};
+  /* === 1. 手機觸控（長按 0.28 秒才啟動拖曳，避免滑動頁面誤觸改順序） === */
+  let tActive=false,tHold=null,tSx=0,tSy=0,tOx=0,tOy=0,tOver=i,tGhost=null,tRects=[];
+  const tClean=()=>{clearTimeout(tHold);tHold=null;if(tGhost){tGhost.remove();tGhost=null}clearCls();tActive=false};
   el.addEventListener("touchstart",e=>{
    if(e.touches.length!==1||e.target.closest("button"))return;
    const t=e.touches[0],r=el.getBoundingClientRect();
    tActive=false;tOver=i;tSx=t.clientX;tSy=t.clientY;tOx=t.clientX-r.left;tOy=t.clientY-r.top;
+   clearTimeout(tHold);
+   tHold=setTimeout(()=>{
+    tActive=true;el.classList.add("dragging");
+    if(navigator.vibrate)try{navigator.vibrate(18)}catch(v){}
+    const cr=el.getBoundingClientRect();
+    tRects=items.map(x=>x.getBoundingClientRect());
+    tGhost=el.cloneNode(true);
+    tGhost.classList.remove("dragging","drag-over");
+    tGhost.classList.add("drag-ghost");
+    tGhost.style.width=cr.width+"px";tGhost.style.height=cr.height+"px";
+    tGhost.style.left=cr.left+"px";tGhost.style.top=cr.top+"px";
+    (el.closest("dialog")||document.body).appendChild(tGhost);
+   },280);
   },{passive:true});
   el.addEventListener("touchmove",e=>{
    if(e.touches.length!==1)return;
    const t=e.touches[0];
    if(!tActive){
-    if(Math.hypot(t.clientX-tSx,t.clientY-tSy)<8)return;
-    tActive=true;el.classList.add("dragging");
-    const r=el.getBoundingClientRect();
-    tRects=items.map(x=>x.getBoundingClientRect());
-    tGhost=el.cloneNode(true);
-    tGhost.classList.remove("dragging","drag-over");
-    tGhost.classList.add("drag-ghost");
-    tGhost.style.width=r.width+"px";tGhost.style.height=r.height+"px";
-    tGhost.style.left=r.left+"px";tGhost.style.top=r.top+"px";
-    (el.closest("dialog")||document.body).appendChild(tGhost);
+    if(Math.hypot(t.clientX-tSx,t.clientY-tSy)>10){clearTimeout(tHold);tHold=null}
+    return;
    }
    e.preventDefault();
    if(tGhost){tGhost.style.left=(t.clientX-tOx)+"px";tGhost.style.top=(t.clientY-tOy)+"px"}
@@ -434,6 +439,7 @@ function enableDragSort(container,sel,onMove){
    if(ti>=0&&ti!==i){items[ti].classList.add("drag-over");tOver=ti}else tOver=i;
   },{passive:false});
   const tEnd=()=>{
+   clearTimeout(tHold);tHold=null;
    if(!tActive)return;
    const to=tOver;tClean();
    const stopClk=ce=>{ce.stopPropagation();ce.preventDefault()};
@@ -492,7 +498,7 @@ function renderVjw(){
  bar.hidden=false;
  const list=live("vjw").sort((a,b)=>(a.created||a.u||0)-(b.created||b.u||0));
  if(!list.length){box.innerHTML=`<div class="vjw-lock"><span>尚未上傳 VJW 截圖。點下方按鈕從手機相簿選取 QR 碼，就會加密同步至私人雲端，下飛機無網路也能純白底全螢幕掃描！</span></div>`;return}
- box.innerHTML=`<div class="vjw-grid">`+list.map(v=>`<div class="vjw-card"><div class="vjw-name">${esc(v.name||"VJW QR")}</div>${imgTag({id:v.imgId})}<div class="vjw-acts"><button type="button" class="btn ghost sm" data-ve="${v.id}">改名</button><button type="button" class="btn danger sm" data-vd="${v.id}">刪除</button></div></div>`).join("")+`</div>`+(list.length>1?`<div class="drag-hint">💡 直接拖曳圖片即可調整順序</div>`:"");
+ box.innerHTML=`<div class="vjw-grid">`+list.map(v=>`<div class="vjw-card"><div class="vjw-name">${esc(v.name||"VJW QR")}</div>${imgTag({id:v.imgId})}<div class="vjw-acts"><button type="button" class="btn ghost sm" data-ve="${v.id}">改名</button><button type="button" class="btn danger sm" data-vd="${v.id}">刪除</button></div></div>`).join("")+`</div>`+(list.length>1?`<div class="drag-hint">💡 手機長按約 0.3 秒即可拖曳排序（電腦直接拖曳）</div>`:"");
  hydrate(box,true);
  enableDragSort(box.querySelector(".vjw-grid"),".vjw-card",(f,t)=>reorderByIdx("vjw",list,f,t,renderVjw));
  box.querySelectorAll("[data-ve]").forEach(b=>b.addEventListener("click",()=>{const it=st.vjw[b.dataset.ve];const n=prompt("輸入顯示名稱（例如：旅伴 1、旅伴 2）",it.name||"");if(n&&n.trim()){commit("vjw",{...it,name:n.trim().slice(0,40)});renderVjw()}}));
@@ -541,7 +547,7 @@ function renderEsim(){
   </div>`).join("")+`</div>`;
  }
  if(imgs.length){
-  html+=`<div class="pass-subhead">📶 已上傳的 eSIM QR 截圖（點圖片可全螢幕再放大檢視）</div><div class="vjw-grid">`+imgs.map(v=>`<div class="vjw-card"><div class="vjw-name">${esc(v.name||"eSIM QR")}</div>${imgTag({id:v.imgId})}<div class="vjw-acts"><button type="button" class="btn ghost sm" data-ei-re="${v.id}">改名</button><button type="button" class="btn danger sm" data-ei-del="${v.id}">刪除</button></div></div>`).join("")+`</div>`+(imgs.length>1?`<div class="drag-hint">💡 直接拖曳圖片即可調整順序</div>`:"");
+  html+=`<div class="pass-subhead">📶 已上傳的 eSIM QR 截圖（點圖片可全螢幕再放大檢視）</div><div class="vjw-grid">`+imgs.map(v=>`<div class="vjw-card"><div class="vjw-name">${esc(v.name||"eSIM QR")}</div>${imgTag({id:v.imgId})}<div class="vjw-acts"><button type="button" class="btn ghost sm" data-ei-re="${v.id}">改名</button><button type="button" class="btn danger sm" data-ei-del="${v.id}">刪除</button></div></div>`).join("")+`</div>`+(imgs.length>1?`<div class="drag-hint">💡 手機長按約 0.3 秒即可拖曳排序（電腦直接拖曳）</div>`:"");
  }
  box.innerHTML=html;
  hydrate(box,true);
@@ -585,7 +591,7 @@ function renderJrPass(){
   </div>`).join("")+`</div>`;
  }
  if(imgs.length){
-  html+=`<div class="pass-subhead">🎫 已上傳的 JR Pass／票券截圖（點圖片可全螢幕再放大檢視）</div><div class="vjw-grid">`+imgs.map(v=>`<div class="vjw-card"><div class="vjw-name">${esc(v.name||"JR Pass 憑證")}</div>${imgTag({id:v.imgId})}<div class="vjw-acts"><button type="button" class="btn ghost sm" data-pe2="${v.id}">改名</button><button type="button" class="btn danger sm" data-pd2="${v.id}">刪除</button></div></div>`).join("")+`</div>`+(imgs.length>1?`<div class="drag-hint">💡 直接拖曳圖片即可調整順序</div>`:"");
+  html+=`<div class="pass-subhead">🎫 已上傳的 JR Pass／票券截圖（點圖片可全螢幕再放大檢視）</div><div class="vjw-grid">`+imgs.map(v=>`<div class="vjw-card"><div class="vjw-name">${esc(v.name||"JR Pass 憑證")}</div>${imgTag({id:v.imgId})}<div class="vjw-acts"><button type="button" class="btn ghost sm" data-pe2="${v.id}">改名</button><button type="button" class="btn danger sm" data-pd2="${v.id}">刪除</button></div></div>`).join("")+`</div>`+(imgs.length>1?`<div class="drag-hint">💡 手機長按約 0.3 秒即可拖曳排序（電腦直接拖曳）</div>`:"");
  }
  box.innerHTML=html;
  hydrate(box,true);
@@ -880,7 +886,7 @@ function renderAttach(){
  $("#sLinks").innerHTML=dLinks.map((L,i)=>`<div class="lrow">${linkCard(L)}<button type="button" class="x" data-lx="${i}" aria-label="移除">✕</button><input data-lt="${i}" value="${esc(L.title)}" maxlength="120" placeholder="自訂標題"></div>`).join("");
  $("#sLinks").querySelectorAll("[data-lx]").forEach(b=>b.addEventListener("click",()=>{dLinks.splice(+b.dataset.lx,1);renderAttach()}));
  $("#sLinks").querySelectorAll("[data-lt]").forEach(i=>i.addEventListener("change",()=>{dLinks[+i.dataset.lt].title=i.value.trim();renderAttach()}));
- $("#sImgs").innerHTML=dImgs.map((im,i)=>`<div class="thumb">${pend[im.id]?`<img src="${pend[im.id]}" alt="新圖片">`:imgTag(im)}<button type="button" class="x" data-ix="${i}" aria-label="移除">✕</button></div>`).join("")+(dImgs.length>1?`<div class="drag-hint" style="flex-basis:100%">💡 直接拖曳圖片即可調整順序</div>`:"");
+ $("#sImgs").innerHTML=dImgs.map((im,i)=>`<div class="thumb">${pend[im.id]?`<img src="${pend[im.id]}" alt="新圖片">`:imgTag(im)}<button type="button" class="x" data-ix="${i}" aria-label="移除">✕</button></div>`).join("")+(dImgs.length>1?`<div class="drag-hint" style="flex-basis:100%">💡 手機長按約 0.3 秒即可拖曳排序（電腦直接拖曳）</div>`:"");
  hydrate($("#sImgs"));
  $("#sImgs").querySelectorAll("[data-ix]").forEach(b=>b.addEventListener("click",()=>{dImgs.splice(+b.dataset.ix,1);renderAttach()}));
  enableDragSort($("#sImgs"),".thumb",(f,t)=>{const [m]=dImgs.splice(f,1);dImgs.splice(t,0,m);renderAttach()});}
@@ -1252,7 +1258,7 @@ initOfflineStat();
 if($("#offlineBtn"))$("#offlineBtn").addEventListener("click",async()=>{
  const btn=$("#offlineBtn"),bar=$("#offlineBar"),pct=$("#offlinePct"),stat=$("#offlineStat");
  btn.disabled=true;stat.textContent="正在整理所有圖片與檔案清單…";
- const urls=new Set(["./","./index.html","./data.js?v=28","./app.js?v=28","./manifest.webmanifest?v=3","./icon-192.png?v=2","./icon-512.png?v=2","./apple-touch-icon.png?v=2"]);
+ const urls=new Set(["./","./index.html","./data.js?v=29","./app.js?v=29","./manifest.webmanifest?v=3","./icon-192.png?v=2","./icon-512.png?v=2","./apple-touch-icon.png?v=2"]);
  for(let i=1;i<=12;i++)urls.add(`./esim-guide-${String(i).padStart(2,"0")}.jpg?v=2`);
  if(typeof JR_GALLERY!=="undefined")JR_GALLERY.forEach(g=>{if(g.src)urls.add(g.src)});
  live("itin").forEach(s=>(s.imgs||[]).forEach(im=>{if(im.url&&!/^https?:\/\//i.test(im.url))urls.add(im.url)}));
@@ -1336,7 +1342,7 @@ checkVersionUpdates(false);
 if("serviceWorker" in navigator&&location.protocol==="https:"){
  const hadCtrl=!!navigator.serviceWorker.controller;
  navigator.serviceWorker.addEventListener("controllerchange",()=>{if(hadCtrl)checkVersionUpdates(true)});
- navigator.serviceWorker.register("sw.js?v=28").then(reg=>{
+ navigator.serviceWorker.register("sw.js?v=29").then(reg=>{
   reg.addEventListener("updatefound",()=>{
    const nw=reg.installing;if(!nw)return;
    nw.addEventListener("statechange",()=>{if(nw.state==="installed"&&navigator.serviceWorker.controller)checkVersionUpdates(true)});
