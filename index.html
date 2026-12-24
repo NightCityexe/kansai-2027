@@ -469,6 +469,18 @@ ul.tips li::marker,ol.tips li::marker{color:var(--red)}
 }
 .iv-bar button:active{transform:scale(.94)}
 .iv-bar .iv-close{background:#c83e37;color:#fff;padding:0 14px}
+.iv-cnt{font-size:.78rem;font-weight:800;color:rgba(255,255,255,.9);padding:0 6px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.iv-nav{
+  position:fixed;top:50%;transform:translateY(-50%);z-index:10;
+  width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.22);
+  background:rgba(15,23,42,.68);color:#fff;font-size:1.45rem;font-weight:700;line-height:1;
+  cursor:pointer;display:inline-flex;align-items:center;justify-content:center;
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+}
+.iv-nav:active{transform:translateY(-50%) scale(.93)}
+.iv-nav.prev{left:10px}
+.iv-nav.next{right:10px}
+.iv-nav:disabled{opacity:.28;cursor:default}
 .iv-stage{
   flex:1;width:100%;height:100%;display:flex;align-items:center;justify-content:center;
   overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;
@@ -748,12 +760,19 @@ dialog h2{margin:0;color:var(--ink);font-size:1.1rem;font-weight:800}
 .attach{border:1.5px dashed var(--line-s);border-radius:16px;padding:12px;background:var(--surface-2);min-width:0;max-width:100%}
 .attach h3{margin:0 0 8px;font-size:.88rem;color:var(--ink)}
 .inline{display:flex;gap:8px;min-width:0}.inline input{flex:1;min-width:0}
-.thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.thumb,.lrow{position:relative;min-width:0;max-width:100%}.lrow{margin-top:8px}
-.thumb button,.lrow button.x{
+.thumbs{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}.thumb,.lrow{position:relative;min-width:0;max-width:100%}.lrow{margin-top:8px}
+.thumb{display:flex;flex-direction:column;align-items:center;gap:4px}
+.thumb button.x,.lrow button.x{
   position:absolute;top:-7px;right:-7px;width:26px;height:26px;border-radius:50%;
   border:2px solid var(--surface);background:var(--danger);color:#fff;font-weight:700;cursor:pointer;
   display:flex;align-items:center;justify-content:center;font-size:.75rem;
 }
+.thumb-mv{display:flex;gap:4px;width:100%;justify-content:center}
+.thumb-mv button{
+  appearance:none;border:1px solid var(--line-s);background:var(--surface);color:var(--brand-d);
+  border-radius:8px;padding:3px 9px;font:inherit;font-size:.72rem;font-weight:800;cursor:pointer;line-height:1.2;
+}
+.thumb-mv button:disabled{opacity:.35;cursor:default}
 .lrow input{margin-top:6px;font-size:.86rem;padding:8px 10px}
 
 /* ===== Mobile First Polish (Phone Viewport) ===== */
@@ -1323,16 +1342,19 @@ html[data-theme="dark"] .sum .box.hi{background:linear-gradient(145deg,rgba(138,
 
 <dialog id="imgView" aria-label="圖片預覽">
   <div class="iv-bar">
+    <span class="iv-cnt" id="ivCount" hidden></span>
     <button type="button" id="ivOut" aria-label="縮小">－</button>
     <button type="button" id="ivReset" aria-label="重設比例">100%</button>
     <button type="button" id="ivIn" aria-label="放大">＋</button>
     <button type="button" class="iv-close" id="imgViewClose">關閉 ✕</button>
   </div>
+  <button type="button" class="iv-nav prev" id="ivPrev" aria-label="上一張" hidden>‹</button>
+  <button type="button" class="iv-nav next" id="ivNext" aria-label="下一張" hidden>›</button>
   <div class="iv-stage" id="ivStage"><img id="imgViewImg" alt="行程圖片" draggable="false"></div>
-  <div class="iv-hint">雙指縮放・雙擊放大・放大後可拖曳檢視（最高 500%）</div>
+  <div class="iv-hint">左右滑／方向鍵換張・雙指縮放・雙擊放大（最高 500%）</div>
 </dialog>
 <footer>資料來源：2027 關西廣域 9 日行程規劃。私人訂單編號與入境 QR 碼請登入雲端共編後存放。</footer>
-<script src="data.js?v=10"></script>
-<script src="app.js?v=10"></script>
+<script src="data.js?v=11"></script>
+<script src="app.js?v=11"></script>
 </body>
 </html>

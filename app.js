@@ -145,8 +145,9 @@ async function getImg(im){if(im.url)return im.url;let d=null;try{d=await idb.get
 async function putImg(id,data){try{await idb.set(id,data)}catch(e){}if(auth){try{await fbFetch(`tripimg/${FB_CODE}/${id}`,{method:"PUT",body:JSON.stringify(data)})}catch(e){}}}
 function compress(f,q=0.72,max=1280){return new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height));const c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);res(c.toDataURL("image/jpeg",q))};im.onerror=()=>rej(0);im.src=fr.result};fr.onerror=()=>rej(0);fr.readAsDataURL(f)})}
 const imgTag=im=>`<img data-img='${esc(JSON.stringify(im.url?{url:im.url}:{id:im.id}))}' alt="行程圖片" loading="lazy">`;
-/* ===== 全螢幕可自由縮放／拖曳檢視器（支援雙指縮放、雙擊放大、＋／－ 按鈕、滑鼠滾輪） ===== */
+/* ===== 全螢幕可自由縮放／拖曳＋左右滑／方向鍵切換檢視器 ===== */
 let ivScale=1,ivX=0,ivY=0,ivDrag=false,ivSX=0,ivSY=0,ivPinchDist=0,ivPinchStart=1,ivLastTap=0;
+let ivList=[],ivIdx=0,ivSwipeX=0,ivSwipeY=0,ivSwiping=false;
 function applyIv(){
  const im=$("#imgViewImg"),rs=$("#ivReset");
  ivScale=Math.min(5,Math.max(1,Math.round(ivScale*100)/100));
@@ -158,24 +159,55 @@ function applyIv(){
  if(im)im.style.transform=`translate3d(${ivX}px,${ivY}px,0) scale(${ivScale})`;
  if(rs)rs.textContent=Math.round(ivScale*100)+"%";
 }
-function openImgView(src,qrMode){
+function updateIvNav(){
+ const multi=ivList.length>1;
+ const pv=$("#ivPrev"),nx=$("#ivNext"),ct=$("#ivCount");
+ if(pv){pv.hidden=!multi;pv.disabled=ivIdx<=0}
+ if(nx){nx.hidden=!multi;nx.disabled=ivIdx>=ivList.length-1}
+ if(ct){ct.hidden=!multi;ct.textContent=`${ivIdx+1} / ${ivList.length}`}
+}
+function ivStep(d){
+ const n=ivIdx+d;
+ if(n<0||n>=ivList.length)return;
+ ivIdx=n;ivScale=1;ivX=0;ivY=0;
+ $("#imgViewImg").src=ivList[ivIdx];
+ applyIv();updateIvNav();
+}
+function openImgView(src,qrMode,list,idx){
+ ivList=(Array.isArray(list)&&list.length)?list:[src];
+ ivIdx=typeof idx==="number"&&idx>=0&&idx<ivList.length?idx:Math.max(0,ivList.indexOf(src));
  ivScale=1;ivX=0;ivY=0;
  $("#imgView").classList.toggle("qr",!!qrMode);
- $("#imgViewImg").src=src;
- applyIv();
+ $("#imgViewImg").src=ivList[ivIdx]||src;
+ applyIv();updateIvNav();
  $("#imgView").showModal();
 }
 function hydrate(el,qrMode=false){el.querySelectorAll("img[data-img]").forEach(async i=>{const s=await getImg(JSON.parse(i.dataset.img));if(s)i.src=s;else i.alt="圖片尚未同步";
- i.onerror=()=>{i.style.display="none"};i.onclick=()=>{if(i.src)openImgView(i.src,qrMode)}})}
-document.querySelectorAll("[data-zoom]").forEach(el=>el.addEventListener("click",()=>openImgView(el.dataset.zoom,true)));
+ i.onerror=()=>{i.style.display="none"};i.onclick=()=>{
+  if(!i.src)return;
+  const grp=i.closest(".gallery,.vjw-grid,.thumbs");
+  const sibs=grp?[...grp.querySelectorAll("img")].filter(x=>x.src&&x.style.display!=="none"):[i];
+  openImgView(i.src,qrMode,sibs.map(x=>x.src),Math.max(0,sibs.indexOf(i)));
+ }})}
+const zoomCards=[...document.querySelectorAll("[data-zoom]")];
+const zoomSrcs=zoomCards.map(el=>el.dataset.zoom);
+zoomCards.forEach((el,idx)=>el.addEventListener("click",()=>openImgView(el.dataset.zoom,true,zoomSrcs,idx)));
 if($("#jrGal")&&typeof JR_GALLERY!=="undefined"){
- $("#jrGal").innerHTML=JR_GALLERY.map(g=>`<div class="guide-card" data-zsrc="${esc(g.src)}"><img src="${esc(g.src)}" alt="${esc(g.cap)}" loading="lazy"><div class="guide-cap">${esc(g.cap)}</div></div>`).join("");
- $("#jrGal").querySelectorAll("[data-zsrc]").forEach(el=>el.addEventListener("click",()=>openImgView(el.dataset.zsrc,true)));
+ const jrSrcs=JR_GALLERY.map(g=>g.src);
+ $("#jrGal").innerHTML=JR_GALLERY.map((g,idx)=>`<div class="guide-card" data-zidx="${idx}"><img src="${esc(g.src)}" alt="${esc(g.cap)}" loading="lazy"><div class="guide-cap">${esc(g.cap)}</div></div>`).join("");
+ $("#jrGal").querySelectorAll("[data-zidx]").forEach(el=>el.addEventListener("click",()=>openImgView(jrSrcs[+el.dataset.zidx],true,jrSrcs,+el.dataset.zidx)));
 }
 $("#imgViewClose").addEventListener("click",()=>$("#imgView").close());
+if($("#ivPrev"))$("#ivPrev").addEventListener("click",()=>ivStep(-1));
+if($("#ivNext"))$("#ivNext").addEventListener("click",()=>ivStep(1));
 if($("#ivIn"))$("#ivIn").addEventListener("click",()=>{ivScale=Math.min(5,ivScale+0.5);applyIv()});
 if($("#ivOut"))$("#ivOut").addEventListener("click",()=>{ivScale=Math.max(1,ivScale-0.5);applyIv()});
 if($("#ivReset"))$("#ivReset").addEventListener("click",()=>{ivScale=1;ivX=0;ivY=0;applyIv()});
+window.addEventListener("keydown",e=>{
+ if(!$("#imgView").open)return;
+ if(e.key==="ArrowLeft"){e.preventDefault();ivStep(-1)}
+ else if(e.key==="ArrowRight"){e.preventDefault();ivStep(1)}
+});
 const ivStage=$("#ivStage");
 if(ivStage){
  ivStage.addEventListener("wheel",e=>{e.preventDefault();ivScale=Math.min(5,Math.max(1,ivScale+(e.deltaY<0?0.35:-0.35)));applyIv()},{passive:false});
@@ -185,19 +217,27 @@ if(ivStage){
  window.addEventListener("mouseup",()=>{ivDrag=false;ivStage.classList.remove("dragging")});
  const tDist=ts=>Math.hypot(ts[0].clientX-ts[1].clientX,ts[0].clientY-ts[1].clientY);
  ivStage.addEventListener("touchstart",e=>{
-  if(e.touches.length===2){ivDrag=false;ivPinchDist=tDist(e.touches);ivPinchStart=ivScale}
+  if(e.touches.length===2){ivDrag=false;ivSwiping=false;ivPinchDist=tDist(e.touches);ivPinchStart=ivScale}
   else if(e.touches.length===1){
    const now=Date.now();
    if(now-ivLastTap<280){e.preventDefault();if(ivScale>1.1){ivScale=1;ivX=0;ivY=0}else ivScale=2.5;applyIv();ivLastTap=0;return}
    ivLastTap=now;
-   if(ivScale>1){ivDrag=true;ivSX=e.touches[0].clientX-ivX;ivSY=e.touches[0].clientY-ivY}
+   if(ivScale>1.05){ivDrag=true;ivSwiping=false;ivSX=e.touches[0].clientX-ivX;ivSY=e.touches[0].clientY-ivY}
+   else{ivSwiping=true;ivSwipeX=e.touches[0].clientX;ivSwipeY=e.touches[0].clientY}
   }
  },{passive:false});
  ivStage.addEventListener("touchmove",e=>{
   if(e.touches.length===2&&ivPinchDist>0){e.preventDefault();ivScale=ivPinchStart*(tDist(e.touches)/ivPinchDist);applyIv()}
-  else if(e.touches.length===1&&ivDrag&&ivScale>1){e.preventDefault();ivX=e.touches[0].clientX-ivSX;ivY=e.touches[0].clientY-ivSY;applyIv()}
+  else if(e.touches.length===1&&ivDrag&&ivScale>1.05){e.preventDefault();ivX=e.touches[0].clientX-ivSX;ivY=e.touches[0].clientY-ivSY;applyIv()}
  },{passive:false});
- ivStage.addEventListener("touchend",e=>{if(e.touches.length<2)ivPinchDist=0;if(e.touches.length===0)ivDrag=false});
+ ivStage.addEventListener("touchend",e=>{
+  if(ivSwiping&&ivScale<=1.05&&e.changedTouches.length===1){
+   const dx=e.changedTouches[0].clientX-ivSwipeX,dy=e.changedTouches[0].clientY-ivSwipeY;
+   if(Math.abs(dx)>48&&Math.abs(dx)>Math.abs(dy)*1.2){ivStep(dx<0?1:-1)}
+  }
+  if(e.touches.length<2)ivPinchDist=0;
+  if(e.touches.length===0){ivDrag=false;ivSwiping=false}
+ });
 }
 
 /* ===== 連結預覽 ===== */
@@ -267,6 +307,14 @@ document.querySelectorAll(".time-in").forEach(el=>{
  el.addEventListener("blur",()=>{const n=normTime(el.value);if(n)el.value=n})});
 
 /* ===== 私人 VJW 入境 QR 碼（僅白名單登入可見） ===== */
+function swapImgOrder(col,list,i,j,renderFn){
+ if(j<0||j>=list.length)return;
+ const a=list[i],b=list[j];
+ const ta=a.created||a.u||i,tb=b.created||b.u||j;
+ commit(col,{...a,created:tb===ta?tb+(j>i?1:-1):tb});
+ commit(col,{...b,created:ta});
+ renderFn();
+}
 function renderVjw(){
  const box=$("#vjwBox"),bar=$("#vjwBar");if(!box)return;
  if(!auth){bar.hidden=true;box.innerHTML=`<div class="vjw-lock"><span>🔒 VJW QR 碼含護照與入境個資，僅登入授權帳號後可檢視與上傳（不放公開網頁）。</span><button type="button" class="btn sm" id="vjwGoLogin">前往登入</button></div>`;
@@ -274,8 +322,10 @@ function renderVjw(){
  bar.hidden=false;
  const list=live("vjw").sort((a,b)=>(a.created||a.u||0)-(b.created||b.u||0));
  if(!list.length){box.innerHTML=`<div class="vjw-lock"><span>尚未上傳 VJW 截圖。點下方按鈕從手機相簿選取 QR 碼，就會加密同步至私人雲端，下飛機無網路也能純白底全螢幕掃描！</span></div>`;return}
- box.innerHTML=`<div class="vjw-grid">`+list.map(v=>`<div class="vjw-card"><div class="vjw-name">${esc(v.name||"VJW QR")}</div>${imgTag({id:v.imgId})}<div class="vjw-acts"><button type="button" class="btn ghost sm" data-ve="${v.id}">改名</button><button type="button" class="btn danger sm" data-vd="${v.id}">刪除</button></div></div>`).join("")+`</div>`;
+ box.innerHTML=`<div class="vjw-grid">`+list.map((v,i)=>`<div class="vjw-card"><div class="vjw-name">${esc(v.name||"VJW QR")}</div>${imgTag({id:v.imgId})}<div class="vjw-acts">${list.length>1?`<button type="button" class="btn ghost sm" data-vl="${i}" ${i===0?"disabled":""}>◀</button><button type="button" class="btn ghost sm" data-vr="${i}" ${i===list.length-1?"disabled":""}>▶</button>`:""}<button type="button" class="btn ghost sm" data-ve="${v.id}">改名</button><button type="button" class="btn danger sm" data-vd="${v.id}">刪除</button></div></div>`).join("")+`</div>`;
  hydrate(box,true);
+ box.querySelectorAll("[data-vl]").forEach(b=>b.addEventListener("click",()=>swapImgOrder("vjw",list,+b.dataset.vl,+b.dataset.vl-1,renderVjw)));
+ box.querySelectorAll("[data-vr]").forEach(b=>b.addEventListener("click",()=>swapImgOrder("vjw",list,+b.dataset.vr,+b.dataset.vr+1,renderVjw)));
  box.querySelectorAll("[data-ve]").forEach(b=>b.addEventListener("click",()=>{const it=st.vjw[b.dataset.ve];const n=prompt("輸入顯示名稱（例如：旅伴 1、旅伴 2）",it.name||"");if(n&&n.trim()){commit("vjw",{...it,name:n.trim().slice(0,40)});renderVjw()}}));
  box.querySelectorAll("[data-vd]").forEach(b=>b.addEventListener("click",()=>{if(confirm("確定刪除此張 VJW QR 碼？")){const it=st.vjw[b.dataset.vd];if(it&&it.imgId){idb.del(it.imgId).catch(()=>{});if(auth)fbFetch(`tripimg/${FB_CODE}/${it.imgId}`,{method:"DELETE"}).catch(()=>{})}remove("vjw",b.dataset.vd);renderVjw()}}))}
 if($("#vjwFile"))$("#vjwFile").addEventListener("change",async e=>{
@@ -322,11 +372,13 @@ function renderEsim(){
   </div>`).join("")+`</div>`;
  }
  if(imgs.length){
-  html+=`<div class="pass-subhead">📶 已上傳的 eSIM QR 截圖（點圖片可全螢幕再放大檢視）</div><div class="vjw-grid">`+imgs.map(v=>`<div class="vjw-card"><div class="vjw-name">${esc(v.name||"eSIM QR")}</div>${imgTag({id:v.imgId})}<div class="vjw-acts"><button type="button" class="btn ghost sm" data-ei-re="${v.id}">改名</button><button type="button" class="btn danger sm" data-ei-del="${v.id}">刪除</button></div></div>`).join("")+`</div>`;
+  html+=`<div class="pass-subhead">📶 已上傳的 eSIM QR 截圖（點圖片可全螢幕再放大檢視）</div><div class="vjw-grid">`+imgs.map((v,i)=>`<div class="vjw-card"><div class="vjw-name">${esc(v.name||"eSIM QR")}</div>${imgTag({id:v.imgId})}<div class="vjw-acts">${imgs.length>1?`<button type="button" class="btn ghost sm" data-eil="${i}" ${i===0?"disabled":""}>◀</button><button type="button" class="btn ghost sm" data-eir="${i}" ${i===imgs.length-1?"disabled":""}>▶</button>`:""}<button type="button" class="btn ghost sm" data-ei-re="${v.id}">改名</button><button type="button" class="btn danger sm" data-ei-del="${v.id}">刪除</button></div></div>`).join("")+`</div>`;
  }
  box.innerHTML=html;
  hydrate(box,true);
  bindCopy(box,"esim");
+ box.querySelectorAll("[data-eil]").forEach(b=>b.addEventListener("click",()=>swapImgOrder("esimimg",imgs,+b.dataset.eil,+b.dataset.eil-1,renderEsim)));
+ box.querySelectorAll("[data-eir]").forEach(b=>b.addEventListener("click",()=>swapImgOrder("esimimg",imgs,+b.dataset.eir,+b.dataset.eir+1,renderEsim)));
  box.querySelectorAll("[data-ee]").forEach(b=>b.addEventListener("click",()=>openCodeDlg("esim",st.esim[b.dataset.ee])));
  box.querySelectorAll("[data-ei-re]").forEach(b=>b.addEventListener("click",()=>{
   const it=st.esimimg[b.dataset.eiRe];const n=prompt("輸入 eSIM 截圖名稱（例如：彬 eSIM、貞 eSIM）",it.name||"");
@@ -365,11 +417,13 @@ function renderJrPass(){
   </div>`).join("")+`</div>`;
  }
  if(imgs.length){
-  html+=`<div class="pass-subhead">🎫 已上傳的 JR Pass／票券截圖（點圖片可全螢幕再放大檢視）</div><div class="vjw-grid">`+imgs.map(v=>`<div class="vjw-card"><div class="vjw-name">${esc(v.name||"JR Pass 憑證")}</div>${imgTag({id:v.imgId})}<div class="vjw-acts"><button type="button" class="btn ghost sm" data-pe2="${v.id}">改名</button><button type="button" class="btn danger sm" data-pd2="${v.id}">刪除</button></div></div>`).join("")+`</div>`;
+  html+=`<div class="pass-subhead">🎫 已上傳的 JR Pass／票券截圖（點圖片可全螢幕再放大檢視）</div><div class="vjw-grid">`+imgs.map((v,i)=>`<div class="vjw-card"><div class="vjw-name">${esc(v.name||"JR Pass 憑證")}</div>${imgTag({id:v.imgId})}<div class="vjw-acts">${imgs.length>1?`<button type="button" class="btn ghost sm" data-pl="${i}" ${i===0?"disabled":""}>◀</button><button type="button" class="btn ghost sm" data-pr="${i}" ${i===imgs.length-1?"disabled":""}>▶</button>`:""}<button type="button" class="btn ghost sm" data-pe2="${v.id}">改名</button><button type="button" class="btn danger sm" data-pd2="${v.id}">刪除</button></div></div>`).join("")+`</div>`;
  }
  box.innerHTML=html;
  hydrate(box,true);
  bindCopy(box,"passcodes");
+ box.querySelectorAll("[data-pl]").forEach(b=>b.addEventListener("click",()=>swapImgOrder("passes",imgs,+b.dataset.pl,+b.dataset.pl-1,renderJrPass)));
+ box.querySelectorAll("[data-pr]").forEach(b=>b.addEventListener("click",()=>swapImgOrder("passes",imgs,+b.dataset.pr,+b.dataset.pr+1,renderJrPass)));
  box.querySelectorAll("[data-pe]").forEach(b=>b.addEventListener("click",()=>openCodeDlg("passcodes",st.passcodes[b.dataset.pe])));
  box.querySelectorAll("[data-pe2]").forEach(b=>b.addEventListener("click",()=>{
   const it=st.passes[b.dataset.pe2];const n=prompt("輸入票券截圖名稱（例如：JR Pass 憑證 1、太閤之湯套票）",it.name||"");
@@ -565,15 +619,18 @@ function renderAttach(){
  $("#sLinks").innerHTML=dLinks.map((L,i)=>`<div class="lrow">${linkCard(L)}<button type="button" class="x" data-lx="${i}" aria-label="移除">✕</button><input data-lt="${i}" value="${esc(L.title)}" maxlength="120" placeholder="自訂標題"></div>`).join("");
  $("#sLinks").querySelectorAll("[data-lx]").forEach(b=>b.addEventListener("click",()=>{dLinks.splice(+b.dataset.lx,1);renderAttach()}));
  $("#sLinks").querySelectorAll("[data-lt]").forEach(i=>i.addEventListener("change",()=>{dLinks[+i.dataset.lt].title=i.value.trim();renderAttach()}));
- $("#sImgs").innerHTML=dImgs.map((im,i)=>`<div class="thumb">${pend[im.id]?`<img src="${pend[im.id]}" alt="新圖片">`:imgTag(im)}<button type="button" data-ix="${i}" aria-label="移除">✕</button></div>`).join("");
- hydrate($("#sImgs"));$("#sImgs").querySelectorAll("[data-ix]").forEach(b=>b.addEventListener("click",()=>{dImgs.splice(+b.dataset.ix,1);renderAttach()}))}
+ $("#sImgs").innerHTML=dImgs.map((im,i)=>`<div class="thumb">${pend[im.id]?`<img src="${pend[im.id]}" alt="新圖片">`:imgTag(im)}<button type="button" class="x" data-ix="${i}" aria-label="移除">✕</button>${dImgs.length>1?`<div class="thumb-mv"><button type="button" data-il="${i}" ${i===0?"disabled":""} aria-label="往前移">◀</button><button type="button" data-ir="${i}" ${i===dImgs.length-1?"disabled":""} aria-label="往後移">▶</button></div>`:""}</div>`).join("");
+ hydrate($("#sImgs"));
+ $("#sImgs").querySelectorAll("[data-ix]").forEach(b=>b.addEventListener("click",()=>{dImgs.splice(+b.dataset.ix,1);renderAttach()}));
+ $("#sImgs").querySelectorAll("[data-il]").forEach(b=>b.addEventListener("click",()=>{const i=+b.dataset.il;if(i>0){[dImgs[i-1],dImgs[i]]=[dImgs[i],dImgs[i-1]];renderAttach()}}));
+ $("#sImgs").querySelectorAll("[data-ir]").forEach(b=>b.addEventListener("click",()=>{const i=+b.dataset.ir;if(i<dImgs.length-1){[dImgs[i+1],dImgs[i]]=[dImgs[i],dImgs[i+1]];renderAttach()}}));}
 $("#sLinkAdd").addEventListener("click",async()=>{const u=safeUrl($("#sLinkUrl").value.trim());
  if(!u){$("#sLinkMsg").textContent="請貼上 http 或 https 開頭的網址";return}if(dLinks.length>=10){$("#sLinkMsg").textContent="每站最多 10 個連結";return}
  $("#sLinkMsg").textContent="產生預覽中…";$("#sLinkAdd").disabled=true;const L=await preview(u);$("#sLinkAdd").disabled=false;
  $("#sLinkMsg").textContent=L.fail?"抓不到預覽，已先加入，可在下方自訂標題。":"";delete L.fail;dLinks.push(L);$("#sLinkUrl").value="";renderAttach()});
 $("#sLinkUrl").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("#sLinkAdd").click()}});
 $("#sImgFile").addEventListener("change",async e=>{const fs=[...e.target.files].slice(0,10);e.target.value="";
- if(dImgs.length+fs.length>12){$("#sImgMsg").textContent="每站最多 12 張圖片";return}$("#sImgMsg").textContent="處理圖片中…";let bad=0;
+ if(dImgs.length+fs.length>30){$("#sImgMsg").textContent="每站最多 30 張圖片";return}$("#sImgMsg").textContent="處理圖片中…";let bad=0;
  for(const f of fs){try{const d=await compress(f);const id="img_"+uid();pend[id]=d;dImgs.push({id})}catch(x){bad=1}}
  $("#sImgMsg").textContent=bad?"有圖片讀不到（HEIC 請改用 JPG）":"";renderAttach()});
 $("#sImgUrlAdd").addEventListener("click",()=>{const u=safeUrl($("#sImgUrl").value.trim());if(!u){$("#sImgMsg").textContent="請貼上 http 或 https 開頭的圖片網址";return}dImgs.push({id:"url_"+uid(),url:u});$("#sImgUrl").value="";$("#sImgMsg").textContent="";renderAttach()});
@@ -713,5 +770,5 @@ $("#importFile").addEventListener("change",async e=>{const f=e.target.files[0];i
 function renderAll(){renderPeople();renderVjw();renderEsim();renderJrPass();renderJr();renderHotels();if(!document.querySelector("dialog[open]"))renderDays();renderExp();renderPack()}
 renderAuthUI();renderAll();setSync(!!auth);if(auth){pull();startPoll()}
 window.addEventListener("online",()=>{if(auth)pushAll().then(renderAll)});
-if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js?v=10").catch(()=>{});
+if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js?v=11").catch(()=>{});
 })();
