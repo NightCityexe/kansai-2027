@@ -307,14 +307,63 @@ document.querySelectorAll(".time-in").forEach(el=>{
  el.addEventListener("blur",()=>{const n=normTime(el.value);if(n)el.value=n})});
 
 /* ===== 私人 VJW 入境 QR 碼（僅白名單登入可見） ===== */
-function swapImgOrder(col,list,i,j,renderFn){
- if(j<0||j>=list.length)return;
- const a=list[i],b=list[j];
- const ta=a.created||a.u||i,tb=b.created||b.u||j;
- commit(col,{...a,created:tb===ta?tb+(j>i?1:-1):tb});
- commit(col,{...b,created:ta});
+function reorderByIdx(col,list,from,to,renderFn){
+ if(from===to||from<0||to<0||from>=list.length||to>=list.length)return;
+ const arr=[...list];const [m]=arr.splice(from,1);arr.splice(to,0,m);
+ const base=Date.now();
+ arr.forEach((it,idx)=>commit(col,{...it,created:base+idx*10}));
  renderFn();
 }
+function enableDragSort(container,sel,onMove){
+ if(!container)return;
+ const items=[...container.querySelectorAll(sel)];
+ if(items.length<2)return;
+ let dragFrom=-1,overIdx=-1,tTimer=null,tActive=false;
+ const clearCls=()=>items.forEach(x=>x.classList.remove("dragging","drag-over"));
+ items.forEach((el,i)=>{
+  el.setAttribute("draggable","true");
+  el.addEventListener("dragstart",e=>{
+   dragFrom=i;el.classList.add("dragging");
+   if(e.dataTransfer){e.dataTransfer.effectAllowed="move";try{e.dataTransfer.setData("text/plain",String(i))}catch(err){}}
+  });
+  el.addEventListener("dragover",e=>{
+   if(dragFrom<0||dragFrom===i)return;
+   e.preventDefault();if(e.dataTransfer)e.dataTransfer.dropEffect="move";
+   items.forEach(x=>x.classList.remove("drag-over"));
+   el.classList.add("drag-over");overIdx=i;
+  });
+  el.addEventListener("dragleave",()=>el.classList.remove("drag-over"));
+  el.addEventListener("drop",e=>{
+   e.preventDefault();const from=dragFrom,to=i;
+   dragFrom=-1;overIdx=-1;clearCls();
+   if(from>=0&&from!==to)onMove(from,to);
+  });
+  el.addEventListener("dragend",()=>{dragFrom=-1;overIdx=-1;clearCls()});
+  /* 手機觸控長按 180ms 拖曳排序 */
+  el.addEventListener("touchstart",e=>{
+   if(e.touches.length!==1||e.target.closest("button"))return;
+   tActive=false;clearTimeout(tTimer);
+   tTimer=setTimeout(()=>{tActive=true;dragFrom=i;overIdx=i;el.classList.add("dragging")},180);
+  },{passive:true});
+  el.addEventListener("touchmove",e=>{
+   if(!tActive){clearTimeout(tTimer);return}
+   e.preventDefault();
+   const t=e.touches[0];
+   const hit=document.elementFromPoint(t.clientX,t.clientY);
+   const target=hit&&hit.closest(sel);
+   const ti=target?items.indexOf(target):-1;
+   items.forEach(x=>x.classList.remove("drag-over"));
+   if(ti>=0&&ti!==dragFrom){items[ti].classList.add("drag-over");overIdx=ti}else overIdx=dragFrom;
+  },{passive:false});
+  const endTouch=()=>{
+   clearTimeout(tTimer);
+   if(tActive){const from=dragFrom,to=overIdx;tActive=false;dragFrom=-1;overIdx=-1;clearCls();if(from>=0&&to>=0&&from!==to)onMove(from,to)}
+  };
+  el.addEventListener("touchend",endTouch);
+  el.addEventListener("touchcancel",endTouch);
+ });
+}
+function swapImgOrder(col,list,i,j,renderFn){reorderByIdx(col,list,i,j,renderFn)}
 function renderVjw(){
  const box=$("#vjwBox"),bar=$("#vjwBar");if(!box)return;
  if(!auth){bar.hidden=true;box.innerHTML=`<div class="vjw-lock"><span>🔒 VJW QR 碼含護照與入境個資，僅登入授權帳號後可檢視與上傳（不放公開網頁）。</span><button type="button" class="btn sm" id="vjwGoLogin">前往登入</button></div>`;
@@ -324,6 +373,7 @@ function renderVjw(){
  if(!list.length){box.innerHTML=`<div class="vjw-lock"><span>尚未上傳 VJW 截圖。點下方按鈕從手機相簿選取 QR 碼，就會加密同步至私人雲端，下飛機無網路也能純白底全螢幕掃描！</span></div>`;return}
  box.innerHTML=`<div class="vjw-grid">`+list.map((v,i)=>`<div class="vjw-card"><div class="vjw-name">${esc(v.name||"VJW QR")}</div>${imgTag({id:v.imgId})}<div class="vjw-acts">${list.length>1?`<button type="button" class="btn ghost sm" data-vl="${i}" ${i===0?"disabled":""}>◀</button><button type="button" class="btn ghost sm" data-vr="${i}" ${i===list.length-1?"disabled":""}>▶</button>`:""}<button type="button" class="btn ghost sm" data-ve="${v.id}">改名</button><button type="button" class="btn danger sm" data-vd="${v.id}">刪除</button></div></div>`).join("")+`</div>`;
  hydrate(box,true);
+ enableDragSort(box.querySelector(".vjw-grid"),".vjw-card",(f,t)=>reorderByIdx("vjw",list,f,t,renderVjw));
  box.querySelectorAll("[data-vl]").forEach(b=>b.addEventListener("click",()=>swapImgOrder("vjw",list,+b.dataset.vl,+b.dataset.vl-1,renderVjw)));
  box.querySelectorAll("[data-vr]").forEach(b=>b.addEventListener("click",()=>swapImgOrder("vjw",list,+b.dataset.vr,+b.dataset.vr+1,renderVjw)));
  box.querySelectorAll("[data-ve]").forEach(b=>b.addEventListener("click",()=>{const it=st.vjw[b.dataset.ve];const n=prompt("輸入顯示名稱（例如：旅伴 1、旅伴 2）",it.name||"");if(n&&n.trim()){commit("vjw",{...it,name:n.trim().slice(0,40)});renderVjw()}}));
@@ -379,6 +429,7 @@ function renderEsim(){
  bindCopy(box,"esim");
  box.querySelectorAll("[data-eil]").forEach(b=>b.addEventListener("click",()=>swapImgOrder("esimimg",imgs,+b.dataset.eil,+b.dataset.eil-1,renderEsim)));
  box.querySelectorAll("[data-eir]").forEach(b=>b.addEventListener("click",()=>swapImgOrder("esimimg",imgs,+b.dataset.eir,+b.dataset.eir+1,renderEsim)));
+ enableDragSort(box.querySelector(".vjw-grid"),".vjw-card",(f,t)=>reorderByIdx("esimimg",imgs,f,t,renderEsim));
  box.querySelectorAll("[data-ee]").forEach(b=>b.addEventListener("click",()=>openCodeDlg("esim",st.esim[b.dataset.ee])));
  box.querySelectorAll("[data-ei-re]").forEach(b=>b.addEventListener("click",()=>{
   const it=st.esimimg[b.dataset.eiRe];const n=prompt("輸入 eSIM 截圖名稱（例如：彬 eSIM、貞 eSIM）",it.name||"");
@@ -424,6 +475,7 @@ function renderJrPass(){
  bindCopy(box,"passcodes");
  box.querySelectorAll("[data-pl]").forEach(b=>b.addEventListener("click",()=>swapImgOrder("passes",imgs,+b.dataset.pl,+b.dataset.pl-1,renderJrPass)));
  box.querySelectorAll("[data-pr]").forEach(b=>b.addEventListener("click",()=>swapImgOrder("passes",imgs,+b.dataset.pr,+b.dataset.pr+1,renderJrPass)));
+ enableDragSort(box.querySelector(".vjw-grid"),".vjw-card",(f,t)=>reorderByIdx("passes",imgs,f,t,renderJrPass));
  box.querySelectorAll("[data-pe]").forEach(b=>b.addEventListener("click",()=>openCodeDlg("passcodes",st.passcodes[b.dataset.pe])));
  box.querySelectorAll("[data-pe2]").forEach(b=>b.addEventListener("click",()=>{
   const it=st.passes[b.dataset.pe2];const n=prompt("輸入票券截圖名稱（例如：JR Pass 憑證 1、太閤之湯套票）",it.name||"");
@@ -623,7 +675,8 @@ function renderAttach(){
  hydrate($("#sImgs"));
  $("#sImgs").querySelectorAll("[data-ix]").forEach(b=>b.addEventListener("click",()=>{dImgs.splice(+b.dataset.ix,1);renderAttach()}));
  $("#sImgs").querySelectorAll("[data-il]").forEach(b=>b.addEventListener("click",()=>{const i=+b.dataset.il;if(i>0){[dImgs[i-1],dImgs[i]]=[dImgs[i],dImgs[i-1]];renderAttach()}}));
- $("#sImgs").querySelectorAll("[data-ir]").forEach(b=>b.addEventListener("click",()=>{const i=+b.dataset.ir;if(i<dImgs.length-1){[dImgs[i+1],dImgs[i]]=[dImgs[i],dImgs[i+1]];renderAttach()}}));}
+ $("#sImgs").querySelectorAll("[data-ir]").forEach(b=>b.addEventListener("click",()=>{const i=+b.dataset.ir;if(i<dImgs.length-1){[dImgs[i+1],dImgs[i]]=[dImgs[i],dImgs[i+1]];renderAttach()}}));
+ enableDragSort($("#sImgs"),".thumb",(f,t)=>{const [m]=dImgs.splice(f,1);dImgs.splice(t,0,m);renderAttach()});}
 $("#sLinkAdd").addEventListener("click",async()=>{const u=safeUrl($("#sLinkUrl").value.trim());
  if(!u){$("#sLinkMsg").textContent="請貼上 http 或 https 開頭的網址";return}if(dLinks.length>=10){$("#sLinkMsg").textContent="每站最多 10 個連結";return}
  $("#sLinkMsg").textContent="產生預覽中…";$("#sLinkAdd").disabled=true;const L=await preview(u);$("#sLinkAdd").disabled=false;
@@ -770,5 +823,5 @@ $("#importFile").addEventListener("change",async e=>{const f=e.target.files[0];i
 function renderAll(){renderPeople();renderVjw();renderEsim();renderJrPass();renderJr();renderHotels();if(!document.querySelector("dialog[open]"))renderDays();renderExp();renderPack()}
 renderAuthUI();renderAll();setSync(!!auth);if(auth){pull();startPoll()}
 window.addEventListener("online",()=>{if(auth)pushAll().then(renderAll)});
-if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js?v=12").catch(()=>{});
+if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js?v=13").catch(()=>{});
 })();

@@ -763,7 +763,10 @@ dialog h2{margin:0;color:var(--ink);font-size:1.1rem;font-weight:800}
 .attach h3{margin:0 0 8px;font-size:.88rem;color:var(--ink)}
 .inline{display:flex;gap:8px;min-width:0}.inline input{flex:1;min-width:0}
 .thumbs{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}.thumb,.lrow{position:relative;min-width:0;max-width:100%}.lrow{margin-top:8px}
-.thumb{display:flex;flex-direction:column;align-items:center;gap:4px}
+.thumb{display:flex;flex-direction:column;align-items:center;gap:4px;cursor:grab;user-select:none;-webkit-user-select:none;transition:transform .14s ease,opacity .14s ease}
+.thumb.dragging,.vjw-card.dragging{opacity:.42;transform:scale(.95);cursor:grabbing}
+.thumb.drag-over,.vjw-card.drag-over{outline:2.5px dashed var(--brand);outline-offset:2px;border-radius:14px}
+.vjw-card[draggable="true"]{cursor:grab;user-select:none;-webkit-user-select:none;transition:transform .14s ease,opacity .14s ease}
 .thumb button.x,.lrow button.x{
   position:absolute;top:-7px;right:-7px;width:26px;height:26px;border-radius:50%;
   border:2px solid var(--surface);background:var(--danger);color:#fff;font-weight:700;cursor:pointer;
@@ -1356,7 +1359,7 @@ html[data-theme="dark"] .sum .box.hi{background:linear-gradient(145deg,rgba(138,
   <div class="iv-hint">左右滑／方向鍵換張・雙指縮放・雙擊放大（最高 500%）</div>
 </dialog>
 <footer>資料來源：2027 關西廣域 9 日行程規劃。私人訂單編號與入境 QR 碼請登入雲端共編後存放。</footer>
-<script src="data.js?v=12"></script>
-<script src="app.js?v=12"></script>
+<script src="data.js?v=13"></script>
+<script src="app.js?v=13"></script>
 </body>
 </html>
