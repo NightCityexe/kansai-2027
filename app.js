@@ -6,8 +6,8 @@ const ICON=m=>/飛機/.test(m)?"✈️":/新幹線/.test(m)?"🚅":/JR特急/.te
 const COLS=["exp","pack","shop","itin","dayinfo","vjw","jr","hotels","esim","esimimg","passcodes","passes","flightcodes","flights"];
 const KEY="kansai2027_v1";
 const TRIP_YEAR=2027;
-const APP_VER=37;
-const OFFLINE_CACHE="kansai-guide-v37";
+const APP_VER=38;
+const OFFLINE_CACHE="kansai-guide-v38";
 
 /* ===== Toast 與 5 秒誤刪復原（Undo） ===== */
 let toastTimer=null,toastUndoFn=null;
@@ -1311,7 +1311,7 @@ function buildAiPrompt(scope,q){
   const idx=stops.findIndex(x=>x.id===aiStopId);
   const prev=idx>0?stops[idx-1]:null,next=idx>=0&&idx<stops.length-1?stops[idx+1]:null;
   const ctx=(prev?`上一站：${fmtStopLine(prev)}\n`:"")+`【★ 本次重點檢查站點】${fmtStopLine(target)}\n`+(next?`下一站：${fmtStopLine(next)}`:"");
-  return `請針對「2027 關西廣域 9 日自助（持 JR 關西廣域 5 日周遊券）」中 ${d.id}（${TRIP_YEAR}/${d.date} ${d.wd}）的【重點站點】做防踩雷檢查，用繁體中文直接條列最關鍵的 3–5 點（票券適用、轉乘銜接、公休／預約、現金、寄物等）。嚴禁自我介紹、開場白或客套話，第一行就直接輸出第一點：\n\n${ctx}`+(q?`\n\n【我的特別問題】\n${q}`:"");
+  return `請針對「2027 關西廣域 9 日自助（持 JR 關西廣域 5 日周遊券）」中 ${d.id}（${TRIP_YEAR}/${d.date} ${d.wd}）的【重點站點】做防踩雷檢查（票券適用、轉乘銜接、公休／預約、現金、寄物等），用繁體中文列出最關鍵的 3–5 點。嚴禁自我介紹或開場白，第一行直接從「1.」開始，並嚴格使用以下格式：\n1. **簡短標題**\n- **問題**：直接點出風險或踩雷點\n- **正解**：具體解法或建議（關鍵字與時間加粗）\n\n${ctx}`+(q?`\n\n【我的特別問題】\n${q}`:"");
  }
  const targetDays=scope==="all"?DAYS:[DAYS[cur]];
  const body=targetDays.map(d=>{
@@ -1319,7 +1319,7 @@ function buildAiPrompt(scope,q){
   const stops=live("itin").filter(x=>x.day===d.id&&!x.backup).sort((a,b)=>startOf(a.t)-startOf(b.t));
   return `【${d.id} ${TRIP_YEAR}/${d.date}(${d.wd})｜${info.theme}｜宿：${info.stay}】\n`+stops.map(s=>`- ${fmtStopLine(s)}`).join("\n");
  }).join("\n\n");
- return `請檢查以下「2027 關西廣域 9 日自助（持 JR 關西廣域 5 日周遊券）」最新行程，用繁體中文直接條列真正的踩雷點（票券適用範圍、全車指定席、轉乘時間、公休日、預約、現金、寄物動線等）。嚴禁自我介紹、開場白或客套話，第一行就直接輸出第一點：\n\n${body}`+(q?`\n\n【我的特別問題】\n${q}`:"");
+ return `請檢查以下「2027 關西廣域 9 日自助（持 JR 關西廣域 5 日周遊券）」最新行程的踩雷點（票券適用範圍、全車指定席、轉乘時間、公休日、預約、現金、寄物動線等），用繁體中文輸出。嚴禁自我介紹或開場白，第一行直接從「1.」開始，並嚴格使用以下格式：\n1. **簡短標題**\n- **問題**：直接點出風險或踩雷點\n- **正解**：具體解法或建議（關鍵字與時間加粗）\n\n${body}`+(q?`\n\n【我的特別問題】\n${q}`:"");
 }
 function syncAiScopeUI(){
  const hasStop=!!(aiStopId&&st.itin[aiStopId]);
@@ -1471,7 +1471,7 @@ initOfflineStat();
 if($("#offlineBtn"))$("#offlineBtn").addEventListener("click",async()=>{
  const btn=$("#offlineBtn"),bar=$("#offlineBar"),pct=$("#offlinePct"),stat=$("#offlineStat");
  btn.disabled=true;stat.textContent="正在整理所有圖片與檔案清單…";
- const urls=new Set(["./","./index.html","./data.js?v=37","./app.js?v=37","./manifest.webmanifest?v=3","./icon-192.png?v=2","./icon-512.png?v=2","./apple-touch-icon.png?v=2"]);
+ const urls=new Set(["./","./index.html","./data.js?v=38","./app.js?v=38","./manifest.webmanifest?v=3","./icon-192.png?v=2","./icon-512.png?v=2","./apple-touch-icon.png?v=2"]);
  for(let i=1;i<=12;i++)urls.add(`./esim-guide-${String(i).padStart(2,"0")}.jpg?v=2`);
  if(typeof JR_GALLERY!=="undefined")JR_GALLERY.forEach(g=>{if(g.src)urls.add(g.src)});
  live("itin").forEach(s=>(s.imgs||[]).forEach(im=>{if(im.url&&!/^https?:\/\//i.test(im.url))urls.add(im.url)}));
@@ -1555,7 +1555,7 @@ checkVersionUpdates(false);
 if("serviceWorker" in navigator&&location.protocol==="https:"){
  const hadCtrl=!!navigator.serviceWorker.controller;
  navigator.serviceWorker.addEventListener("controllerchange",()=>{if(hadCtrl)checkVersionUpdates(true)});
- navigator.serviceWorker.register("sw.js?v=37").then(reg=>{
+ navigator.serviceWorker.register("sw.js?v=38").then(reg=>{
   reg.addEventListener("updatefound",()=>{
    const nw=reg.installing;if(!nw)return;
    nw.addEventListener("statechange",()=>{if(nw.state==="installed"&&navigator.serviceWorker.controller)checkVersionUpdates(true)});
