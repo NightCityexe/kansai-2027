@@ -6,8 +6,8 @@ const ICON=m=>/飛機/.test(m)?"✈️":/新幹線/.test(m)?"🚅":/JR特急/.te
 const COLS=["exp","pack","shop","itin","dayinfo","vjw","jr","hotels","esim","esimimg","passcodes","passes","flightcodes","flights"];
 const KEY="kansai2027_v1";
 const TRIP_YEAR=2027;
-const APP_VER=46;
-const OFFLINE_CACHE="kansai-guide-v46";
+const APP_VER=47;
+const OFFLINE_CACHE="kansai-guide-v47";
 
 /* ===== Toast 與 5 秒誤刪復原（Undo） ===== */
 let toastTimer=null,toastUndoFn=null;
@@ -1427,10 +1427,9 @@ const AI_MODELS_BASE=[
  {id:"gemini-helium",label:"🧠 Gemini Helium（高階主力・20次/天）"},
  {id:"gemini-3.8-flash",label:"⚡ Gemini 3.8 Flash（主力・20次/天）"},
  {id:"gemini-3.6-flash",label:"⚡ Gemini 3.6 Flash（主力・20次/天）"},
- {id:"gemini-3-flash",label:"⚡ Gemini 3 Flash（主力・20次/天）"},
+ {id:"gemini-3-flash-preview",label:"⚡ Gemini 3 Flash（主力・20次/天）"},
  {id:"gemini-3.5-flash-lite",label:"🪶 Gemini 3.5 Flash Lite（輕量・500次/天）"},
- {id:"gemini-3.1-flash-lite",label:"🪶 Gemini 3.1 Flash Lite（輕量・500次/天）"},
- {id:"gemini-2.5-flash-lite",label:"🪶 Gemini 2.5 Flash Lite（保底・20次/天）"}
+ {id:"gemini-3.1-flash-lite",label:"🪶 Gemini 3.1 Flash Lite（輕量・500次/天）"}
 ];
 const AI_MODEL_KEY=KEY+"_aimodel";
 const AI_EXTRA_KEY=KEY+"_aiextra";
@@ -1486,29 +1485,34 @@ async function callGemini(contents){
   const idx=baseIds.indexOf(picked);
   models=idx>=0?[...baseIds.slice(idx),...extraIds]:[picked,...baseIds];
  }
- let r=null,j={},usedModel="",all404=true;
- const tryList=async list=>{
+ let r=null,j={},usedModel="",all404=true,saw429=false,tried=[];
+ const tryList=async(list,useSearch)=>{
   for(const m of list){
    const url=`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent?key=${encodeURIComponent(st.aikey.trim())}`;
-   r=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({contents,tools:[{google_search:{}}]})});
+   const body=useSearch?{contents,tools:[{google_search:{}}]}:{contents};
+   r=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
    j=await r.json().catch(()=>({}));
-   if(r.status===400){
+   const em=(j.error&&j.error.message)||"";
+   if(useSearch&&(r.status===400||r.status===403||(r.status===429&&/search|ground|tool|billing/i.test(em)))){
     r=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({contents})});
     j=await r.json().catch(()=>({}));
    }
    if(r.status!==404)all404=false;
+   if(r.status===429)saw429=true;
    if(r.ok){usedModel=m;return true}
-   if(r.status!==404&&r.status!==429&&r.status!==403)return false;
+   tried.push(`${m}(${r.status})`);
+   if(r.status!==404&&r.status!==429&&r.status!==403&&r.status!==503)return false;
   }
   return false;
  };
- let ok=await tryList(models);
+ let ok=await tryList(models,true);
+ if(!ok&&saw429)ok=await tryList(models,false);
  if(!ok&&all404){
   const fresh=(await discoverGeminiModels(true)).filter(id=>!models.includes(id));
-  if(fresh.length)ok=await tryList(fresh);
+  if(fresh.length)ok=await tryList(fresh,true);
  }
- if(r&&r.status===429)return{err:"⚠️ 免費額度已達目前上限（不會產生任何費用）。請稍後再試，或點「📋 一鍵複製」貼到 Gemini／ChatGPT App！"};
- if(!ok||!r||!r.ok)return{err:`⚠️ 呼叫失敗（${r?r.status:"網路"}）：${(j.error&&j.error.message)||"請確認免費 API Key 是否正確"}`};
+ if(!ok&&saw429)return{err:`⚠️ 免費額度暫時達上限（不會產生任何費用，已嘗試：${tried.slice(-3).join(" → ")}）。請稍候 1 分鐘再試，或點「📋 一鍵複製」貼到 Gemini／ChatGPT App！`};
+ if(!ok||!r||!r.ok)return{err:`⚠️ 呼叫失敗（${r?r.status:"網路"}｜${tried.slice(-3).join(" → ")}）：${(j.error&&j.error.message)||"請按上方「🔄 新模型」更新可用清單"}`};
  const cand=j.candidates&&j.candidates[0];
  const ans=cand&&cand.content&&cand.content.parts?cand.content.parts.map(p=>p.text||"").join(""):"";
  const chunks=(cand&&cand.groundingMetadata&&cand.groundingMetadata.groundingChunks)||[];
@@ -1623,7 +1627,7 @@ initOfflineStat();
 if($("#offlineBtn"))$("#offlineBtn").addEventListener("click",async()=>{
  const btn=$("#offlineBtn"),bar=$("#offlineBar"),pct=$("#offlinePct"),stat=$("#offlineStat");
  btn.disabled=true;stat.textContent="正在整理所有圖片與檔案清單…";
- const urls=new Set(["./","./index.html","./data.js?v=46","./app.js?v=46","./manifest.webmanifest?v=3","./icon-192.png?v=2","./icon-512.png?v=2","./apple-touch-icon.png?v=2"]);
+ const urls=new Set(["./","./index.html","./data.js?v=47","./app.js?v=47","./manifest.webmanifest?v=3","./icon-192.png?v=2","./icon-512.png?v=2","./apple-touch-icon.png?v=2"]);
  for(let i=1;i<=12;i++)urls.add(`./esim-guide-${String(i).padStart(2,"0")}.jpg?v=2`);
  if(typeof JR_GALLERY!=="undefined")JR_GALLERY.forEach(g=>{if(g.src)urls.add(g.src)});
  live("itin").forEach(s=>(s.imgs||[]).forEach(im=>{if(im.url&&!/^https?:\/\//i.test(im.url))urls.add(im.url)}));
@@ -1707,7 +1711,7 @@ checkVersionUpdates(false);
 if("serviceWorker" in navigator&&location.protocol==="https:"){
  const hadCtrl=!!navigator.serviceWorker.controller;
  navigator.serviceWorker.addEventListener("controllerchange",()=>{if(hadCtrl)checkVersionUpdates(true)});
- navigator.serviceWorker.register("sw.js?v=46").then(reg=>{
+ navigator.serviceWorker.register("sw.js?v=47").then(reg=>{
   reg.addEventListener("updatefound",()=>{
    const nw=reg.installing;if(!nw)return;
    nw.addEventListener("statechange",()=>{if(nw.state==="installed"&&navigator.serviceWorker.controller)checkVersionUpdates(true)});
