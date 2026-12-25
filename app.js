@@ -6,8 +6,8 @@ const ICON=m=>/飛機/.test(m)?"✈️":/新幹線/.test(m)?"🚅":/JR特急/.te
 const COLS=["exp","pack","shop","itin","dayinfo","vjw","jr","hotels","esim","esimimg","passcodes","passes","flightcodes","flights"];
 const KEY="kansai2027_v1";
 const TRIP_YEAR=2027;
-const APP_VER=52;
-const OFFLINE_CACHE="kansai-guide-v52";
+const APP_VER=53;
+const OFFLINE_CACHE="kansai-guide-v53";
 
 /* ===== Toast 與 5 秒誤刪復原（Undo） ===== */
 let toastTimer=null,toastUndoFn=null;
@@ -847,20 +847,25 @@ async function loadWeather(dayId,dateStr){
  const loc=WX_LOCS[dayId]||WX_LOCS.D1;
  const targetYmd=`${TRIP_YEAR}-${dateStr.replace("/","-")}`;
  const cached=wxCache[dayId];
- if(cached&&Date.now()-(cached.ts||0)<3*3600000)return cached;
+ if(cached&&cached.sunset&&Date.now()-(cached.ts||0)<3*3600000)return cached;
  if(!navigator.onLine)return cached||null;
  try{
-  const url=`https://api.open-meteo.com/v1/forecast?latitude=${loc.lat}&longitude=${loc.lon}&daily=weathercode,temperature_2m_max,temperature_2m_min,precipitation_probability_max&forecast_days=16&timezone=Asia%2FTokyo`;
+  const url=`https://api.open-meteo.com/v1/forecast?latitude=${loc.lat}&longitude=${loc.lon}&daily=weathercode,temperature_2m_max,temperature_2m_min,apparent_temperature_max,apparent_temperature_min,precipitation_probability_max,windspeed_10m_max,sunset&forecast_days=16&timezone=Asia%2FTokyo`;
   const j=await (await fetch(url)).json();
   if(j&&j.daily&&j.daily.time){
    let idx=j.daily.time.indexOf(targetYmd),isLive=false;
    if(idx<0){idx=0;isLive=true}
-   const rec={loc:loc.name,code:j.daily.weathercode[idx],hi:Math.round(j.daily.temperature_2m_max[idx]),lo:Math.round(j.daily.temperature_2m_min[idx]),rain:j.daily.precipitation_probability_max[idx]||0,isLive,ts:Date.now()};
+   const ss=(j.daily.sunset&&j.daily.sunset[idx]||"").split("T")[1]||"";
+   const rec={loc:loc.name,code:j.daily.weathercode[idx],hi:Math.round(j.daily.temperature_2m_max[idx]),lo:Math.round(j.daily.temperature_2m_min[idx]),fhi:Math.round((j.daily.apparent_temperature_max&&j.daily.apparent_temperature_max[idx])??j.daily.temperature_2m_max[idx]),flo:Math.round((j.daily.apparent_temperature_min&&j.daily.apparent_temperature_min[idx])??j.daily.temperature_2m_min[idx]),rain:j.daily.precipitation_probability_max[idx]||0,wind:Math.round((j.daily.windspeed_10m_max&&j.daily.windspeed_10m_max[idx])||0),sunset:ss,isLive,ts:Date.now()};
    wxCache[dayId]=rec;try{localStorage.setItem(KEY+"_wx",JSON.stringify(wxCache))}catch(e){}
    return rec;
   }
  }catch(e){}
  return cached||null;
+}
+function fmtWxLine(dayId){
+ const w=wxCache[dayId];if(!w)return"";
+ return `🌤️ 氣象（${w.loc}・${w.isLive?"近期實測參考":"當日預報"}）：氣溫 ${w.lo}–${w.hi}°C、體感 ${w.flo??w.lo}–${w.fhi??w.hi}°C、最大風速 ${w.wind||0}km/h、降雨率 ${w.rain}%${w.sunset?`、日落 ${w.sunset}`:""}`;
 }
 function endOf(t,startM){
  const m=/\D+(\d{1,2}):(\d{2})/.exec(t||"");
@@ -909,7 +914,7 @@ function renderDays(){
  if($("#aiCheckBtn"))$("#aiCheckBtn").addEventListener("click",openAiDlg);
  loadWeather(d.id,d.date).then(wx=>{
   const wt=$("#wxTop"),wr=$("#wxRow");if(!wt||DAYS[cur].id!==d.id||!wx)return;
-  wt.innerHTML=`<span class="wx-pill" title="${wx.isLive?"當地即時天氣":"當日天氣預報"}">${wxIco(wx.code)} ${wx.loc} ${wx.hi}°/${wx.lo}° · ☔${wx.rain}%</span>`;
+  wt.innerHTML=`<span class="wx-pill" title="${wx.isLive?"當地即時天氣參考":"當日天氣預報"}">${wxIco(wx.code)} ${wx.loc} ${wx.hi}°/${wx.lo}°${wx.flo!=null?`（體感${wx.flo}°）`:""}${wx.wind?` · 🌬️${wx.wind}km/h`:""} · ☔${wx.rain}%${wx.sunset?` · 🌅${wx.sunset}`:""}</span>`;
   if(wr)wr.innerHTML=(wx.rain>=50&&backups.length)?`<button type="button" class="wx-rain" id="wxRainBtn">☔ 降雨機率 ${wx.rain}%・點我看雨天備案 (${backups.length})</button>`:"";
   if($("#wxRainBtn"))$("#wxRainBtn").addEventListener("click",()=>{const bx=$("#backupBox");if(bx){bx.open=true;backupOpen[d.id]=true;bx.scrollIntoView({behavior:"smooth",block:"start"})}});
  });
@@ -1050,6 +1055,20 @@ $("#expForm").addEventListener("submit",e=>{e.preventDefault();const amt=parseFl
  commit("exp",{id:editExp||uid(),date:$("#eDate").value,item,cat,amt,cur:$("#eCur").value,payer});
  editExp=null;$("#eSubmit").textContent="新增";$("#expMsg").textContent="";$("#eItem").value="";$("#eAmt").value="";$("#ePayerCustom").value="";updateAmtHint();renderExp()});
 $("#rate").addEventListener("input",()=>{st.rate=$("#rate").value;save();put("rate",st.rate);updateAmtHint();renderExp()});
+if($("#rateFetchBtn"))$("#rateFetchBtn").addEventListener("click",async()=>{
+ if(!navigator.onLine){showToast("📴 目前離線，沿用目前匯率");return}
+ const b=$("#rateFetchBtn");b.disabled=true;b.textContent="更新中…";
+ try{
+  const r=await fetch("https://open.er-api.com/v6/latest/JPY");
+  const j=await r.json();
+  const twd=j&&j.rates&&j.rates.TWD;
+  if(!twd)throw new Error("no rate");
+  const v=Number(twd).toFixed(4);
+  st.rate=v;$("#rate").value=v;save();put("rate",v);updateAmtHint();renderExp();
+  showToast(`💱 已更新今日匯率：1 JPY = ${v} TWD`);
+ }catch(e){showToast("⚠️ 匯率取得失敗，請稍後再試或手動輸入")}
+ finally{b.disabled=false;b.textContent="🔄 即時匯率"}
+});
 const fmt=(n,c)=>(c==="JPY"?"¥":"NT$")+Math.round(n).toLocaleString();
 let expCatFilter="ALL",calcTaxFree=false,settledMap={};
 try{settledMap=JSON.parse(localStorage.getItem(KEY+"_settled")||"{}")}catch(e){}
@@ -1305,8 +1324,10 @@ if($("#aiKeyClear"))$("#aiKeyClear").addEventListener("click",()=>{
 function fmtStopLine(s){return `${s.t} ${s.title}（${s.mode}${s.dur?"/"+s.dur:""}）${s.detail?"｜"+s.detail.replace(/\n/g," "):""}${s.note?"｜備註："+s.note.replace(/\n/g," "):""}`}
 function buildAiPrompt(scope,q){
  const fmtRule="嚴禁自我介紹或開場白，第一行直接從「1.」開始；不確定的距離、公車班次或營業時間嚴禁憑空猜測，若未查到請寫「待地圖或官網確認」。嚴格使用以下格式：\n1. **簡短標題**\n- **問題**：直接點出重點或矛盾處\n- **正解**：具體解法或建議（關鍵字與時間加粗）";
+ const tripMeta="【航班與住宿總覽】\n- 航班：1/21 去程 IT212（桃園→關西）、1/29 回程 IT211（關西→桃園）\n"+HOTELS.map(h=>`- ${h.nights}：${h.name}（${h.jp}｜${h.addr}）`).join("\n");
  if(scope==="free"){
-  return `請用繁體中文精準回答以下日本關西旅遊問題（若有附圖請仔細判讀圖片中的日文、價格、菜單或地圖資訊），嚴禁自我介紹、開場白或憑空猜測：\n\n${q||"請幫我翻譯並說明這張圖片的重點內容。"}`;
+  const wxNow=fmtWxLine(DAYS[cur].id);
+  return `請用繁體中文精準回答以下日本關西旅遊問題（若有附圖請仔細判讀圖片中的日文、價格、菜單或地圖資訊），嚴禁自我介紹、開場白或憑空猜測：${wxNow?`\n\n（APP 氣象參考：${wxNow}）`:""}\n\n${q||"請幫我翻譯並說明這張圖片的重點內容。"}`;
  }
  if(scope==="stop"&&aiStopId&&st.itin[aiStopId]){
   const target=st.itin[aiStopId];
@@ -1314,18 +1335,21 @@ function buildAiPrompt(scope,q){
   const stops=live("itin").filter(x=>x.day===d.id&&!x.backup).sort((a,b)=>startOf(a.t)-startOf(b.t));
   const idx=stops.findIndex(x=>x.id===aiStopId);
   const prev=idx>0?stops[idx-1]:null,next=idx>=0&&idx<stops.length-1?stops[idx+1]:null;
-  const ctx=(prev?`上一站：${fmtStopLine(prev)}\n`:"")+`【★ 本次重點檢查站點】${fmtStopLine(target)}\n`+(next?`下一站：${fmtStopLine(next)}`:"");
+  const wxL=fmtWxLine(d.id);
+  const ctx=(wxL?wxL+"\n":"")+(prev?`上一站：${fmtStopLine(prev)}\n`:"")+`【★ 本次重點檢查站點】${fmtStopLine(target)}\n`+(next?`下一站：${fmtStopLine(next)}`:"");
   if(q)return `請嚴格針對我的問題：「${q}」，比對以下 ${d.id}（${TRIP_YEAR}/${d.date} ${d.wd}）站點資料用繁體中文回答。不要偏題去講沒問的事。${fmtRule}\n\n${ctx}`;
-  return `請針對「2027 關西廣域 9 日自助（1 月冬季、持 JR 關西廣域 5 日周遊券）」中 ${d.id}（${TRIP_YEAR}/${d.date} ${d.wd}）的【重點站點】做防踩雷檢查（票券適用、轉乘銜接、公休／預約、現金、寄物等），列出最關鍵的 3–5 點。${fmtRule}\n\n${ctx}`;
+  return `請針對「2027 關西廣域 9 日自助（1 月冬季、持 JR 關西廣域 5 日周遊券）」中 ${d.id}（${TRIP_YEAR}/${d.date} ${d.wd}）的【重點站點】做防踩雷檢查（票券適用、轉乘銜接、公休／預約、現金、寄物、天候日落等），列出最關鍵的 3–5 點。${fmtRule}\n\n${ctx}`;
  }
  const targetDays=scope==="all"?DAYS:[DAYS[cur]];
- const body=targetDays.map(d=>{
+ const body=tripMeta+"\n\n"+targetDays.map(d=>{
   const info=st.dayinfo[d.id]&&!st.dayinfo[d.id].deleted?st.dayinfo[d.id]:d;
-  const stops=live("itin").filter(x=>x.day===d.id&&!x.backup).sort((a,b)=>startOf(a.t)-startOf(b.t));
-  return `【${d.id} ${TRIP_YEAR}/${d.date}(${d.wd})｜${info.theme}｜宿：${info.stay}】\n`+stops.map(s=>`- ${fmtStopLine(s)}`).join("\n");
+  const allS=live("itin").filter(x=>x.day===d.id).sort((a,b)=>startOf(a.t)-startOf(b.t));
+  const stops=allS.filter(x=>!x.backup),bks=allS.filter(x=>x.backup);
+  const wxL=fmtWxLine(d.id);
+  return `【${d.id} ${TRIP_YEAR}/${d.date}(${d.wd})｜${info.theme}｜宿：${info.stay}】`+(wxL?`\n${wxL}`:"")+"\n"+stops.map(s=>`- ${fmtStopLine(s)}`).join("\n")+(bks.length?"\n☂️ 當日備案：\n"+bks.map(s=>`  * ${fmtStopLine(s)}`).join("\n"):"");
  }).join("\n\n");
- if(q)return `請嚴格針對我的問題：「${q}」，逐項比對以下「2027 關西廣域 9 日自助」行程資料用繁體中文回答。只針對我的問題精準檢查，不要偏題。${fmtRule}\n\n${body}`;
- return `請檢查以下「2027 關西廣域 9 日自助（1 月冬季、持 JR 關西廣域 5 日周遊券）」最新行程的踩雷點（票券適用範圍、全車指定席、轉乘時間、公休日、預約、現金、寄物動線等），用繁體中文輸出。${fmtRule}\n\n${body}`;
+ if(q)return `請嚴格針對我的問題：「${q}」，逐項比對以下「2027 關西廣域 9 日自助」行程、航班、住宿、備案與即時氣象資料用繁體中文回答。只針對我的問題精準檢查，不要偏題。${fmtRule}\n\n${body}`;
+ return `請檢查以下「2027 關西廣域 9 日自助（1 月冬季、持 JR 關西廣域 5 日周遊券）」最新行程、航班、住宿、備案與即時氣象的踩雷點（票券適用範圍、全車指定席、轉乘時間、公休日、預約、現金、寄物、日落與雨備建議等），用繁體中文輸出。${fmtRule}\n\n${body}`;
 }
 function updateAiFab(){
  const fab=$("#aiFab");if(!fab)return;
@@ -1392,7 +1416,7 @@ function openAiDlg(stopId,resume=false){
  const hasB=!!(auth&&st.aikey&&st.aikey.trim());
  if($("#aiRunBtn"))$("#aiRunBtn").hidden=!hasB;
  if($("#aiModelRow"))$("#aiModelRow").hidden=!hasB;
- if($("#aiHint"))$("#aiHint").textContent=hasB?"✅ 支援拍照／附圖提問、連續追問，按「— 縮小」可暫存對話隨時回來！":(auth?"💡 尚未填寫免費 Key：可用「📋 一鍵複製」；或至「共編」填未綁卡免費 Key 啟用 APP 內直問。":"💡 未登入白名單僅提供「📋 一鍵複製」；登入白名單並設免費 Key 即可直接問。");
+ if($("#aiHint"))$("#aiHint").textContent=hasB?"✅ 已自動整合 APP 真實氣象／體感／日落／航班／飯店與備案｜📡 免費 API 為未聯網推理，查最新公休／班次可用「📋 一鍵複製」問 Gemini App。":(auth?"💡 尚未填寫免費 Key：可用「📋 一鍵複製」；或至「共編」填未綁卡免費 Key 啟用 APP 內直問。":"💡 未登入白名單僅提供「📋 一鍵複製」；登入白名單並設免費 Key 即可直接問。");
  $("#aiDlg").showModal();
 }
 if($("#aiFab"))$("#aiFab").addEventListener("click",()=>openAiDlg(null,true));
@@ -1406,7 +1430,7 @@ function renderAiThread(loadingMsg,streamText,streamModel){
    const med=(m.files&&m.files.length)?`<div class="ai-q-media">`+m.files.map(f=>f.kind==="video"?`<video src="${f.data}" muted playsinline controls></video>`:`<img src="${f.data}" alt="附圖">`).join("")+`</div>`:"";
    return `<div class="ai-q-bubble">🙋 ${esc(m.text)}${med}</div>`;
   }
-  const srcs=(m.srcs&&m.srcs.length)?`<div class="ai-src"><span>🔎 查證來源：</span>`+m.srcs.map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.title||host(s.url))} ↗</a>`).join("")+(m.model?`<span style="margin-left:auto">⚡ ${esc(m.model)}</span>`:"")+`</div>`:(m.model?`<div class="ai-src"><span>⚡ ${esc(m.model)}</span></div>`:"");
+  const srcs=(m.srcs&&m.srcs.length)?`<div class="ai-src"><span>🔎 Google 聯網查證：</span>`+m.srcs.map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.title||host(s.url))} ↗</a>`).join("")+(m.model?`<span style="margin-left:auto">⚡ ${esc(m.model)}</span>`:"")+`</div>`:(m.model?`<div class="ai-src"><span>📡 未聯網推理（含 APP 氣象）</span><span style="margin-left:auto">⚡ ${esc(m.model)}</span></div>`:"");
   return `<div class="ai-a-block">${renderMd(m.text)}${srcs}</div>`;
  }).join("");
  if(streamText)html+=`<div class="ai-a-block">${renderMd(streamText)}<div class="ai-src"><span>⚡ ${esc(streamModel||"")} 輸出中…</span></div></div>`;
@@ -1624,9 +1648,10 @@ if($("#aiRunBtn"))$("#aiRunBtn").addEventListener("click",async()=>{
  btn.disabled=true;btn.textContent="AI 分析中…";
  const qText=$("#aiQ").value.trim(),filesSnap=[...aiInitFiles];
  aiHist=[];aiDisplay=[];if(fWrap)fWrap.hidden=true;
- const promptTxt=buildAiPrompt(aiScope,qText);
  if(qText||filesSnap.length)aiDisplay.push({role:"user",text:qText||`（已附加 ${filesSnap.length} 個檔案）`,files:filesSnap});
- renderAiThread("⏳ 正在透過 Google 搜尋查證並分析中…");
+ renderAiThread("🌤️ 正在同步各日氣象預報並準備提問…");
+ if(navigator.onLine)await Promise.all(DAYS.map(d=>loadWeather(d.id,d.date).catch(()=>null)));
+ const promptTxt=buildAiPrompt(aiScope,qText);
  try{
   const nextContents=[{role:"user",parts:makeParts(promptTxt,filesSnap)}];
   const res=await callGemini(nextContents,msg=>renderAiThread(msg),(txt,m)=>renderAiThread("",txt,m));
@@ -1716,7 +1741,7 @@ initOfflineStat();
 if($("#offlineBtn"))$("#offlineBtn").addEventListener("click",async()=>{
  const btn=$("#offlineBtn"),bar=$("#offlineBar"),pct=$("#offlinePct"),stat=$("#offlineStat");
  btn.disabled=true;stat.textContent="正在整理所有圖片與檔案清單…";
- const urls=new Set(["./","./index.html","./data.js?v=52","./app.js?v=52","./manifest.webmanifest?v=3","./icon-192.png?v=2","./icon-512.png?v=2","./apple-touch-icon.png?v=2"]);
+ const urls=new Set(["./","./index.html","./data.js?v=53","./app.js?v=53","./manifest.webmanifest?v=3","./icon-192.png?v=2","./icon-512.png?v=2","./apple-touch-icon.png?v=2"]);
  for(let i=1;i<=12;i++)urls.add(`./esim-guide-${String(i).padStart(2,"0")}.jpg?v=2`);
  if(typeof JR_GALLERY!=="undefined")JR_GALLERY.forEach(g=>{if(g.src)urls.add(g.src)});
  live("itin").forEach(s=>(s.imgs||[]).forEach(im=>{if(im.url&&!/^https?:\/\//i.test(im.url))urls.add(im.url)}));
@@ -1800,7 +1825,7 @@ checkVersionUpdates(false);
 if("serviceWorker" in navigator&&location.protocol==="https:"){
  const hadCtrl=!!navigator.serviceWorker.controller;
  navigator.serviceWorker.addEventListener("controllerchange",()=>{if(hadCtrl)checkVersionUpdates(true)});
- navigator.serviceWorker.register("sw.js?v=52").then(reg=>{
+ navigator.serviceWorker.register("sw.js?v=53").then(reg=>{
   reg.addEventListener("updatefound",()=>{
    const nw=reg.installing;if(!nw)return;
    nw.addEventListener("statechange",()=>{if(nw.state==="installed"&&navigator.serviceWorker.controller)checkVersionUpdates(true)});
