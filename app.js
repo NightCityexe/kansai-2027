@@ -6,8 +6,8 @@ const ICON=m=>/飛機/.test(m)?"✈️":/新幹線/.test(m)?"🚅":/JR特急/.te
 const COLS=["exp","pack","shop","itin","dayinfo","vjw","jr","hotels","esim","esimimg","passcodes","passes","flightcodes","flights"];
 const KEY="kansai2027_v1";
 const TRIP_YEAR=2027;
-const APP_VER=33;
-const OFFLINE_CACHE="kansai-guide-v33";
+const APP_VER=34;
+const OFFLINE_CACHE="kansai-guide-v34";
 
 /* ===== Toast 與 5 秒誤刪復原（Undo） ===== */
 let toastTimer=null,toastUndoFn=null;
@@ -1318,12 +1318,17 @@ if($("#aiRunBtn"))$("#aiRunBtn").addEventListener("click",async()=>{
  if(!auth||!st.aikey||!st.aikey.trim())return;
  if(!navigator.onLine){showToast("📴 目前離線，請改用「一鍵複製」或連網後再試");return}
  const btn=$("#aiRunBtn"),out=$("#aiOut");
- btn.disabled=true;btn.textContent="AI 分析中…";out.hidden=false;out.textContent="⏳ 正在用免費額度（gemini-2.5-flash）檢查行程踩雷點…";
+ btn.disabled=true;btn.textContent="AI 分析中…";out.hidden=false;out.textContent="⏳ 正在用免費額度（gemini-3.5-flash-lite）檢查行程踩雷點…";
  const promptTxt=buildAiPrompt(aiScope,$("#aiQ").value.trim());
+ const models=["gemini-3.5-flash-lite","gemini-3.0-flash","gemini-2.5-flash-lite"];
  try{
-  const url=`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(st.aikey.trim())}`;
-  const r=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({contents:[{parts:[{text:promptTxt}]}]})});
-  const j=await r.json().catch(()=>({}));
+  let r=null,j={};
+  for(const m of models){
+   const url=`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent?key=${encodeURIComponent(st.aikey.trim())}`;
+   r=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({contents:[{parts:[{text:promptTxt}]}]})});
+   j=await r.json().catch(()=>({}));
+   if(r.status!==404)break;
+  }
   if(r.status===429){out.textContent="⚠️ 免費額度已達目前上限（不會產生任何費用）。請稍後再試，或點「📋 一鍵複製」直接貼到 Gemini／ChatGPT App！"}
   else if(!r.ok){out.textContent=`⚠️ 呼叫失敗（${r.status}）：${(j.error&&j.error.message)||"請確認免費 API Key 是否正確"}`}
   else{
@@ -1384,7 +1389,7 @@ initOfflineStat();
 if($("#offlineBtn"))$("#offlineBtn").addEventListener("click",async()=>{
  const btn=$("#offlineBtn"),bar=$("#offlineBar"),pct=$("#offlinePct"),stat=$("#offlineStat");
  btn.disabled=true;stat.textContent="正在整理所有圖片與檔案清單…";
- const urls=new Set(["./","./index.html","./data.js?v=33","./app.js?v=33","./manifest.webmanifest?v=3","./icon-192.png?v=2","./icon-512.png?v=2","./apple-touch-icon.png?v=2"]);
+ const urls=new Set(["./","./index.html","./data.js?v=34","./app.js?v=34","./manifest.webmanifest?v=3","./icon-192.png?v=2","./icon-512.png?v=2","./apple-touch-icon.png?v=2"]);
  for(let i=1;i<=12;i++)urls.add(`./esim-guide-${String(i).padStart(2,"0")}.jpg?v=2`);
  if(typeof JR_GALLERY!=="undefined")JR_GALLERY.forEach(g=>{if(g.src)urls.add(g.src)});
  live("itin").forEach(s=>(s.imgs||[]).forEach(im=>{if(im.url&&!/^https?:\/\//i.test(im.url))urls.add(im.url)}));
@@ -1468,7 +1473,7 @@ checkVersionUpdates(false);
 if("serviceWorker" in navigator&&location.protocol==="https:"){
  const hadCtrl=!!navigator.serviceWorker.controller;
  navigator.serviceWorker.addEventListener("controllerchange",()=>{if(hadCtrl)checkVersionUpdates(true)});
- navigator.serviceWorker.register("sw.js?v=33").then(reg=>{
+ navigator.serviceWorker.register("sw.js?v=34").then(reg=>{
   reg.addEventListener("updatefound",()=>{
    const nw=reg.installing;if(!nw)return;
    nw.addEventListener("statechange",()=>{if(nw.state==="installed"&&navigator.serviceWorker.controller)checkVersionUpdates(true)});
