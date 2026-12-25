@@ -6,8 +6,8 @@ const ICON=m=>/飛機/.test(m)?"✈️":/新幹線/.test(m)?"🚅":/JR特急/.te
 const COLS=["exp","pack","shop","itin","dayinfo","vjw","jr","hotels","esim","esimimg","passcodes","passes","flightcodes","flights"];
 const KEY="kansai2027_v1";
 const TRIP_YEAR=2027;
-const APP_VER=41;
-const OFFLINE_CACHE="kansai-guide-v41";
+const APP_VER=42;
+const OFFLINE_CACHE="kansai-guide-v42";
 
 /* ===== Toast 與 5 秒誤刪復原（Undo） ===== */
 let toastTimer=null,toastUndoFn=null;
@@ -1304,8 +1304,9 @@ if($("#aiKeyClear"))$("#aiKeyClear").addEventListener("click",()=>{
 });
 function fmtStopLine(s){return `${s.t} ${s.title}（${s.mode}${s.dur?"/"+s.dur:""}）${s.detail?"｜"+s.detail.replace(/\n/g," "):""}${s.note?"｜備註："+s.note.replace(/\n/g," "):""}`}
 function buildAiPrompt(scope,q){
+ const fmtRule="嚴禁自我介紹或開場白，第一行直接從「1.」開始；不確定的距離、公車班次或營業時間嚴禁憑空猜測，若未查到請寫「待地圖或官網確認」。嚴格使用以下格式：\n1. **簡短標題**\n- **問題**：直接點出重點或矛盾處\n- **正解**：具體解法或建議（關鍵字與時間加粗）";
  if(scope==="free"){
-  return `請用繁體中文回答以下日本關西旅遊相關問題（若有附圖請仔細判讀圖片中的日文、價格、菜單或站牌資訊），嚴禁自我介紹或開場白，直接條列重點解答：\n\n${q||"請幫我翻譯並說明這張圖片的重點內容。"}`;
+  return `請用繁體中文精準回答以下日本關西旅遊問題（若有附圖請仔細判讀圖片中的日文、價格、菜單或地圖資訊），嚴禁自我介紹、開場白或憑空猜測：\n\n${q||"請幫我翻譯並說明這張圖片的重點內容。"}`;
  }
  if(scope==="stop"&&aiStopId&&st.itin[aiStopId]){
   const target=st.itin[aiStopId];
@@ -1314,7 +1315,8 @@ function buildAiPrompt(scope,q){
   const idx=stops.findIndex(x=>x.id===aiStopId);
   const prev=idx>0?stops[idx-1]:null,next=idx>=0&&idx<stops.length-1?stops[idx+1]:null;
   const ctx=(prev?`上一站：${fmtStopLine(prev)}\n`:"")+`【★ 本次重點檢查站點】${fmtStopLine(target)}\n`+(next?`下一站：${fmtStopLine(next)}`:"");
-  return `請針對「2027 關西廣域 9 日自助（持 JR 關西廣域 5 日周遊券）」中 ${d.id}（${TRIP_YEAR}/${d.date} ${d.wd}）的【重點站點】做防踩雷檢查（票券適用、轉乘銜接、公休／預約、現金、寄物等），用繁體中文列出最關鍵的 3–5 點。嚴禁自我介紹或開場白，第一行直接從「1.」開始，並嚴格使用以下格式：\n1. **簡短標題**\n- **問題**：直接點出風險或踩雷點\n- **正解**：具體解法或建議（關鍵字與時間加粗）\n\n${ctx}`+(q?`\n\n【我的特別問題】\n${q}`:"");
+  if(q)return `請嚴格針對我的問題：「${q}」，比對以下 ${d.id}（${TRIP_YEAR}/${d.date} ${d.wd}）站點資料用繁體中文回答。不要偏題去講沒問的事。${fmtRule}\n\n${ctx}`;
+  return `請針對「2027 關西廣域 9 日自助（1 月冬季、持 JR 關西廣域 5 日周遊券）」中 ${d.id}（${TRIP_YEAR}/${d.date} ${d.wd}）的【重點站點】做防踩雷檢查（票券適用、轉乘銜接、公休／預約、現金、寄物等），列出最關鍵的 3–5 點。${fmtRule}\n\n${ctx}`;
  }
  const targetDays=scope==="all"?DAYS:[DAYS[cur]];
  const body=targetDays.map(d=>{
@@ -1322,7 +1324,8 @@ function buildAiPrompt(scope,q){
   const stops=live("itin").filter(x=>x.day===d.id&&!x.backup).sort((a,b)=>startOf(a.t)-startOf(b.t));
   return `【${d.id} ${TRIP_YEAR}/${d.date}(${d.wd})｜${info.theme}｜宿：${info.stay}】\n`+stops.map(s=>`- ${fmtStopLine(s)}`).join("\n");
  }).join("\n\n");
- return `請檢查以下「2027 關西廣域 9 日自助（持 JR 關西廣域 5 日周遊券）」最新行程的踩雷點（票券適用範圍、全車指定席、轉乘時間、公休日、預約、現金、寄物動線等），用繁體中文輸出。嚴禁自我介紹或開場白，第一行直接從「1.」開始，並嚴格使用以下格式：\n1. **簡短標題**\n- **問題**：直接點出風險或踩雷點\n- **正解**：具體解法或建議（關鍵字與時間加粗）\n\n${body}`+(q?`\n\n【我的特別問題】\n${q}`:"");
+ if(q)return `請嚴格針對我的問題：「${q}」，逐項比對以下「2027 關西廣域 9 日自助」行程資料用繁體中文回答。只針對我的問題精準檢查，不要偏題。${fmtRule}\n\n${body}`;
+ return `請檢查以下「2027 關西廣域 9 日自助（1 月冬季、持 JR 關西廣域 5 日周遊券）」最新行程的踩雷點（票券適用範圍、全車指定席、轉乘時間、公休日、預約、現金、寄物動線等），用繁體中文輸出。${fmtRule}\n\n${body}`;
 }
 function updateAiFab(){
  const fab=$("#aiFab");if(!fab)return;
@@ -1422,8 +1425,12 @@ async function callGemini(contents){
  let r=null,j={};
  for(const m of models){
   const url=`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent?key=${encodeURIComponent(st.aikey.trim())}`;
-  r=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({contents})});
+  r=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({contents,tools:[{google_search:{}}]})});
   j=await r.json().catch(()=>({}));
+  if(r.status===400){
+   r=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({contents})});
+   j=await r.json().catch(()=>({}));
+  }
   if(r.status!==404)break;
  }
  if(r.status===429)return{err:"⚠️ 免費額度已達目前上限（不會產生任何費用）。請稍後再試，或點「📋 一鍵複製」貼到 Gemini／ChatGPT App！"};
@@ -1538,7 +1545,7 @@ initOfflineStat();
 if($("#offlineBtn"))$("#offlineBtn").addEventListener("click",async()=>{
  const btn=$("#offlineBtn"),bar=$("#offlineBar"),pct=$("#offlinePct"),stat=$("#offlineStat");
  btn.disabled=true;stat.textContent="正在整理所有圖片與檔案清單…";
- const urls=new Set(["./","./index.html","./data.js?v=41","./app.js?v=41","./manifest.webmanifest?v=3","./icon-192.png?v=2","./icon-512.png?v=2","./apple-touch-icon.png?v=2"]);
+ const urls=new Set(["./","./index.html","./data.js?v=42","./app.js?v=42","./manifest.webmanifest?v=3","./icon-192.png?v=2","./icon-512.png?v=2","./apple-touch-icon.png?v=2"]);
  for(let i=1;i<=12;i++)urls.add(`./esim-guide-${String(i).padStart(2,"0")}.jpg?v=2`);
  if(typeof JR_GALLERY!=="undefined")JR_GALLERY.forEach(g=>{if(g.src)urls.add(g.src)});
  live("itin").forEach(s=>(s.imgs||[]).forEach(im=>{if(im.url&&!/^https?:\/\//i.test(im.url))urls.add(im.url)}));
@@ -1622,7 +1629,7 @@ checkVersionUpdates(false);
 if("serviceWorker" in navigator&&location.protocol==="https:"){
  const hadCtrl=!!navigator.serviceWorker.controller;
  navigator.serviceWorker.addEventListener("controllerchange",()=>{if(hadCtrl)checkVersionUpdates(true)});
- navigator.serviceWorker.register("sw.js?v=41").then(reg=>{
+ navigator.serviceWorker.register("sw.js?v=42").then(reg=>{
   reg.addEventListener("updatefound",()=>{
    const nw=reg.installing;if(!nw)return;
    nw.addEventListener("statechange",()=>{if(nw.state==="installed"&&navigator.serviceWorker.controller)checkVersionUpdates(true)});
