@@ -6,8 +6,8 @@ const ICON=m=>/飛機/.test(m)?"✈️":/新幹線/.test(m)?"🚅":/JR特急/.te
 const COLS=["exp","pack","shop","itin","dayinfo","vjw","jr","hotels","esim","esimimg","passcodes","passes","flightcodes","flights"];
 const KEY="kansai2027_v1";
 const TRIP_YEAR=2027;
-const APP_VER=54;
-const OFFLINE_CACHE="kansai-guide-v54";
+const APP_VER=55;
+const OFFLINE_CACHE="kansai-guide-v55";
 
 /* ===== Toast 與 5 秒誤刪復原（Undo） ===== */
 let toastTimer=null,toastUndoFn=null;
@@ -1354,7 +1354,9 @@ function buildAiPrompt(scope,q){
   if(q)return `請嚴格針對我的問題：「${q}」，比對以下 ${d.id}（${TRIP_YEAR}/${d.date} ${d.wd}）站點資料用繁體中文回答。不要偏題去講沒問的事。${fmtRule}\n\n${ctx}`;
   return `請針對「2027 關西廣域 9 日自助（1 月冬季、持 JR 關西廣域 5 日周遊券）」中 ${d.id}（${TRIP_YEAR}/${d.date} ${d.wd}）的【重點站點】做防踩雷檢查（票券適用、轉乘銜接、公休／預約、現金、寄物、天候日落等），列出最關鍵的 3–5 點。${fmtRule}\n\n${ctx}`;
  }
- const targetDays=scope==="all"?DAYS:[DAYS[cur]];
+ const effScope=(scope==="day"&&/整個行程|所有行程|全部行程|全行程|整趟|全部天數|這[49]天/.test(q||""))?"all":scope;
+ const targetDays=effScope==="all"?DAYS:[DAYS[cur]];
+ const dayNote=effScope==="all"?"":"（注意：本次僅檢查單日行程，未列出之其他天數不代表缺漏，請勿指出缺漏其他天）";
  const body=tripMeta+"\n\n"+targetDays.map(d=>{
   const info=st.dayinfo[d.id]&&!st.dayinfo[d.id].deleted?st.dayinfo[d.id]:d;
   const allS=live("itin").filter(x=>x.day===d.id).sort((a,b)=>startOf(a.t)-startOf(b.t));
@@ -1362,8 +1364,8 @@ function buildAiPrompt(scope,q){
   const wxL=fmtWxLine(d.id);
   return `【${d.id} ${TRIP_YEAR}/${d.date}(${d.wd})｜${info.theme}｜宿：${info.stay}】`+(wxL?`\n${wxL}`:"")+"\n"+stops.map(s=>`- ${fmtStopLine(s)}`).join("\n")+(bks.length?"\n☂️ 當日備案：\n"+bks.map(s=>`  * ${fmtStopLine(s)}`).join("\n"):"");
  }).join("\n\n");
- if(q)return `請嚴格針對我的問題：「${q}」，逐項比對以下「2027 關西廣域 9 日自助」行程、航班、住宿、備案與即時氣象資料用繁體中文回答。只針對我的問題精準檢查，不要偏題。${fmtRule}\n\n${body}`;
- return `請檢查以下「2027 關西廣域 9 日自助（1 月冬季、持 JR 關西廣域 5 日周遊券）」最新行程、航班、住宿、備案與即時氣象的踩雷點（票券適用範圍、全車指定席、轉乘時間、公休日、預約、現金、寄物、日落與雨備建議等），用繁體中文輸出。${fmtRule}\n\n${body}`;
+ if(q)return `請嚴格針對我的問題：「${q}」，逐項比對以下「2027 關西廣域 9 日自助」行程、航班、住宿、備案與即時氣象資料用繁體中文回答。只針對我的問題精準檢查，不要偏題。${dayNote}${fmtRule}\n\n${body}`;
+ return `請檢查以下「2027 關西廣域 9 日自助（1 月冬季、持 JR 關西廣域 5 日周遊券）」最新行程、航班、住宿、備案與即時氣象的踩雷點（票券適用範圍、全車指定席、轉乘時間、公休日、預約、現金、寄物、日落與雨備建議等），用繁體中文輸出。${dayNote}${fmtRule}\n\n${body}`;
 }
 function updateAiFab(){
  const fab=$("#aiFab");if(!fab)return;
@@ -1592,27 +1594,19 @@ async function callGemini(contents,onStatus,onStream){
    return{res,tc,bump,cleanup:()=>{clearTimeout(tid);userCtrl.signal.removeEventListener("abort",onUserAbort)}};
   }catch(e){clearTimeout(tid);userCtrl.signal.removeEventListener("abort",onUserAbort);throw e}
  };
- let lastRes=null,lastErr="",all404=true,saw429=false,tried=[],retryNoSearch=[],result=null,timedOutModel="";
- const tryList=async(list,useSearch)=>{
+ let lastRes=null,lastErr="",all404=true,saw429=false,tried=[],result=null,timedOutModel="";
+ const tryList=async list=>{
   for(const m of list){
    if(userCtrl.signal.aborted)return false;
-   if(onStatus)onStatus(`⏳ 正在由 ${m} 思考${useSearch?"（含 Google 查證）":""}…（點「🔄 新對話」可取消）`);
+   if(onStatus)onStatus(`⏳ 正在由 ${m} 思考中…（點「🔄 新對話」可取消）`);
    const url=`https://generativelanguage.googleapis.com/v1beta/models/${m}:streamGenerateContent?alt=sse&key=${encodeURIComponent(st.aikey.trim())}`;
    const tCfg={thinkingConfig:{thinkingLevel:aiThinkLevel,includeThoughts:true}};
-   const reqBody=s=>s?{contents,tools:[{google_search:{}}],generationConfig:tCfg}:{contents,generationConfig:tCfg};
    let conn=null;
    try{
-    conn=await fetchStream(url,reqBody(useSearch),90000);
-    if(conn.res.status===400||conn.res.status===403){
+    conn=await fetchStream(url,{contents,generationConfig:tCfg},90000);
+    if(conn.res.status===400){
      conn.cleanup();
-     if(useSearch){
-      if(onStatus)onStatus(`⏳ ${m} 改以純文字模式分析中…`);
-      conn=await fetchStream(url,reqBody(false),90000);
-     }
-     if(conn.res.status===400){
-      conn.cleanup();
-      conn=await fetchStream(url,{contents},90000);
-     }
+     conn=await fetchStream(url,{contents},90000);
     }
     lastRes=conn.res;
     if(!conn.res.ok){
@@ -1620,7 +1614,7 @@ async function callGemini(contents,onStatus,onStream){
      lastErr=(j.error&&j.error.message)||"";
      conn.cleanup();
      if(conn.res.status!==404)all404=false;
-     if(conn.res.status===429){saw429=true;if(useSearch&&/search|ground|tool|billing/i.test(lastErr))retryNoSearch.push(m)}
+     if(conn.res.status===429)saw429=true;
      tried.push(`${m}(${conn.res.status})`);
      if(conn.res.status!==404&&conn.res.status!==429&&conn.res.status!==403&&conn.res.status!==503)return false;
      continue;
@@ -1671,11 +1665,10 @@ async function callGemini(contents,onStatus,onStream){
   return false;
  };
  try{
-  let ok=await tryList(models,true);
-  if(!ok&&!userCtrl.signal.aborted&&!timedOutModel&&retryNoSearch.length)ok=await tryList(retryNoSearch,false);
+  let ok=await tryList(models);
   if(!ok&&!userCtrl.signal.aborted&&!timedOutModel&&all404){
    const fresh=(await discoverGeminiModels(true)).filter(id=>!models.includes(id));
-   if(fresh.length)ok=await tryList(fresh,true);
+   if(fresh.length)ok=await tryList(fresh);
   }
   if(userCtrl.signal.aborted)return{err:"🛑 已取消本次查詢。"};
   if(ok&&result)return result;
@@ -1804,7 +1797,7 @@ initOfflineStat();
 if($("#offlineBtn"))$("#offlineBtn").addEventListener("click",async()=>{
  const btn=$("#offlineBtn"),bar=$("#offlineBar"),pct=$("#offlinePct"),stat=$("#offlineStat");
  btn.disabled=true;stat.textContent="正在整理所有圖片與檔案清單…";
- const urls=new Set(["./","./index.html","./data.js?v=54","./app.js?v=54","./manifest.webmanifest?v=3","./icon-192.png?v=2","./icon-512.png?v=2","./apple-touch-icon.png?v=2"]);
+ const urls=new Set(["./","./index.html","./data.js?v=55","./app.js?v=55","./manifest.webmanifest?v=3","./icon-192.png?v=2","./icon-512.png?v=2","./apple-touch-icon.png?v=2"]);
  for(let i=1;i<=12;i++)urls.add(`./esim-guide-${String(i).padStart(2,"0")}.jpg?v=2`);
  if(typeof JR_GALLERY!=="undefined")JR_GALLERY.forEach(g=>{if(g.src)urls.add(g.src)});
  live("itin").forEach(s=>(s.imgs||[]).forEach(im=>{if(im.url&&!/^https?:\/\//i.test(im.url))urls.add(im.url)}));
@@ -1888,7 +1881,7 @@ checkVersionUpdates(false);
 if("serviceWorker" in navigator&&location.protocol==="https:"){
  const hadCtrl=!!navigator.serviceWorker.controller;
  navigator.serviceWorker.addEventListener("controllerchange",()=>{if(hadCtrl)checkVersionUpdates(true)});
- navigator.serviceWorker.register("sw.js?v=54").then(reg=>{
+ navigator.serviceWorker.register("sw.js?v=55").then(reg=>{
   reg.addEventListener("updatefound",()=>{
    const nw=reg.installing;if(!nw)return;
    nw.addEventListener("statechange",()=>{if(nw.state==="installed"&&navigator.serviceWorker.controller)checkVersionUpdates(true)});
