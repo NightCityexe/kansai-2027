@@ -6,8 +6,8 @@ const ICON=m=>/飛機/.test(m)?"✈️":/新幹線/.test(m)?"🚅":/JR特急/.te
 const COLS=["exp","pack","shop","itin","dayinfo","vjw","jr","hotels","esim","esimimg","passcodes","passes","flightcodes","flights"];
 const KEY="kansai2027_v1";
 const TRIP_YEAR=2027;
-const APP_VER=55;
-const OFFLINE_CACHE="kansai-guide-v55";
+const APP_VER=56;
+const OFFLINE_CACHE="kansai-guide-v56";
 
 /* ===== Toast 與 5 秒誤刪復原（Undo） ===== */
 let toastTimer=null,toastUndoFn=null;
@@ -910,7 +910,7 @@ function renderDays(){
  const allStops=live("itin").filter(x=>x.day===d.id).sort((a,b)=>startOf(a.t)-startOf(b.t));
  const stops=allStops.filter(x=>!x.backup),backups=allStops.filter(x=>x.backup);
  const nowId=isToday?ls.nowId:null,nowRem=isToday?ls.nowRem:0,nextId=isToday?ls.nextId:null,nextDiff=isToday?ls.nextDiff:0;
- $("#daySummary").innerHTML=`<div class="day-summary-head"><h2>${d.id} · ${TRIP_YEAR}/${d.date}（${d.wd}）${isToday?` <span class="live-badge now">${jn.demo?"模擬今天":"今天"}</span>`:""}</h2><div class="day-head-r"><span id="wxTop"></span><button type="button" class="btn ghost sm" id="aiCheckBtn">🤖 AI 健檢</button><button type="button" class="btn ghost sm" id="editDay">✏️ 主題／住宿</button></div></div><div class="day-theme">${esc(info.theme)}</div><div class="day-stay">🛏️ ${esc(info.stay)}</div><div class="wx-row" id="wxRow"></div>`;
+ $("#daySummary").innerHTML=`<div class="day-summary-head"><h2>${d.id} · ${TRIP_YEAR}/${d.date}（${d.wd}）${isToday?` <span class="live-badge now">${jn.demo?"模擬今天":"今天"}</span>`:""}</h2><div class="day-head-r"><button type="button" class="btn ghost sm" id="aiCheckBtn">🤖 AI 健檢</button><button type="button" class="btn ghost sm" id="editDay">✏️ 主題／住宿</button></div></div><div id="wxTop" style="margin:6px 0 4px"></div><div class="day-theme">${esc(info.theme)}</div><div class="day-stay">🛏️ ${esc(info.stay)}</div><div class="wx-row" id="wxRow"></div>`;
  $("#editDay").addEventListener("click",()=>{const i=st.dayinfo[d.id]||d;$("#dTheme").value=i.theme||"";$("#dStay").value=i.stay||"";$("#dayDlg").showModal()});
  if($("#aiCheckBtn"))$("#aiCheckBtn").addEventListener("click",openAiDlg);
  loadWeather(d.id,d.date).then(wx=>{
@@ -1797,7 +1797,7 @@ initOfflineStat();
 if($("#offlineBtn"))$("#offlineBtn").addEventListener("click",async()=>{
  const btn=$("#offlineBtn"),bar=$("#offlineBar"),pct=$("#offlinePct"),stat=$("#offlineStat");
  btn.disabled=true;stat.textContent="正在整理所有圖片與檔案清單…";
- const urls=new Set(["./","./index.html","./data.js?v=55","./app.js?v=55","./manifest.webmanifest?v=3","./icon-192.png?v=2","./icon-512.png?v=2","./apple-touch-icon.png?v=2"]);
+ const urls=new Set(["./","./index.html","./data.js?v=56","./app.js?v=56","./manifest.webmanifest?v=3","./icon-192.png?v=2","./icon-512.png?v=2","./apple-touch-icon.png?v=2"]);
  for(let i=1;i<=12;i++)urls.add(`./esim-guide-${String(i).padStart(2,"0")}.jpg?v=2`);
  if(typeof JR_GALLERY!=="undefined")JR_GALLERY.forEach(g=>{if(g.src)urls.add(g.src)});
  live("itin").forEach(s=>(s.imgs||[]).forEach(im=>{if(im.url&&!/^https?:\/\//i.test(im.url))urls.add(im.url)}));
@@ -1881,7 +1881,7 @@ checkVersionUpdates(false);
 if("serviceWorker" in navigator&&location.protocol==="https:"){
  const hadCtrl=!!navigator.serviceWorker.controller;
  navigator.serviceWorker.addEventListener("controllerchange",()=>{if(hadCtrl)checkVersionUpdates(true)});
- navigator.serviceWorker.register("sw.js?v=55").then(reg=>{
+ navigator.serviceWorker.register("sw.js?v=56").then(reg=>{
   reg.addEventListener("updatefound",()=>{
    const nw=reg.installing;if(!nw)return;
    nw.addEventListener("statechange",()=>{if(nw.state==="installed"&&navigator.serviceWorker.controller)checkVersionUpdates(true)});
