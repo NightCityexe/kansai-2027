@@ -6,8 +6,8 @@ const ICON=m=>/飛機/.test(m)?"✈️":/新幹線/.test(m)?"🚅":/JR特急/.te
 const COLS=["exp","pack","shop","itin","dayinfo","vjw","jr","hotels","esim","esimimg","passcodes","passes","flightcodes","flights"];
 const KEY="kansai2027_v1";
 const TRIP_YEAR=2027;
-const APP_VER=31;
-const OFFLINE_CACHE="kansai-guide-v31";
+const APP_VER=32;
+const OFFLINE_CACHE="kansai-guide-v32";
 
 /* ===== Toast 與 5 秒誤刪復原（Undo） ===== */
 let toastTimer=null,toastUndoFn=null;
@@ -124,6 +124,19 @@ if(!st.migr3){
 if(!st.migr4){
  if(typeof SEED_EXP!=="undefined")SEED_EXP.forEach(x=>{if(!st.exp[x.id])st.exp[x.id]={...x,u:0}});
  st.migr4=1;save();
+}
+if(!st.migr5){
+ DAYS.forEach(d=>d.stops.forEach((x,i)=>{
+  const id=x.id||`s_${d.id}_${i}`,cur=st.itin[id];
+  if(cur&&!cur.deleted&&x.note){
+   if(cur.u===0)cur.note=x.note;
+   else{
+    const addLines=x.note.split("\n").filter(ln=>ln.startsWith("⚠️")||ln.startsWith("💡"));
+    addLines.forEach(ln=>{if(!(cur.note||"").includes(ln.slice(0,12)))cur.note=(cur.note?cur.note+"\n":"")+ln});
+   }
+  }
+ }));
+ st.migr5=1;save();
 }
 const live=k=>Object.values(st[k]).filter(x=>x&&!x.deleted);
 
@@ -1302,7 +1315,7 @@ initOfflineStat();
 if($("#offlineBtn"))$("#offlineBtn").addEventListener("click",async()=>{
  const btn=$("#offlineBtn"),bar=$("#offlineBar"),pct=$("#offlinePct"),stat=$("#offlineStat");
  btn.disabled=true;stat.textContent="正在整理所有圖片與檔案清單…";
- const urls=new Set(["./","./index.html","./data.js?v=31","./app.js?v=31","./manifest.webmanifest?v=3","./icon-192.png?v=2","./icon-512.png?v=2","./apple-touch-icon.png?v=2"]);
+ const urls=new Set(["./","./index.html","./data.js?v=32","./app.js?v=32","./manifest.webmanifest?v=3","./icon-192.png?v=2","./icon-512.png?v=2","./apple-touch-icon.png?v=2"]);
  for(let i=1;i<=12;i++)urls.add(`./esim-guide-${String(i).padStart(2,"0")}.jpg?v=2`);
  if(typeof JR_GALLERY!=="undefined")JR_GALLERY.forEach(g=>{if(g.src)urls.add(g.src)});
  live("itin").forEach(s=>(s.imgs||[]).forEach(im=>{if(im.url&&!/^https?:\/\//i.test(im.url))urls.add(im.url)}));
@@ -1386,7 +1399,7 @@ checkVersionUpdates(false);
 if("serviceWorker" in navigator&&location.protocol==="https:"){
  const hadCtrl=!!navigator.serviceWorker.controller;
  navigator.serviceWorker.addEventListener("controllerchange",()=>{if(hadCtrl)checkVersionUpdates(true)});
- navigator.serviceWorker.register("sw.js?v=31").then(reg=>{
+ navigator.serviceWorker.register("sw.js?v=32").then(reg=>{
   reg.addEventListener("updatefound",()=>{
    const nw=reg.installing;if(!nw)return;
    nw.addEventListener("statechange",()=>{if(nw.state==="installed"&&navigator.serviceWorker.controller)checkVersionUpdates(true)});
