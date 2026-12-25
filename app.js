@@ -6,8 +6,8 @@ const ICON=m=>/飛機/.test(m)?"✈️":/新幹線/.test(m)?"🚅":/JR特急/.te
 const COLS=["exp","pack","shop","itin","dayinfo","vjw","jr","hotels","esim","esimimg","passcodes","passes","flightcodes","flights"];
 const KEY="kansai2027_v1";
 const TRIP_YEAR=2027;
-const APP_VER=56;
-const OFFLINE_CACHE="kansai-guide-v56";
+const APP_VER=57;
+const OFFLINE_CACHE="kansai-guide-v57";
 
 /* ===== Toast 與 5 秒誤刪復原（Undo） ===== */
 let toastTimer=null,toastUndoFn=null;
@@ -915,7 +915,7 @@ function renderDays(){
  if($("#aiCheckBtn"))$("#aiCheckBtn").addEventListener("click",openAiDlg);
  loadWeather(d.id,d.date).then(wx=>{
   const wt=$("#wxTop"),wr=$("#wxRow");if(!wt||DAYS[cur].id!==d.id||!wx)return;
-  wt.innerHTML=`<span class="wx-pill" title="${wx.isLive?"當地即時天氣參考":"當日天氣預報"}">${wxIco(wx.code)} ${wx.loc} ${wx.hi}°/${wx.lo}°${wx.flo!=null?`（體感${wx.flo}°）`:""}${wx.wind?` · 🌬️${wx.wind}km/h`:""} · ☔${wx.rain}%${wx.sunset?` · 🌅${wx.sunset}`:""}</span>`;
+  wt.innerHTML=`<span class="wx-pill" title="${wx.isLive?"當地即時天氣參考":"當日天氣預報"}"><span>${wxIco(wx.code)} ${wx.loc} ${wx.hi}°/${wx.lo}°${wx.flo!=null?`（體感${wx.flo}°）`:""}</span>${wx.wind?`<span>🌬️ ${wx.wind}km/h</span>`:""}<span>☔ ${wx.rain}%</span>${wx.sunset?`<span>🌅 ${wx.sunset}</span>`:""}</span>`;
   if(wr)wr.innerHTML=(wx.rain>=50&&backups.length)?`<button type="button" class="wx-rain" id="wxRainBtn">☔ 降雨機率 ${wx.rain}%・點我看雨天備案 (${backups.length})</button>`:"";
   if($("#wxRainBtn"))$("#wxRainBtn").addEventListener("click",()=>{const bx=$("#backupBox");if(bx){bx.open=true;backupOpen[d.id]=true;bx.scrollIntoView({behavior:"smooth",block:"start"})}});
  });
@@ -1797,7 +1797,7 @@ initOfflineStat();
 if($("#offlineBtn"))$("#offlineBtn").addEventListener("click",async()=>{
  const btn=$("#offlineBtn"),bar=$("#offlineBar"),pct=$("#offlinePct"),stat=$("#offlineStat");
  btn.disabled=true;stat.textContent="正在整理所有圖片與檔案清單…";
- const urls=new Set(["./","./index.html","./data.js?v=56","./app.js?v=56","./manifest.webmanifest?v=3","./icon-192.png?v=2","./icon-512.png?v=2","./apple-touch-icon.png?v=2"]);
+ const urls=new Set(["./","./index.html","./data.js?v=57","./app.js?v=57","./manifest.webmanifest?v=3","./icon-192.png?v=2","./icon-512.png?v=2","./apple-touch-icon.png?v=2"]);
  for(let i=1;i<=12;i++)urls.add(`./esim-guide-${String(i).padStart(2,"0")}.jpg?v=2`);
  if(typeof JR_GALLERY!=="undefined")JR_GALLERY.forEach(g=>{if(g.src)urls.add(g.src)});
  live("itin").forEach(s=>(s.imgs||[]).forEach(im=>{if(im.url&&!/^https?:\/\//i.test(im.url))urls.add(im.url)}));
@@ -1881,7 +1881,7 @@ checkVersionUpdates(false);
 if("serviceWorker" in navigator&&location.protocol==="https:"){
  const hadCtrl=!!navigator.serviceWorker.controller;
  navigator.serviceWorker.addEventListener("controllerchange",()=>{if(hadCtrl)checkVersionUpdates(true)});
- navigator.serviceWorker.register("sw.js?v=56").then(reg=>{
+ navigator.serviceWorker.register("sw.js?v=57").then(reg=>{
   reg.addEventListener("updatefound",()=>{
    const nw=reg.installing;if(!nw)return;
    nw.addEventListener("statechange",()=>{if(nw.state==="installed"&&navigator.serviceWorker.controller)checkVersionUpdates(true)});

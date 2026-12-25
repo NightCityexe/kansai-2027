@@ -1,5 +1,5 @@
-const CACHE="kansai-guide-v56";
-const ASSETS=["./","./index.html","./data.js?v=56","./app.js?v=56","./manifest.webmanifest?v=3","./icon-192.png?v=2","./icon-512.png?v=2","./apple-touch-icon.png?v=2","./esim-guide-01.jpg?v=2","./esim-guide-02.jpg?v=2","./esim-guide-03.jpg?v=2","./esim-guide-04.jpg?v=2","./esim-guide-05.jpg?v=2","./esim-guide-06.jpg?v=2","./esim-guide-07.jpg?v=2","./esim-guide-08.jpg?v=2","./esim-guide-09.jpg?v=2","./esim-guide-10.jpg?v=2","./esim-guide-11.jpg?v=2","./esim-guide-12.jpg?v=2"];
+const CACHE="kansai-guide-v57";
+const ASSETS=["./","./index.html","./data.js?v=57","./app.js?v=57","./manifest.webmanifest?v=3","./icon-192.png?v=2","./icon-512.png?v=2","./apple-touch-icon.png?v=2","./esim-guide-01.jpg?v=2","./esim-guide-02.jpg?v=2","./esim-guide-03.jpg?v=2","./esim-guide-04.jpg?v=2","./esim-guide-05.jpg?v=2","./esim-guide-06.jpg?v=2","./esim-guide-07.jpg?v=2","./esim-guide-08.jpg?v=2","./esim-guide-09.jpg?v=2","./esim-guide-10.jpg?v=2","./esim-guide-11.jpg?v=2","./esim-guide-12.jpg?v=2"];
 self.addEventListener("install",e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting())));
 self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener("fetch",e=>{const r=e.request;if(r.method!=="GET"||new URL(r.url).origin!==location.origin)return;
