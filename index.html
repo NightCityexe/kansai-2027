@@ -3,54 +3,44 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>拾叄回目-關西廣域~兩個老灰鴨自助9日旅遊手冊</title>
-<meta name="theme-color" content="#1b3b6f">
-<link rel="manifest" href="manifest.webmanifest?v=3">
+<title>沖繩旅遊手冊 2026</title>
+<meta name="theme-color" content="#0b6e99">
+<link rel="manifest" href="manifest.webmanifest?v=2">
 <link rel="icon" type="image/png" href="icon-192.png?v=2">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="關西9日手冊">
+<meta name="apple-mobile-web-app-title" content="沖繩手冊">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-<script>
-(function(){
-  var m="light";
-  try{m=localStorage.getItem("kansai2027_theme")||"light"}catch(e){}
-  var dark=m==="dark"||(m==="auto"&&window.matchMedia&&window.matchMedia("(prefers-color-scheme:dark)").matches);
-  document.documentElement.dataset.theme=dark?"dark":"light";
-})();
-</script>
 <style>
 :root{
-  /* 關西和風配色：紺青 × 鳥居朱紅 × 抹茶綠 × 和紙暖白 */
-  --brand:#1b3b6f;
-  --brand-d:#12284c;
-  --brand-l:#eaeff8;
-  --matcha:#4b7a52;
-  --matcha-bg:#ebf4ec;
-  --bg:#f8f6f1;
+  --sea:#0d7fa3;
+  --sea-d:#085470;
+  --sea-l:#e8f6fa;
+  --teal:#14b8a6;
+  --bg:#f2f6f9;
   --surface:#ffffff;
-  --surface-2:#f4f1ea;
-  --sand:#fbf3df;
-  --sand-line:#edd9a8;
-  --red:#c83e37;
-  --red-soft:#fdf0ef;
-  --ink:#1b2029;
-  --ink-2:#454f5e;
-  --muted:#6e7785;
-  --line:rgba(27,59,111,.10);
-  --line-s:rgba(27,59,111,.18);
-  --ok:#3e7346;
-  --ok-bg:#e8f3ea;
-  --warn-bg:#fdf2d6;
-  --warn-ink:#875a06;
-  --danger:#c83e37;
-  --danger-bg:#fdeceb;
-  --shadow:0 8px 24px -8px rgba(20,38,70,.10),0 2px 6px -2px rgba(20,38,70,.05);
-  --shadow-sm:0 2px 10px -3px rgba(20,38,70,.08);
+  --surface-2:#f8fbfd;
+  --sand:#fdf6ea;
+  --sand-line:#f2dfb8;
+  --coral:#f06a4d;
+  --coral-soft:#fff0ec;
+  --ink:#132535;
+  --ink-2:#3f566a;
+  --muted:#6d8296;
+  --line:rgba(13,84,112,.10);
+  --line-s:rgba(13,84,112,.16);
+  --ok:#0f8f63;
+  --ok-bg:#e5f7f0;
+  --warn-bg:#fff4d6;
+  --warn-ink:#8c5b00;
+  --danger:#d9483b;
+  --danger-bg:#fdecea;
+  --shadow:0 8px 24px -8px rgba(10,55,82,.10),0 2px 6px -2px rgba(10,55,82,.05);
+  --shadow-sm:0 2px 10px -3px rgba(10,55,82,.08);
   --r-xl:22px;
   --r-lg:16px;
   --r-md:12px;
@@ -74,15 +64,15 @@ body{
 header.hero{
   position:relative;
   background:
-    radial-gradient(110% 95% at 14% 0%,rgba(200,62,55,.32) 0%,transparent 55%),
-    radial-gradient(85% 90% at 92% 18%,rgba(104,158,113,.28) 0%,transparent 52%),
-    linear-gradient(145deg,#112445 0%,#1b3b6f 54%,#274d8a 100%);
+    radial-gradient(120% 100% at 15% 0%,rgba(56,189,248,.38) 0%,transparent 55%),
+    radial-gradient(90% 90% at 92% 15%,rgba(20,184,166,.35) 0%,transparent 50%),
+    linear-gradient(145deg,#074b6b 0%,#0b6e99 52%,#1394b5 100%);
   color:#fff;
   padding:calc(18px + env(safe-area-inset-top,0px)) 18px 44px;
   overflow:hidden;
 }
 .hero-inner{
-  max-width:880px;
+  max-width:860px;
   margin:0 auto;
   display:flex;
   flex-direction:column;
@@ -107,15 +97,15 @@ header.hero{
   display:inline-flex;
   align-items:center;
   gap:6px;
-  font-size:.75rem;
+  font-size:.76rem;
   font-weight:700;
-  letter-spacing:.05em;
+  letter-spacing:.04em;
   white-space:nowrap;
-  background:rgba(255,255,255,.15);
+  background:rgba(255,255,255,.16);
   backdrop-filter:blur(8px);
   -webkit-backdrop-filter:blur(8px);
   border:1px solid rgba(255,255,255,.22);
-  padding:4px 11px;
+  padding:4px 10px;
   border-radius:999px;
 }
 header.hero h1{
@@ -127,18 +117,11 @@ header.hero h1{
 }
 header.hero p{
   margin:5px 0 0;
-  font-size:.84rem;
+  font-size:.86rem;
   color:rgba(255,255,255,.86);
   font-weight:500;
 }
-.hero-actions{
-  display:flex;
-  align-items:center;
-  gap:6px;
-  flex-wrap:wrap;
-  justify-content:flex-start;
-  margin-top:2px;
-}
+.hero-tools{display:flex;align-items:center;gap:6px;flex:0 0 auto}
 .hero-pill{
   flex:0 0 auto;
   display:inline-flex;
@@ -148,14 +131,15 @@ header.hero p{
   font-weight:700;
   padding:6px 11px;
   border-radius:999px;
-  background:rgba(12,24,48,.42);
-  border:1px solid rgba(255,255,255,.22);
-  color:#f4f1ea;
+  background:rgba(7,35,52,.34);
+  border:1px solid rgba(255,255,255,.20);
+  color:#e8f6fa;
   backdrop-filter:blur(8px);
   -webkit-backdrop-filter:blur(8px);
   cursor:pointer;
   transition:transform .15s ease,background .15s ease;
 }
+.hero-pill.icon-pill{padding:6px 9px;font-size:.86rem;line-height:1}
 .hero-pill:active{transform:scale(.96)}
 .hero-pill .dot{
   width:8px;height:8px;border-radius:50%;
@@ -163,8 +147,8 @@ header.hero p{
   box-shadow:0 0 0 3px rgba(251,191,36,.25);
 }
 .hero-pill.on .dot{
-  background:#4ade80;
-  box-shadow:0 0 0 3px rgba(74,222,128,.3);
+  background:#34d399;
+  box-shadow:0 0 0 3px rgba(52,211,153,.3);
 }
 .hero-wave{
   position:absolute;
@@ -180,14 +164,14 @@ nav.tabs{
   position:sticky;
   top:0;
   z-index:30;
-  background:rgba(248,246,241,.88);
+  background:rgba(242,246,249,.86);
   backdrop-filter:blur(14px);
   -webkit-backdrop-filter:blur(14px);
   border-bottom:1px solid var(--line);
   padding:10px 12px;
 }
 .tabs-inner{
-  max-width:880px;
+  max-width:860px;
   margin:0 auto;
   display:grid;
   grid-template-columns:repeat(6,1fr);
@@ -211,17 +195,17 @@ nav.tabs button{
   transition:background .18s ease,color .18s ease,transform .12s ease;
 }
 nav.tabs button svg{width:18px;height:18px;flex:0 0 auto;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-nav.tabs button:hover{background:rgba(27,59,111,.08);color:var(--brand-d)}
+nav.tabs button:hover{background:rgba(13,127,163,.08);color:var(--sea-d)}
 nav.tabs button.active{
-  background:var(--brand);
+  background:var(--sea);
   color:#fff;
-  box-shadow:0 4px 12px -3px rgba(27,59,111,.42);
+  box-shadow:0 4px 12px -3px rgba(13,127,163,.45);
 }
 nav.tabs button:active{transform:scale(.96)}
 
 /* ===== Main Container ===== */
 main{
-  max-width:880px;
+  max-width:860px;
   margin:0 auto;
   padding:14px 14px 48px;
 }
@@ -260,134 +244,155 @@ section.page.active{display:block}
   margin:16px 0 8px;
   font-size:.92rem;
   font-weight:700;
-  color:var(--brand-d);
+  color:var(--sea-d);
 }
 .sec-ico{
   width:28px;height:28px;border-radius:9px;
-  background:var(--brand-l);color:var(--brand);
+  background:var(--sea-l);color:var(--sea);
   display:inline-flex;align-items:center;justify-content:center;
   font-size:.95rem;flex:0 0 auto;
 }
-.sec-ico.red{background:var(--red-soft);color:var(--red)}
+.sec-ico.coral{background:var(--coral-soft);color:var(--coral)}
 .sec-ico.ok{background:var(--ok-bg);color:var(--ok)}
 .sec-ico.warn{background:var(--warn-bg);color:var(--warn-ink)}
 
 /* ===== Boarding Pass Flight Cards ===== */
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px;margin-bottom:14px}
 .grid2 .card{margin:0}
-.pass{position:relative;overflow:hidden;padding:0}
+.pass{
+  position:relative;
+  overflow:hidden;
+  padding:0;
+}
 .pass-top{
   padding:16px 18px 14px;
   background:linear-gradient(180deg,var(--surface) 0%,var(--surface-2) 100%);
 }
 .pass-meta{
-  display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  margin-bottom:12px;
 }
 .flight-code{
-  display:inline-flex;align-items:center;gap:6px;
-  font-size:.78rem;font-weight:800;padding:4px 10px;border-radius:999px;
-  background:var(--brand-l);color:var(--brand-d);letter-spacing:.02em;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  font-size:.78rem;
+  font-weight:800;
+  padding:4px 10px;
+  border-radius:999px;
+  background:var(--sea-l);
+  color:var(--sea-d);
+  letter-spacing:.02em;
 }
-.flight-code.ret{background:var(--red-soft);color:var(--red)}
+.flight-code.ret{background:var(--coral-soft);color:#b94228}
 .flight-date{font-size:.8rem;font-weight:600;color:var(--muted)}
-.flight{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px}
+.flight{
+  display:grid;
+  grid-template-columns:1fr auto 1fr;
+  align-items:center;
+  gap:10px;
+}
 .flight .port{text-align:left}
 .flight .port.arr{text-align:right}
 .flight .t{
-  font-size:1.72rem;font-weight:800;line-height:1.1;color:var(--ink);
-  font-variant-numeric:tabular-nums;letter-spacing:-.02em;
+  font-size:1.72rem;
+  font-weight:800;
+  line-height:1.1;
+  color:var(--ink);
+  font-variant-numeric:tabular-nums;
+  letter-spacing:-.02em;
 }
-.flight .ap{font-size:.82rem;font-weight:700;color:var(--brand-d);margin-top:3px}
+.flight .ap{
+  font-size:.82rem;
+  font-weight:700;
+  color:var(--sea-d);
+  margin-top:3px;
+}
 .flight .ap small{display:block;font-weight:500;color:var(--muted);font-size:.75rem}
-.flight-mid{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:74px}
-.flight-line{width:100%;display:flex;align-items:center;gap:4px;color:var(--red)}
-.flight-line::before,.flight-line::after{content:"";flex:1;height:0;border-top:2px dashed rgba(27,59,111,.25)}
+.flight-mid{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:3px;
+  min-width:74px;
+}
+.flight-line{
+  width:100%;
+  display:flex;
+  align-items:center;
+  gap:4px;
+  color:var(--coral);
+}
+.flight-line::before,.flight-line::after{
+  content:"";
+  flex:1;
+  height:0;
+  border-top:2px dashed rgba(13,127,163,.28);
+}
 .flight-dur{font-size:.72rem;font-weight:700;color:var(--muted)}
-.pass-tear{position:relative;border-top:1.5px dashed var(--line-s);margin:0 14px}
+.pass-tear{
+  position:relative;
+  border-top:1.5px dashed var(--line-s);
+  margin:0 14px;
+}
 .pass-tear::before,.pass-tear::after{
-  content:"";position:absolute;top:-9px;width:16px;height:16px;border-radius:50%;
-  background:var(--bg);border:1px solid var(--line);
+  content:"";
+  position:absolute;
+  top:-9px;
+  width:16px;height:16px;
+  border-radius:50%;
+  background:var(--bg);
+  border:1px solid var(--line);
 }
 .pass-tear::before{left:-22px}
 .pass-tear::after{right:-22px}
 .pass-bot{padding:12px 18px 14px}
-
-/* ===== JR Reserved Seats Section ===== */
-.jr-list{display:grid;gap:10px}
-.jr-item{
-  background:var(--surface-2);
-  border:1px solid var(--line);
-  border-left:4px solid var(--brand);
-  border-radius:15px;
-  padding:12px 14px;
-}
-.jr-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
-.jr-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.jr-day{
-  font-size:.73rem;font-weight:800;padding:2px 8px;border-radius:999px;
-  background:var(--brand);color:#fff;
-}
-.jr-date{font-size:.78rem;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
-.jr-time{font-size:.86rem;font-weight:800;color:var(--red);font-variant-numeric:tabular-nums}
-.jr-route{font-weight:800;font-size:.96rem;color:var(--ink);margin:2px 0 4px}
-.jr-train{font-size:.84rem;font-weight:600;color:var(--brand-d)}
-.jr-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-.jr-note{font-size:.8rem;color:var(--ink-2);margin-top:6px;background:var(--sand);border-left:3px solid #d99b38;padding:5px 9px;border-radius:0 8px 8px 0}
-.fold-box{
-  margin-top:12px;
-  border:1px dashed var(--line-s);
-  border-radius:14px;
-  background:var(--surface-2);
-  overflow:hidden;
-}
-.fold-box summary{
-  list-style:none;cursor:pointer;padding:11px 14px;
-  display:flex;align-items:center;justify-content:space-between;gap:8px;
-  font-size:.86rem;font-weight:700;color:var(--brand-d);user-select:none;
-}
-.fold-box summary::-webkit-details-marker{display:none}
-.fold-box[open] summary .chev{transform:rotate(180deg)}
-.fold-box .chev{transition:transform .2s ease;font-size:.8rem}
-.fold-body{padding:0 14px 12px;font-size:.84rem;color:var(--ink-2)}
-.train-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-.train-chip{
-  font-size:.75rem;font-weight:700;padding:4px 9px;border-radius:999px;
-  background:var(--surface);border:1px solid var(--line);color:var(--ink-2);
-}
-
-/* ===== Hotels List (6 Hotels) ===== */
-.hotel-grid{display:grid;gap:12px}
-.hotel-card{
-  background:linear-gradient(160deg,var(--surface) 0%,var(--surface-2) 100%);
-  border:1px solid var(--line-s);
-  border-radius:18px;
-  padding:15px 16px;
-}
-.hotel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:8px}
-.hotel-night{
-  display:inline-flex;align-items:center;
-  font-size:.74rem;font-weight:800;padding:3px 9px;border-radius:999px;
-  background:var(--brand-l);color:var(--brand-d);margin-bottom:4px;
-}
-.hotel-name{font-weight:800;font-size:1rem;color:var(--ink);line-height:1.3}
-.hotel-jp{font-size:.79rem;color:var(--muted);margin-top:2px}
 
 /* ===== Key-Value & Lists ===== */
 .tag{
   display:inline-flex;align-items:center;
   padding:3px 10px;border-radius:999px;
   font-size:.75rem;font-weight:700;
-  background:var(--brand-l);color:var(--brand-d);
+  background:var(--sea-l);color:var(--sea-d);
 }
 .tag.warn{background:var(--warn-bg);color:var(--warn-ink)}
 .tag.ok{background:var(--ok-bg);color:var(--ok)}
-.tag.red{background:var(--red-soft);color:var(--red)}
 .muted{color:var(--muted);font-size:.85rem}
-.kv{display:grid;grid-template-columns:82px 1fr;gap:7px 10px;font-size:.88rem;align-items:baseline}
-.kv b{color:var(--muted);font-weight:600;font-size:.8rem}
-ul.tips,ol.tips{padding-left:18px;margin:4px 0 0;color:var(--ink-2);font-size:.88rem}
+.kv{
+  display:grid;
+  grid-template-columns:88px 1fr;
+  gap:8px 12px;
+  font-size:.9rem;
+  align-items:baseline;
+}
+.kv b{color:var(--muted);font-weight:600;font-size:.82rem}
+ul.tips,ol.tips{padding-left:18px;margin:4px 0 0;color:var(--ink-2);font-size:.89rem}
 ul.tips li,ol.tips li{margin:5px 0}
-ul.tips li::marker,ol.tips li::marker{color:var(--red)}
+ul.tips li::marker,ol.tips li::marker{color:var(--sea)}
+
+/* Hotel accent card */
+.card.stay{
+  background:linear-gradient(160deg,#ffffff 0%,#f0f9fc 100%);
+  border:1px solid rgba(13,127,163,.20);
+}
+.hotel-sub{font-size:.8rem;color:var(--muted);margin:-6px 0 12px 36px}
+
+/* Booking highlight */
+.book-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:12px 14px;
+  background:var(--surface-2);
+  border:1px solid var(--line);
+  border-radius:var(--r-lg);
+}
+.book-row .bk-t{font-weight:700;font-size:.93rem}
+.book-row .bk-m{font-size:.82rem;color:var(--muted);margin-top:2px}
 
 /* Private VJW QR Section */
 .vjw-lock{
@@ -408,79 +413,30 @@ ul.tips li::marker,ol.tips li::marker{color:var(--red)}
 .vjw-name{font-weight:800;font-size:.88rem;color:var(--ink);word-break:break-word}
 .vjw-acts{display:flex;justify-content:center;gap:6px}
 .esim-list{display:grid;gap:10px;margin-top:4px}
-.esim-item{
-  background:var(--surface-2);border:1px solid var(--line);border-left:4px solid var(--matcha);
-  border-radius:14px;padding:11px 13px;
-}
+.esim-item{background:var(--surface-2);border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:14px;padding:11px 13px}
 .esim-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
 .esim-name{font-weight:800;font-size:.93rem;color:var(--ink)}
 .esim-code-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.esim-code{
-  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  font-size:.86rem;font-weight:700;padding:5px 10px;border-radius:10px;
-  background:var(--surface);border:1px solid var(--line-s);color:var(--brand-d);
-  word-break:break-all;flex:1;min-width:140px;
-}
+.esim-code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86rem;font-weight:700;padding:5px 10px;border-radius:10px;background:var(--surface);border:1px solid var(--line-s);color:var(--sea-d);word-break:break-all;flex:1;min-width:140px}
 .esim-note{font-size:.8rem;color:var(--muted);margin-top:6px;white-space:pre-line}
 .pass-subhead{font-size:.8rem;font-weight:700;color:var(--muted);margin:12px 0 4px}
-.guide-sec{font-size:.82rem;font-weight:800;color:var(--brand-d);margin:12px 0 6px}
-.guide-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-@media (min-width:600px){.guide-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.guide-card{
-  background:var(--surface);border:1px solid var(--line);border-radius:14px;
-  padding:7px;display:flex;flex-direction:column;gap:6px;cursor:zoom-in;
-  transition:transform .15s ease,border-color .15s ease;
-}
-.guide-card:hover{border-color:var(--brand);transform:translateY(-1px)}
-.guide-card img{width:100%;aspect-ratio:301/548;object-fit:cover;border-radius:9px;border:1px solid var(--line);background:#fff;display:block}
-.guide-cap{font-size:.73rem;font-weight:700;color:var(--ink-2);line-height:1.3;text-align:center}
-.jr-gal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
-@media (min-width:600px){.jr-gal-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.jr-gal-grid .guide-card img{aspect-ratio:4/3;object-fit:cover}
-.day-gal-box{margin-top:10px;padding:0;overflow:hidden;border:1.5px solid var(--line-s)}
-.day-gal-box summary{
-  list-style:none;cursor:pointer;padding:14px 16px;
-  display:flex;align-items:center;justify-content:space-between;gap:10px;
-  font-weight:800;font-size:.94rem;color:var(--brand-d);user-select:none;
-}
-.day-gal-box summary::-webkit-details-marker{display:none}
-.day-gal-box summary .g-left{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.day-gal-box summary .g-cnt{font-size:.74rem;font-weight:800;background:var(--brand-l);color:var(--brand-d);padding:2px 9px;border-radius:999px}
-.day-gal-box summary .g-chev{transition:transform .2s ease;font-size:.85rem;color:var(--brand)}
-.day-gal-box[open] summary .g-chev{transform:rotate(180deg)}
-.day-gal-grid{padding:0 14px 14px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-@media (min-width:600px){.day-gal-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
-.day-gal-item{
-  position:relative;background:var(--surface-2);border:1px solid var(--line);
-  border-radius:12px;overflow:hidden;cursor:zoom-in;aspect-ratio:3/4;
-}
-.day-gal-item img{width:100%;height:100%;object-fit:cover;display:block}
-.day-gal-num{
-  position:absolute;top:5px;left:5px;font-size:.68rem;font-weight:800;
-  background:rgba(15,23,42,.72);color:#fff;padding:1px 6px;border-radius:999px;
-}
-#imgView{
-  width:100vw;height:100dvh;max-width:100vw;max-height:100dvh;
-  margin:0;padding:0;border-radius:0;background:rgba(8,12,20,.96);overflow:hidden;
-}
+#imgView{width:100vw;height:100dvh;max-width:100vw;max-height:100dvh;margin:0;padding:0;border-radius:0;background:rgba(8,12,20,.96);overflow:hidden}
 #imgView[open]{display:flex;flex-direction:column}
 #imgView.qr{background:#fff}
 .iv-bar{
   position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);
   z-index:10;display:flex;align-items:center;gap:6px;max-width:calc(100vw - 16px);white-space:nowrap;
   background:rgba(15,23,42,.84);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-  padding:6px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.16);
-  box-shadow:0 8px 24px rgba(0,0,0,.35);
+  padding:6px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.16);box-shadow:0 8px 24px rgba(0,0,0,.35);
 }
 .iv-bar button{
   appearance:none;border:0;background:rgba(255,255,255,.15);color:#fff;
   min-width:36px;height:36px;padding:0 12px;border-radius:999px;
-  font:inherit;font-size:.84rem;font-weight:700;line-height:1;cursor:pointer;
-  white-space:nowrap;flex:0 0 auto;
+  font:inherit;font-size:.84rem;font-weight:700;line-height:1;cursor:pointer;white-space:nowrap;flex:0 0 auto;
   display:inline-flex;align-items:center;justify-content:center;
 }
 .iv-bar button:active{transform:scale(.94)}
-.iv-bar .iv-close{background:#c83e37;color:#fff;padding:0 14px}
+.iv-bar .iv-close{background:var(--danger);color:#fff;padding:0 14px}
 .iv-cnt{font-size:.78rem;font-weight:800;color:rgba(255,255,255,.9);padding:0 6px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .iv-nav{
   position:fixed;top:50%;transform:translateY(-50%);z-index:10;
@@ -490,53 +446,55 @@ ul.tips li::marker,ol.tips li::marker{color:var(--red)}
   backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
 }
 .iv-nav:active{transform:translateY(-50%) scale(.93)}
-.iv-nav.prev{left:10px}
-.iv-nav.next{right:10px}
-.iv-nav:disabled{opacity:.28;cursor:default}
-.iv-stage{
-  flex:1;width:100%;height:100%;display:flex;align-items:center;justify-content:center;
-  overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;
-}
+.iv-nav.prev{left:10px}.iv-nav.next{right:10px}.iv-nav:disabled{opacity:.28;cursor:default}
+.iv-stage{flex:1;width:100%;height:100%;display:flex;align-items:center;justify-content:center;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
 .iv-stage.dragging{cursor:grabbing}
-#imgViewImg{
-  max-width:94vw;max-height:84dvh;object-fit:contain;
-  transform-origin:center center;will-change:transform;pointer-events:none;border-radius:6px;
-}
+#imgViewImg{max-width:94vw;max-height:84dvh;object-fit:contain;transform-origin:center center;will-change:transform;pointer-events:none;border-radius:6px}
 #imgView.qr #imgViewImg{background:#fff;padding:12px}
 .iv-hint{
   position:fixed;bottom:calc(14px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);
-  font-size:.74rem;font-weight:600;color:rgba(255,255,255,.82);
-  background:rgba(15,23,42,.68);padding:5px 12px;border-radius:999px;
-  pointer-events:none;white-space:nowrap;
+  font-size:.74rem;font-weight:600;color:rgba(255,255,255,.82);background:rgba(15,23,42,.68);
+  padding:5px 12px;border-radius:999px;pointer-events:none;white-space:nowrap;
 }
 #imgView.qr .iv-hint{background:rgba(15,23,42,.78);color:#fff}
 
-/* ===== Day Selector (9 Days) & Itinerary Timeline ===== */
+/* ===== Day Selector & Itinerary Timeline ===== */
 .days{
   display:grid;
-  grid-template-columns:repeat(9,1fr);
-  gap:6px;
+  grid-template-columns:repeat(4,1fr);
+  gap:8px;
   margin-bottom:12px;
 }
 .days button{
   appearance:none;
   border:1.5px solid var(--line);
   background:var(--surface);
-  border-radius:15px;
-  padding:9px 4px;
+  border-radius:16px;
+  padding:10px 6px;
   cursor:pointer;
   color:var(--ink);
   text-align:center;
   box-shadow:var(--shadow-sm);
   transition:all .16s ease;
 }
-.days button b{display:block;font-size:.94rem;font-weight:800;line-height:1.2}
-.days button span{display:block;font-size:.7rem;color:var(--muted);margin-top:2px;font-weight:600;white-space:nowrap}
+.days button b{
+  display:block;
+  font-size:1rem;
+  font-weight:800;
+  line-height:1.2;
+}
+.days button span{
+  display:block;
+  font-size:.73rem;
+  color:var(--muted);
+  margin-top:2px;
+  font-weight:600;
+}
 .days button.active{
-  border-color:var(--brand);
-  background:linear-gradient(145deg,#1b3b6f,#12284c);
+  border-color:var(--sea);
+  background:linear-gradient(145deg,#0d7fa3,#096180);
   color:#fff;
-  box-shadow:0 8px 18px -6px rgba(27,59,111,.55);
+  box-shadow:0 8px 18px -6px rgba(13,127,163,.55);
   transform:translateY(-1px);
 }
 .days button.active span{color:rgba(255,255,255,.86)}
@@ -544,172 +502,284 @@ ul.tips li::marker,ol.tips li::marker{color:var(--red)}
 .day-summary{
   position:relative;
   padding:16px 18px;
-  border-left:4px solid var(--red);
+  border-left:4px solid var(--sea);
 }
 .day-summary-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
-.day-summary h2{margin:0;font-size:1.05rem}
+.day-summary h2{margin:0;font-size:1.06rem}
 .day-summary .day-theme{font-size:.94rem;font-weight:600;color:var(--ink-2)}
 .day-summary .day-stay{
   display:inline-flex;align-items:center;gap:5px;
-  margin-top:8px;font-size:.8rem;font-weight:700;
-  color:var(--matcha);background:var(--matcha-bg);
-  padding:4px 11px;border-radius:999px;
+  margin-top:8px;font-size:.8rem;font-weight:600;
+  color:var(--sea-d);background:var(--sea-l);
+  padding:4px 10px;border-radius:999px;
 }
 
 .toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}
 
-.timeline{position:relative;margin-left:10px;padding-left:22px;padding-bottom:16px}
+.timeline{
+  position:relative;
+  margin-left:10px;
+  padding-left:22px;
+  padding-bottom:16px;
+}
 #p2{padding-bottom:68px}
 .backup-box{
-  margin-top:4px;padding:0;
-  border:1.5px dashed rgba(108,82,168,.38);
-  background:linear-gradient(160deg,#faf7ff 0%,#ffffff 100%);
+  margin-top:4px;
+  padding:0;
+  border:1.5px dashed rgba(124,92,191,.35);
+  background:linear-gradient(160deg,#fbf9ff 0%,#ffffff 100%);
   overflow:hidden;
 }
 .backup-box summary{
-  list-style:none;cursor:pointer;padding:14px 16px;
+  list-style:none;
+  cursor:pointer;
+  padding:14px 16px;
   display:flex;align-items:center;justify-content:space-between;gap:10px;
-  font-weight:800;font-size:.96rem;color:#5a3f9c;user-select:none;
+  font-weight:800;font-size:.96rem;color:#5b3fa3;
+  user-select:none;
 }
 .backup-box summary::-webkit-details-marker{display:none}
 .backup-box summary .b-left{display:flex;align-items:center;gap:8px}
 .backup-box summary .b-cnt{
-  font-size:.75rem;font-weight:800;background:rgba(108,82,168,.13);color:#5a3f9c;
+  font-size:.75rem;font-weight:800;
+  background:rgba(124,92,191,.13);color:#5b3fa3;
   padding:2px 9px;border-radius:999px;
 }
-.backup-box summary .b-chev{transition:transform .2s ease;font-size:.85rem;color:#6e52b5}
+.backup-box summary .b-chev{transition:transform .2s ease;font-size:.85rem;color:#7c5cbf}
 .backup-box[open] summary .b-chev{transform:rotate(180deg)}
 .backup-list{padding:0 14px 14px;display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
 .bstop{
-  background:var(--surface);border:1px dashed rgba(108,82,168,.38);
-  border-radius:16px;padding:13px 14px;box-shadow:var(--shadow-sm);min-width:0;max-width:100%;overflow:hidden;
+  background:var(--surface);
+  border:1px dashed rgba(124,92,191,.38);
+  border-radius:16px;
+  padding:13px 14px;
+  box-shadow:var(--shadow-sm);
+  min-width:0;max-width:100%;overflow:hidden;
 }
-.bstop .time{font-weight:800;font-size:.86rem;color:#6244ab;font-variant-numeric:tabular-nums}
+.bstop .time{font-weight:800;font-size:.86rem;color:#6c4bb8;font-variant-numeric:tabular-nums}
 .bstop .title{font-weight:800;font-size:.96rem;color:var(--ink);margin:2px 0 6px}
 .bstop .badges{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.bstop .mode{display:inline-flex;align-items:center;gap:4px;font-size:.76rem;font-weight:700;background:rgba(108,82,168,.12);color:#5a3f9c;border-radius:999px;padding:3px 10px}
+.bstop .mode{display:inline-flex;align-items:center;gap:4px;font-size:.76rem;font-weight:700;background:rgba(124,92,191,.12);color:#5b3fa3;border-radius:999px;padding:3px 10px}
 .bstop .dur{display:inline-flex;align-items:center;gap:4px;font-size:.75rem;font-weight:700;background:var(--bg);color:var(--ink-2);border-radius:999px;padding:3px 9px}
-.bstop .detail{font-size:.85rem;color:var(--ink-2);margin-top:8px;word-break:break-word;line-height:1.55;white-space:pre-line}
-.bstop .note{font-size:.82rem;background:var(--sand);border-left:3px solid #d99b38;border-radius:0 10px 10px 0;padding:8px 11px;margin-top:8px;color:#5c4518;white-space:pre-line}
+.bstop .detail{font-size:.85rem;color:var(--ink-2);margin-top:8px;word-break:break-word;line-height:1.55}
+.bstop .note{font-size:.82rem;background:var(--sand);border-left:3px solid #e6a941;border-radius:0 10px 10px 0;padding:8px 11px;margin-top:8px;color:#5c4518}
 .b-acts{display:flex;align-items:center;gap:6px;flex:0 0 auto}
-
 .stop{
-  position:relative;background:var(--surface);border-radius:18px;
-  padding:14px 15px;margin:0 0 12px;border:1px solid var(--line);box-shadow:var(--shadow-sm);
+  position:relative;
+  background:var(--surface);
+  border-radius:18px;
+  padding:14px 15px;
+  margin:0 0 12px;
+  border:1px solid var(--line);
+  box-shadow:var(--shadow-sm);
 }
-.stop.move{background:var(--surface-2);border-color:rgba(200,62,55,.22)}
+.stop.move{
+  background:var(--surface-2);
+  border-color:rgba(240,106,77,.20);
+}
 .stop::after{
   content:"";position:absolute;left:-22px;transform:translateX(-50%);top:26px;bottom:-36px;width:2px;
-  background:var(--brand);opacity:.55;z-index:0;
+  background:var(--sea);opacity:.55;z-index:0;
 }
-.stop.move::after{background:var(--red);opacity:.78}
+.stop.move::after{background:var(--coral);opacity:.8}
 .stop:last-child::after{display:none}
 .stop::before{
-  content:"";position:absolute;left:-22px;transform:translateX(-50%);top:18px;width:16px;height:16px;border-radius:50%;
-  background:var(--surface);border:3.5px solid var(--brand);box-shadow:0 0 0 4px var(--bg);z-index:1;
+  content:"";
+  position:absolute;
+  left:-22px;transform:translateX(-50%);top:18px;
+  width:16px;height:16px;
+  border-radius:50%;
+  background:var(--surface);
+  border:3.5px solid var(--sea);
+  box-shadow:0 0 0 4px var(--bg);
+  z-index:1;
 }
-.stop.move::before{border-color:var(--red)}
+.stop.move::before{border-color:var(--coral)}
 .stop.stay{
-  background:linear-gradient(135deg,var(--matcha-bg),var(--surface));
-  border:1px solid rgba(75,122,82,.28);
+  background:linear-gradient(135deg,#eaf6fb,#ffffff);
+  border:1px solid rgba(13,127,163,.25);
 }
-.stop.stay::before{border-color:var(--matcha)}
+.stop.stay::before{border-color:var(--teal)}
 .stay-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.stop-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
+.stop-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  margin-bottom:4px;
+}
 .stop-top-l{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
 .stop-edit-btn{
-  appearance:none;border:1px solid var(--line);background:var(--surface-2);color:var(--brand-d);
-  border-radius:10px;padding:4px 10px;min-height:32px;font:inherit;font-size:.76rem;font-weight:700;
-  cursor:pointer;flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;
+  appearance:none;
+  border:1px solid var(--line);
+  background:var(--surface-2);
+  color:var(--sea-d);
+  border-radius:10px;
+  padding:4px 10px;
+  min-height:32px;
+  font:inherit;
+  font-size:.76rem;
+  font-weight:700;
+  cursor:pointer;
+  flex:0 0 auto;
+  display:inline-flex;align-items:center;gap:4px;
   transition:background .15s ease,transform .12s ease;
 }
-.stop-edit-btn:hover{background:var(--brand-l)}
+.stop-edit-btn:hover{background:var(--sea-l)}
 .stop-edit-btn:active{transform:scale(.95)}
 .fab{
-  position:fixed;right:24px;bottom:28px;z-index:35;border-radius:999px;
-  padding:12px 18px;min-height:48px;font-size:.92rem;
-  box-shadow:0 10px 24px -6px rgba(27,59,111,.52),0 2px 6px rgba(0,0,0,.14);
+  position:fixed;
+  right:24px;
+  bottom:28px;
+  z-index:35;
+  border-radius:999px;
+  padding:12px 18px;
+  min-height:48px;
+  font-size:.92rem;
+  box-shadow:0 10px 24px -6px rgba(11,110,153,.55),0 2px 6px rgba(0,0,0,.12);
 }
 .time-in{font-variant-numeric:tabular-nums;letter-spacing:.04em}
-.stop .time{font-weight:800;font-size:.86rem;color:var(--brand-d);font-variant-numeric:tabular-nums;letter-spacing:.01em}
-.stop.move .time{color:var(--red)}
-.stop .title{font-weight:800;font-size:.98rem;color:var(--ink);line-height:1.35;margin:2px 0 6px}
+.stop .time{
+  font-weight:800;
+  font-size:.86rem;
+  color:var(--sea-d);
+  font-variant-numeric:tabular-nums;
+  letter-spacing:.01em;
+}
+.stop.move .time{color:#c24b32}
+.stop .title{
+  font-weight:800;
+  font-size:.98rem;
+  color:var(--ink);
+  line-height:1.35;
+  margin:2px 0 6px;
+}
 .stop .badges{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .stop .mode{
-  display:inline-flex;align-items:center;gap:4px;font-size:.76rem;font-weight:700;
-  background:var(--red-soft);color:var(--red);border-radius:999px;padding:3px 10px;
+  display:inline-flex;align-items:center;gap:4px;
+  font-size:.76rem;font-weight:700;
+  background:var(--coral-soft);color:#b94228;
+  border-radius:999px;padding:3px 10px;
 }
-.stop:not(.move) .mode{background:var(--brand-l);color:var(--brand-d)}
+.stop:not(.move) .mode{background:var(--sea-l);color:var(--sea-d)}
 .stop .dur{
-  display:inline-flex;align-items:center;gap:4px;font-size:.75rem;font-weight:700;
-  background:var(--bg);color:var(--ink-2);border-radius:999px;padding:3px 9px;
+  display:inline-flex;align-items:center;gap:4px;
+  font-size:.75rem;font-weight:700;
+  background:var(--bg);color:var(--ink-2);
+  border-radius:999px;padding:3px 9px;
 }
-.stop .detail{font-size:.85rem;color:var(--ink-2);margin-top:8px;word-break:break-word;line-height:1.55;white-space:pre-line}
+.stop .detail{
+  font-size:.85rem;
+  color:var(--ink-2);
+  margin-top:8px;
+  word-break:break-word;
+  line-height:1.55;
+}
 .stop .note{
-  font-size:.82rem;background:var(--sand);border-left:3px solid #d99b38;
-  border-radius:0 10px 10px 0;padding:8px 11px;margin-top:8px;color:#5c4518;white-space:pre-line;
+  font-size:.82rem;
+  background:var(--sand);
+  border-left:3px solid #e6a941;
+  border-radius:0 10px 10px 0;
+  padding:8px 11px;
+  margin-top:8px;
+  color:#5c4518;
 }
 
 /* ===== Link Preview & Gallery ===== */
 .gallery{display:flex;gap:8px;overflow-x:auto;margin-top:10px;padding-bottom:2px}
 .gallery img,.thumb img{
-  width:112px;height:86px;object-fit:cover;border-radius:12px;border:1px solid var(--line);
-  background:var(--brand-l);cursor:zoom-in;flex:0 0 auto;transition:transform .15s ease;
+  width:96px;height:74px;object-fit:cover;
+  border-radius:12px;border:1px solid var(--line);
+  background:var(--sea-l);cursor:zoom-in;flex:0 0 auto;
+  transition:transform .15s ease;
 }
 .gallery img:hover{transform:scale(1.03)}
 .lcard{
-  display:flex;gap:10px;max-width:100%;min-width:0;border:1px solid var(--line);
-  border-radius:14px;overflow:hidden;margin-top:10px;text-decoration:none;color:inherit;
-  background:var(--surface);transition:border-color .15s ease,transform .15s ease;
+  display:flex;gap:10px;
+  max-width:100%;min-width:0;
+  border:1px solid var(--line);
+  border-radius:14px;overflow:hidden;
+  margin-top:10px;text-decoration:none;color:inherit;
+  background:var(--surface);
+  transition:border-color .15s ease,transform .15s ease;
 }
-.lcard:hover{border-color:rgba(27,59,111,.35)}
+.lcard:hover{border-color:rgba(13,127,163,.35)}
 .lcard .lim{
-  width:78px;min-height:66px;flex:0 0 78px;background:var(--brand-l) center/cover no-repeat;
-  display:flex;align-items:center;justify-content:center;font-size:1.35rem;
+  width:78px;min-height:66px;flex:0 0 78px;
+  background:var(--sea-l) center/cover no-repeat;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.35rem;
 }
 .lcard .lbody{padding:8px 10px 8px 0;min-width:0;flex:1;display:flex;flex-direction:column;justify-content:center}
 .lcard .lt{font-weight:700;font-size:.84rem;line-height:1.3;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .lcard .ld{font-size:.76rem;color:var(--muted);margin-top:2px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical}
-.lcard .ls{font-size:.73rem;color:var(--brand);margin-top:3px;display:flex;align-items:center;gap:4px;white-space:nowrap;overflow:hidden;font-weight:600}
+.lcard .ls{font-size:.73rem;color:var(--sea);margin-top:3px;display:flex;align-items:center;gap:4px;white-space:nowrap;overflow:hidden;font-weight:600}
 .lcard .ls img{width:13px;height:13px;border-radius:3px}
 
 /* ===== Forms & Buttons ===== */
 form.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;align-items:end}
 label{font-size:.78rem;font-weight:700;color:var(--muted);display:block;margin-bottom:4px}
 input,select,textarea{
-  width:100%;padding:11px 12px;border-radius:12px;border:1.5px solid var(--line-s);
-  font:inherit;font-size:16px;background:var(--surface-2);color:var(--ink);
+  width:100%;
+  padding:11px 12px;
+  border-radius:12px;
+  border:1.5px solid var(--line-s);
+  font:inherit;
+  font-size:16px; /* prevents iOS Safari auto-zoom */
+  background:var(--surface-2);
+  color:var(--ink);
   transition:border-color .15s ease,background .15s ease,box-shadow .15s ease;
 }
 input:focus,select:focus,textarea:focus{
-  outline:none;border-color:var(--brand);background:var(--surface);
-  box-shadow:0 0 0 3px rgba(27,59,111,.14);
+  outline:none;
+  border-color:var(--sea);
+  background:var(--surface);
+  box-shadow:0 0 0 3px rgba(13,127,163,.15);
 }
 input:disabled{opacity:.68;cursor:not-allowed}
 textarea{min-height:72px;resize:vertical}
 
 .btn{
-  appearance:none;border:0;border-radius:12px;padding:11px 16px;min-height:44px;
-  font:inherit;font-weight:700;font-size:.88rem;cursor:pointer;
-  background:linear-gradient(145deg,#214785,#163260);color:#fff;
+  appearance:none;
+  border:0;
+  border-radius:12px;
+  padding:11px 16px;
+  min-height:44px;
+  font:inherit;
+  font-weight:700;
+  font-size:.88rem;
+  cursor:pointer;
+  background:linear-gradient(145deg,#0f86ab,#0b6b8c);
+  color:#fff;
   display:inline-flex;align-items:center;justify-content:center;gap:6px;
-  box-shadow:0 4px 12px -4px rgba(27,59,111,.48);
+  box-shadow:0 4px 12px -4px rgba(13,127,163,.5);
   transition:transform .12s ease,filter .15s ease;
 }
-.btn:hover{filter:brightness(1.06)}
+.btn:hover{filter:brightness(1.05)}
 .btn:active{transform:scale(.97)}
 .btn:disabled{opacity:.6;cursor:not-allowed}
-.btn.ghost{background:var(--brand-l);color:var(--brand-d);box-shadow:none}
-.btn.danger{background:var(--danger-bg);color:var(--danger);box-shadow:none}
-.btn.sm{padding:6px 12px;min-height:34px;font-size:.8rem;border-radius:10px}
-.cur-seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--surface-2);padding:4px;border-radius:12px;border:1.5px solid var(--line-s)}
-.cur-seg button{
-  appearance:none;border:0;background:transparent;color:var(--muted);
-  padding:8px 6px;border-radius:9px;font:inherit;font-size:.84rem;font-weight:700;cursor:pointer;
-  transition:all .15s ease;
+.btn.ghost{
+  background:var(--sea-l);
+  color:var(--sea-d);
+  box-shadow:none;
 }
-.cur-seg button.active{background:var(--brand);color:#fff;box-shadow:0 2px 8px -2px rgba(27,59,111,.45)}
-.amt-hint{font-size:.76rem;font-weight:600;color:var(--brand-d);margin-top:4px;min-height:1.1em}
+.btn.danger{
+  background:var(--danger-bg);
+  color:var(--danger);
+  box-shadow:none;
+}
+.btn.sm{
+  padding:6px 12px;
+  min-height:34px;
+  font-size:.8rem;
+  border-radius:10px;
+}
+.cur-seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--surface-2);padding:4px;border-radius:12px;border:1.5px solid var(--line-s)}
+.cur-seg button{appearance:none;border:0;background:transparent;color:var(--muted);padding:8px 6px;border-radius:9px;font:inherit;font-size:.84rem;font-weight:700;cursor:pointer;transition:all .15s ease}
+.cur-seg button.active{background:var(--sea);color:#fff;box-shadow:0 2px 8px -2px rgba(13,127,163,.45)}
+.amt-hint{font-size:.76rem;font-weight:600;color:var(--sea-d);margin-top:4px;min-height:1.1em}
+.edit-actions{display:none;gap:8px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.editing .edit-actions{display:flex}
 
 /* ===== Budget Summary & Tables ===== */
 .rate-bar{
@@ -721,12 +791,27 @@ textarea{min-height:72px;resize:vertical}
 .rate-bar input{width:110px;padding:7px 10px;min-height:38px}
 .sum{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .sum .box{
-  background:var(--surface-2);border:1px solid var(--line);border-radius:16px;
-  padding:12px 14px;font-size:.78rem;font-weight:700;color:var(--muted);
+  background:var(--surface-2);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:12px 14px;
+  font-size:.78rem;
+  font-weight:700;
+  color:var(--muted);
 }
-.sum .box b{font-size:1.22rem;font-weight:800;color:var(--ink);display:block;margin-top:3px;font-variant-numeric:tabular-nums}
-.sum .box.hi{background:linear-gradient(145deg,var(--brand-l),var(--surface));border-color:rgba(27,59,111,.22)}
-.sum .box.hi b{color:var(--brand-d)}
+.sum .box b{
+  font-size:1.22rem;
+  font-weight:800;
+  color:var(--ink);
+  display:block;
+  margin-top:3px;
+  font-variant-numeric:tabular-nums;
+}
+.sum .box.hi{
+  background:linear-gradient(145deg,#e8f6fa,#f5fcfe);
+  border-color:rgba(13,127,163,.22);
+}
+.sum .box.hi b{color:var(--sea-d)}
 
 .tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:4px}
 table{width:100%;border-collapse:collapse;font-size:.86rem}
@@ -738,40 +823,72 @@ td.num,th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-n
 
 /* ===== Packing Checklist ===== */
 .progress-wrap{display:flex;align-items:center;gap:10px;margin:4px 0 10px}
-.progress{flex:1;height:10px;background:var(--brand-l);border-radius:999px;overflow:hidden}
-.progress div{height:100%;background:linear-gradient(90deg,var(--brand),var(--matcha));width:0;border-radius:999px;transition:width .28s ease}
-.item{display:flex;align-items:center;gap:10px;padding:10px 4px;border-bottom:1px solid var(--line)}
+.progress{flex:1;height:10px;background:var(--sea-l);border-radius:999px;overflow:hidden}
+.progress div{height:100%;background:linear-gradient(90deg,var(--sea),var(--teal));width:0;border-radius:999px;transition:width .28s ease}
+.item{
+  display:flex;align-items:center;gap:10px;
+  padding:10px 4px;
+  border-bottom:1px solid var(--line);
+}
 .item:last-child{border-bottom:0}
-.item input[type=checkbox]{width:22px;height:22px;flex:0 0 auto;accent-color:var(--brand);cursor:pointer}
-.item .name{flex:1;word-break:break-word;font-size:.93rem;font-weight:500;color:var(--ink);margin:0;cursor:pointer}
+.item input[type=checkbox]{
+  width:22px;height:22px;flex:0 0 auto;
+  accent-color:var(--sea);
+  cursor:pointer;
+}
+.item .name{
+  flex:1;word-break:break-word;
+  font-size:.93rem;font-weight:500;color:var(--ink);
+  margin:0;cursor:pointer;
+}
 .item.done .name{text-decoration:line-through;color:var(--muted)}
 
 /* ===== Sync Banner & Status ===== */
 .sync{
-  font-size:.84rem;font-weight:600;padding:11px 14px;border-radius:14px;
-  background:var(--warn-bg);color:var(--warn-ink);margin:0 0 14px;
+  font-size:.84rem;font-weight:600;
+  padding:11px 14px;border-radius:14px;
+  background:var(--warn-bg);color:var(--warn-ink);
+  margin:0 0 14px;
   border:1px solid rgba(180,120,0,.16);
 }
-.sync.on{background:var(--ok-bg);color:var(--ok);border-color:rgba(62,115,70,.24)}
+.sync.on{
+  background:var(--ok-bg);color:var(--ok);
+  border-color:rgba(15,143,99,.22);
+}
 .msg{min-height:1.2em;font-size:.84rem;font-weight:600;color:var(--danger);margin-top:6px}
-code{background:var(--brand-l);color:var(--brand-d);padding:2px 6px;border-radius:6px;font-size:.85em;word-break:break-all}
+code{background:var(--sea-l);color:var(--sea-d);padding:2px 6px;border-radius:6px;font-size:.85em;word-break:break-all}
 
-footer{text-align:center;font-size:.76rem;color:var(--muted);padding:18px 16px 28px}
+footer{
+  text-align:center;
+  font-size:.76rem;
+  color:var(--muted);
+  padding:18px 16px 28px;
+}
 
 /* ===== Modals / Bottom Sheets ===== */
 dialog{
-  border:0;border-radius:24px;padding:0;width:min(560px,94vw);max-height:88dvh;
-  overflow-x:hidden;color:var(--ink);background:var(--surface);
-  box-shadow:0 24px 60px -12px rgba(14,24,46,.45);
+  border:0;
+  border-radius:24px;
+  padding:0;
+  width:min(560px,94vw);
+  max-height:88dvh;
+  overflow-x:hidden;
+  color:var(--ink);
+  background:var(--surface);
+  box-shadow:0 24px 60px -12px rgba(7,35,52,.42);
 }
-dialog::backdrop{background:rgba(12,20,36,.52);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+dialog::backdrop{
+  background:rgba(9,25,38,.52);
+  backdrop-filter:blur(5px);
+  -webkit-backdrop-filter:blur(5px);
+}
 dialog form{padding:20px;display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
 dialog form>*{min-width:0}
 dialog h2{margin:0;color:var(--ink);font-size:1.1rem;font-weight:800}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 .two>*{min-width:0}
 .chk{display:flex;align-items:center;gap:8px;font-size:.9rem;font-weight:600;color:var(--ink);margin:0}
-.chk input{width:20px;height:20px;accent-color:var(--brand)}
+.chk input{width:20px;height:20px;accent-color:var(--sea)}
 .attach{border:1.5px dashed var(--line-s);border-radius:16px;padding:12px;background:var(--surface-2);min-width:0;max-width:100%}
 .attach h3{margin:0 0 8px;font-size:.88rem;color:var(--ink)}
 .inline{display:flex;gap:8px;min-width:0}.inline input{flex:1;min-width:0}
@@ -780,41 +897,41 @@ dialog h2{margin:0;color:var(--ink);font-size:1.1rem;font-weight:800}
 .thumb img,.vjw-card img{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 .vjw-card.sortable img{touch-action:pan-y}
 .thumb.dragging,.vjw-card.dragging{opacity:.35;transform:scale(.95);cursor:grabbing}
-.thumb.drag-over,.vjw-card.drag-over{outline:2.5px dashed var(--brand);outline-offset:2px;border-radius:14px}
+.thumb.drag-over,.vjw-card.drag-over{outline:2.5px dashed var(--sea);outline-offset:2px;border-radius:14px}
 .vjw-card.sortable{cursor:grab;user-select:none;-webkit-user-select:none;transition:transform .14s ease,opacity .14s ease}
 .drag-hint{font-size:.75rem;color:var(--muted);margin-top:6px}
-.drag-ghost{position:fixed;pointer-events:none;z-index:99999;opacity:.9;transform:scale(1.06);box-shadow:0 16px 36px rgba(15,23,42,.35);border-radius:14px;overflow:hidden;background:var(--surface)}
-/* ===== v18 Flagship Features CSS ===== */
+.drag-ghost{position:fixed;pointer-events:none;z-index:99999;opacity:.9;transform:scale(1.06);box-shadow:0 16px 36px rgba(10,55,82,.35);border-radius:14px;overflow:hidden;background:var(--surface)}
+/* ===== v16 Flagship Features CSS ===== */
 .day-summary-head{align-items:flex-start;flex-wrap:wrap}
 .day-head-r{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}
-.wx-pill{display:inline-flex;align-items:center;gap:6px;font-size:.84rem;font-weight:800;padding:5px 12px;border-radius:999px;background:linear-gradient(135deg,var(--brand),var(--brand-d));color:#fff;box-shadow:0 4px 12px -4px rgba(27,59,111,.45);white-space:nowrap}
-html[data-theme="dark"] .wx-pill{background:linear-gradient(135deg,#3b64b3,#284785);color:#fff}
+.wx-pill{display:inline-flex;align-items:center;gap:6px;font-size:.84rem;font-weight:800;padding:5px 12px;border-radius:999px;background:linear-gradient(135deg,var(--sea),var(--sea-d));color:#fff;box-shadow:0 4px 12px -4px rgba(10,126,164,.45);white-space:nowrap}
+html[data-theme="dark"] .wx-pill{background:linear-gradient(135deg,#0ea5e9,#0284c7);color:#fff}
 .wx-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px}
 .wx-row:empty{display:none}
-.wx-rain{display:inline-flex;align-items:center;gap:4px;font-size:.78rem;font-weight:700;padding:5px 11px;border-radius:999px;border:0;background:rgba(108,82,168,.16);color:#5a3f9c;cursor:pointer}
-html[data-theme="dark"] .wx-rain{background:rgba(196,181,253,.22);color:#d4c7ff}
-.stop.is-now{border-color:var(--ok);box-shadow:inset 0 0 0 1px var(--ok),0 0 0 4px rgba(62,115,70,.14)}
-.stop.is-now::before{box-shadow:0 0 0 4px var(--bg),0 0 0 7px rgba(62,115,70,.38)}
-.stop.is-next{border-color:var(--red);box-shadow:inset 0 0 0 .5px var(--red),var(--shadow-sm)}
+.wx-rain{display:inline-flex;align-items:center;gap:4px;font-size:.78rem;font-weight:700;padding:5px 11px;border-radius:999px;border:0;background:rgba(124,58,237,.16);color:#5b21b6;cursor:pointer}
+html[data-theme="dark"] .wx-rain{background:rgba(167,139,250,.22);color:#c4b5fd}
+.stop.is-now{border-color:var(--ok);box-shadow:inset 0 0 0 1px var(--ok),0 0 0 4px rgba(15,143,99,.14)}
+.stop.is-now::before{box-shadow:0 0 0 4px var(--bg),0 0 0 7px rgba(15,143,99,.38)}
+.stop.is-next{border-color:var(--coral);box-shadow:inset 0 0 0 .5px var(--coral),var(--shadow-sm)}
 .live-badge{display:inline-flex;align-items:center;gap:4px;font-size:.72rem;font-weight:800;padding:2px 8px;border-radius:999px}
 .live-badge.now{background:var(--ok-bg);color:var(--ok)}
-.live-badge.next{background:var(--red-soft);color:var(--red)}
+.live-badge.next{background:var(--coral-soft);color:var(--coral)}
 .hl-flash{animation:hlPulse 1.8s ease}
-@keyframes hlPulse{0%,100%{box-shadow:var(--shadow-sm)}25%,65%{box-shadow:0 0 0 4px var(--brand),0 8px 24px rgba(27,59,111,.35)}}
+@keyframes hlPulse{0%,100%{box-shadow:var(--shadow-sm)}25%,65%{box-shadow:0 0 0 4px var(--sea),0 8px 24px rgba(10,126,164,.35)}}
 .stop-acts{display:flex;align-items:center;gap:5px;flex:0 0 auto}
 .chip-row{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
 .chip-btn{appearance:none;border:1px solid var(--line-s);background:var(--surface-2);color:var(--ink-2);padding:5px 11px;border-radius:999px;font:inherit;font-size:.78rem;font-weight:700;cursor:pointer;transition:all .15s ease}
-.chip-btn.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+.chip-btn.active{background:var(--sea);color:#fff;border-color:var(--sea)}
 .settle-box{margin-top:12px;display:grid;gap:8px}
 .settle-item{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 12px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);font-size:.86rem;font-weight:700}
 .settle-item.done{opacity:.58;text-decoration:line-through}
 .calc-card summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;font-weight:800;font-size:.96rem;color:var(--ink);user-select:none}
 .calc-card summary::-webkit-details-marker{display:none}
-.calc-out{font-size:1.12rem;font-weight:800;color:var(--brand-d);padding:8px 12px;border-radius:12px;background:var(--brand-l);text-align:center;font-variant-numeric:tabular-nums}
+.calc-out{font-size:1.12rem;font-weight:800;color:var(--sea-d);padding:8px 12px;border-radius:12px;background:var(--sea-l);text-align:center;font-variant-numeric:tabular-nums}
 .search-list{display:grid;gap:8px;max-height:55dvh;overflow-y:auto;margin-top:4px}
 .search-item{text-align:left;width:100%;appearance:none;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);border-radius:14px;padding:10px 12px;cursor:pointer;font:inherit;display:grid;gap:3px}
-.search-item:hover{border-color:var(--brand);background:var(--brand-l)}
-.search-meta{font-size:.73rem;font-weight:800;color:var(--brand)}
+.search-item:hover{border-color:var(--sea);background:var(--sea-l)}
+.search-meta{font-size:.73rem;font-weight:800;color:var(--sea)}
 .search-title{font-size:.92rem;font-weight:800;color:var(--ink)}
 .search-sub{font-size:.78rem;color:var(--muted);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 #bigCardDlg{width:100vw;height:100dvh;max-width:100vw;max-height:100dvh;margin:0;padding:0;border-radius:0;background:#ffffff;color:#111827}
@@ -828,21 +945,21 @@ html[data-theme="dark"] .wx-rain{background:rgba(196,181,253,.22);color:#d4c7ff}
 #toastBar{position:fixed;left:50%;bottom:calc(82px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(20px);z-index:9999;background:rgba(15,23,42,.94);color:#fff;padding:10px 14px;border-radius:999px;font-size:.84rem;font-weight:700;display:flex;align-items:center;gap:10px;box-shadow:0 12px 32px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;max-width:calc(100vw - 24px)}
 #toastBar.show{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0)}
 #toastBar button{appearance:none;border:0;background:#fbbf24;color:#111827;font:inherit;font-size:.8rem;font-weight:800;padding:5px 12px;border-radius:999px;cursor:pointer;white-space:nowrap}
-/* ===== v24: 採買清單 / PDF 列印 / 新版更新提示 ===== */
+/* ===== v22: 採買清單 / PDF 列印 / 新版更新提示 ===== */
 .sub-seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--surface);padding:5px;border-radius:16px;border:1px solid var(--line);margin-bottom:12px;box-shadow:var(--shadow-sm)}
 .sub-seg button{appearance:none;border:0;background:transparent;color:var(--muted);padding:10px 8px;border-radius:12px;font:inherit;font-size:.88rem;font-weight:800;cursor:pointer;transition:all .15s ease}
-.sub-seg button.active{background:var(--brand);color:#fff;box-shadow:0 4px 12px -4px rgba(27,59,111,.45)}
+.sub-seg button.active{background:var(--sea);color:#fff;box-shadow:0 4px 12px -4px rgba(10,126,164,.45)}
 .shop-item{display:flex;gap:10px;align-items:flex-start;padding:12px 4px;border-bottom:1px solid var(--line)}
 .shop-item:last-child{border-bottom:0}
-.shop-item input[type=checkbox]{width:22px;height:22px;margin-top:2px;flex:0 0 auto;accent-color:var(--brand);cursor:pointer}
-.shop-thumb{width:58px;height:58px;object-fit:cover;border-radius:10px;border:1px solid var(--line);flex:0 0 58px;cursor:zoom-in;background:var(--brand-l)}
+.shop-item input[type=checkbox]{width:22px;height:22px;margin-top:2px;flex:0 0 auto;accent-color:var(--sea);cursor:pointer}
+.shop-thumb{width:58px;height:58px;object-fit:cover;border-radius:10px;border:1px solid var(--line);flex:0 0 58px;cursor:zoom-in;background:var(--sea-l)}
 .shop-body{flex:1;min-width:0}
 .shop-title{font-weight:800;font-size:.94rem;color:var(--ink);word-break:break-word}
 .shop-item.done .shop-title{text-decoration:line-through;color:var(--muted)}
 .shop-meta{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px;font-size:.76rem}
 .shop-note{font-size:.8rem;color:var(--muted);margin-top:4px;white-space:pre-line}
 .shop-acts{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
-#updateBar{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:9998;background:linear-gradient(135deg,#1b3b6f,#274d8a);color:#fff;padding:10px 14px;border-radius:18px;font-size:.82rem;font-weight:700;display:flex;align-items:center;gap:10px;box-shadow:0 12px 32px rgba(0,0,0,.38);border:1px solid rgba(255,255,255,.25);width:min(520px,calc(100vw - 24px))}
+#updateBar{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:9998;background:linear-gradient(135deg,#074b6b,#0b6e99);color:#fff;padding:10px 14px;border-radius:18px;font-size:.82rem;font-weight:700;display:flex;align-items:center;gap:10px;box-shadow:0 12px 32px rgba(0,0,0,.38);border:1px solid rgba(255,255,255,.25);width:min(520px,calc(100vw - 24px))}
 #updateBar .ub-txt{flex:1;min-width:0;line-height:1.4}
 #updateBar .ub-notes{display:block;font-size:.75rem;font-weight:500;color:rgba(255,255,255,.9);margin-top:3px;white-space:pre-line;max-height:110px;overflow-y:auto}
 #updateBar .ub-acts{display:flex;align-items:center;gap:6px;flex:0 0 auto}
@@ -851,15 +968,21 @@ html[data-theme="dark"] .wx-rain{background:rgba(196,181,253,.22);color:#d4c7ff}
 .ai-out{background:var(--surface-2);border:1px solid var(--line);border-radius:16px;padding:14px 16px;font-size:.88rem;line-height:1.7;color:var(--ink);max-height:55dvh;overflow-y:auto;word-break:break-word}
 .ai-out p{margin:0 0 8px}
 .ai-out p:last-child,.ai-out ul:last-child{margin-bottom:0}
-.ai-out h4{margin:12px 0 6px;font-size:.94rem;font-weight:800;color:var(--brand-d);padding-bottom:3px;border-bottom:1px solid var(--line)}
+.ai-out h4{margin:12px 0 6px;font-size:.94rem;font-weight:800;color:var(--sea-d);padding-bottom:3px;border-bottom:1px solid var(--line)}
 .ai-out h4:first-child{margin-top:0}
 .ai-out ul{margin:4px 0 10px;padding-left:18px}
 .ai-out li{margin:4px 0;color:var(--ink-2)}
-.ai-out li::marker{color:var(--red)}
+.ai-out li::marker{color:var(--coral)}
 .ai-out strong{color:var(--ink);font-weight:800}
-.ai-target{font-size:.82rem;font-weight:700;color:var(--brand-d);background:var(--brand-l);padding:7px 11px;border-radius:10px}
-.ai-q-bubble{margin:12px 0 8px;padding:8px 12px;border-radius:12px;background:var(--brand);color:#fff;font-size:.84rem;font-weight:700}
+.ai-target{font-size:.82rem;font-weight:700;color:var(--sea-d);background:var(--sea-l);padding:7px 11px;border-radius:10px}
+.ai-q-bubble{margin:12px 0 8px;padding:8px 12px;border-radius:12px;background:var(--sea);color:#fff;font-size:.84rem;font-weight:700}
 .ai-q-bubble:first-child{margin-top:0}
+.ai-q-bubble img{display:block;max-width:160px;max-height:120px;border-radius:8px;margin-top:6px;object-fit:cover}
+.ai-img-prev{display:flex;align-items:center;gap:8px;font-size:.78rem;color:var(--sea-d);background:var(--sea-l);padding:6px 10px;border-radius:10px}
+.ai-img-prev img{width:40px;height:40px;object-fit:cover;border-radius:7px;border:1px solid var(--line)}
+.ai-fab{position:fixed;left:24px;bottom:28px;z-index:35;border-radius:999px;padding:11px 16px;min-height:46px;font-size:.88rem;box-shadow:0 10px 24px -6px rgba(11,110,153,.48),0 2px 6px rgba(0,0,0,.14)}
+.ai-fab.has-chat{background:linear-gradient(135deg,#0ea5e9,#074b6b);box-shadow:0 0 0 3px rgba(74,222,128,.45),0 10px 24px -6px rgba(11,110,153,.55)}
+@media (max-width:680px){.ai-fab{left:14px;bottom:calc(var(--nav-h) + env(safe-area-inset-bottom,0px) + 14px);padding:10px 14px;font-size:.84rem}}
 #printSheet{display:none}
 @media print{
   body>*:not(#printSheet){display:none!important}
@@ -867,11 +990,11 @@ html[data-theme="dark"] .wx-rain{background:rgba(196,181,253,.22);color:#d4c7ff}
   #printSheet{display:block!important;font-family:"Noto Sans TC",sans-serif;color:#111;padding:12px}
   #printSheet h1{font-size:18pt;margin:0 0 4px}
   #printSheet .ps-sub{font-size:10pt;color:#444;margin-bottom:12px}
-  #printSheet h2{font-size:13pt;margin:16px 0 6px;padding-bottom:3px;border-bottom:1.5px solid #1b3b6f;color:#1b3b6f;page-break-after:avoid}
+  #printSheet h2{font-size:13pt;margin:16px 0 6px;padding-bottom:3px;border-bottom:1.5px solid #0b6e99;color:#0b6e99;page-break-after:avoid}
   #printSheet .ps-day{margin-bottom:14px}
-  #printSheet .ps-stop{border:1px solid #ddd;border-left:3px solid #1b3b6f;border-radius:6px;padding:6px 9px;margin-bottom:6px;page-break-inside:avoid}
-  #printSheet .ps-stop.move{border-left-color:#c83e37;background:#fafafa}
-  #printSheet .ps-stop.bak{border-left-style:dashed;border-left-color:#6e52b5}
+  #printSheet .ps-stop{border:1px solid #ddd;border-left:3px solid #0b6e99;border-radius:6px;padding:6px 9px;margin-bottom:6px;page-break-inside:avoid}
+  #printSheet .ps-stop.move{border-left-color:#f06a4d;background:#fafafa}
+  #printSheet .ps-stop.bak{border-left-style:dashed;border-left-color:#7c3aed}
   #printSheet .ps-t{font-weight:700;font-size:9.5pt}
   #printSheet .ps-d{font-size:8.8pt;color:#333;margin-top:2px;white-space:pre-line}
   #printSheet .ps-n{font-size:8.5pt;color:#664d03;background:#fff8e1;padding:3px 6px;margin-top:3px;border-radius:4px;white-space:pre-line}
@@ -880,16 +1003,11 @@ html[data-theme="dark"] .wx-rain{background:rgba(196,181,253,.22);color:#d4c7ff}
   #printSheet th{background:#f1f5f9}
 }
 .thumb button.x,.lrow button.x{
-  position:absolute;top:-7px;right:-7px;width:26px;height:26px;border-radius:50%;
-  border:2px solid var(--surface);background:var(--danger);color:#fff;font-weight:700;cursor:pointer;
+  position:absolute;top:-7px;right:-7px;width:26px;height:26px;
+  border-radius:50%;border:2px solid var(--surface);
+  background:var(--danger);color:#fff;font-weight:700;cursor:pointer;
   display:flex;align-items:center;justify-content:center;font-size:.75rem;
 }
-.thumb-mv{display:flex;gap:4px;width:100%;justify-content:center}
-.thumb-mv button{
-  appearance:none;border:1px solid var(--line-s);background:var(--surface);color:var(--brand-d);
-  border-radius:8px;padding:3px 9px;font:inherit;font-size:.72rem;font-weight:800;cursor:pointer;line-height:1.2;
-}
-.thumb-mv button:disabled{opacity:.35;cursor:default}
 .lrow input{margin-top:6px;font-size:.86rem;padding:8px 10px}
 
 /* ===== Mobile First Polish (Phone Viewport) ===== */
@@ -897,37 +1015,48 @@ html[data-theme="dark"] .wx-rain{background:rgba(196,181,253,.22);color:#d4c7ff}
   body{padding-bottom:calc(var(--nav-h) + env(safe-area-inset-bottom,0px) + 12px)}
   header.hero{padding:calc(14px + env(safe-area-inset-top,0px)) 16px 34px}
   .hero-inner{flex-direction:column;gap:10px}
-  .hero-actions{width:100%;justify-content:flex-start}
-  header.hero h1{font-size:1.25rem}
-  header.hero p{font-size:.79rem}
+  .hero-tools{width:100%;justify-content:flex-start;flex-wrap:wrap}
+  header.hero h1{font-size:1.28rem}
+  header.hero p{font-size:.8rem}
   nav.tabs{
-    position:fixed;top:auto;bottom:0;left:0;right:0;z-index:40;
-    background:rgba(255,253,249,.93);border-top:1px solid var(--line);border-bottom:0;
+    position:fixed;
+    top:auto;
+    bottom:0;left:0;right:0;
+    z-index:40;
+    background:rgba(255,255,255,.92);
+    border-top:1px solid var(--line);
+    border-bottom:0;
     padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));
-    box-shadow:0 -8px 24px -10px rgba(20,38,70,.16);
+    box-shadow:0 -8px 24px -10px rgba(10,45,70,.16);
   }
   .tabs-inner{gap:2px}
   nav.tabs button{
-    flex-direction:column;gap:3px;padding:6px 2px;min-height:52px;
-    border-radius:12px;font-size:.69rem;font-weight:700;
+    flex-direction:column;
+    gap:3px;
+    padding:6px 2px;
+    min-height:52px;
+    border-radius:12px;
+    font-size:.69rem;
+    font-weight:700;
   }
   nav.tabs button svg{width:20px;height:20px}
-  nav.tabs button.active{background:var(--brand-l);color:var(--brand-d);box-shadow:none}
+  nav.tabs button.active{
+    background:var(--sea-l);
+    color:var(--sea-d);
+    box-shadow:none;
+  }
   main{padding:12px 12px 24px}
   .card{padding:15px;border-radius:20px}
-  .days{
-    display:flex;overflow-x:auto;gap:7px;padding:2px 2px 6px;
-    -webkit-overflow-scrolling:touch;scrollbar-width:none;scroll-snap-type:x proximity;
-  }
-  .days::-webkit-scrollbar{display:none}
-  .days button{flex:0 0 auto;min-width:74px;padding:9px 8px;scroll-snap-align:center}
   .fab{right:14px;bottom:calc(var(--nav-h) + env(safe-area-inset-bottom,0px) + 14px);padding:11px 16px}
   .flight .t{font-size:1.52rem}
-  .kv{grid-template-columns:76px 1fr;gap:7px 10px}
+  .kv{grid-template-columns:78px 1fr;gap:7px 10px}
   form.row{grid-template-columns:1fr}
   dialog:not(#imgView){
-    margin:auto 0 0 0;width:100%;max-width:100%;
-    border-radius:24px 24px 0 0;max-height:90dvh;
+    margin:auto 0 0 0;
+    width:100%;
+    max-width:100%;
+    border-radius:24px 24px 0 0;
+    max-height:90dvh;
   }
   dialog:not(#imgView) form{padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}
 }
@@ -936,67 +1065,66 @@ html[data-theme="dark"] .wx-rain{background:rgba(196,181,253,.22);color:#d4c7ff}
   .sum{grid-template-columns:repeat(4,1fr)}
 }
 
-/* ===== Dark Mode (手動切換或自動跟隨系統) ===== */
+/* ===== Dark Mode (手動切換，預設為好閱讀的淺色模式) ===== */
 html[data-theme="dark"]{
-  --brand:#8ab4ff;
-  --brand-d:#bdd4ff;
-  --brand-l:rgba(138,180,255,.18);
-  --matcha:#7fd48b;
-  --matcha-bg:rgba(127,212,139,.18);
-  --bg:#111722;
-  --surface:#1a2232;
-  --surface-2:#232d40;
-  --sand:#332b18;
-  --red:#ff847b;
-  --red-soft:rgba(255,132,123,.18);
-  --ink:#f5f7fb;
-  --ink-2:#d5deeb;
-  --muted:#a5b2c7;
-  --line:rgba(189,212,255,.15);
-  --line-s:rgba(189,212,255,.25);
-  --ok:#7fd48b;
-  --ok-bg:rgba(127,212,139,.18);
-  --warn-bg:rgba(245,158,11,.18);
-  --warn-ink:#fde073;
+  --sea:#38bdf8;
+  --sea-d:#7dd3fc;
+  --sea-l:rgba(56,189,248,.14);
+  --bg:#0b1520;
+  --surface:#132232;
+  --surface-2:#192c40;
+  --sand:#2c2414;
+  --coral:#fb8367;
+  --coral-soft:rgba(251,131,103,.16);
+  --ink:#edf4fa;
+  --ink-2:#c1d3e3;
+  --muted:#8aa2b8;
+  --line:rgba(148,195,228,.13);
+  --line-s:rgba(148,195,228,.22);
+  --ok:#34d399;
+  --ok-bg:rgba(16,185,129,.16);
+  --warn-bg:rgba(245,158,11,.16);
+  --warn-ink:#fcd34d;
   --danger:#fca5a5;
-  --danger-bg:rgba(255,132,123,.20);
-  --shadow:0 10px 28px -8px rgba(0,0,0,.48);
-  --shadow-sm:0 4px 12px -4px rgba(0,0,0,.38);
+  --danger-bg:rgba(239,68,68,.18);
+  --shadow:0 10px 28px -8px rgba(0,0,0,.45);
+  --shadow-sm:0 4px 12px -4px rgba(0,0,0,.35);
 }
-html[data-theme="dark"] nav.tabs{background:rgba(17,23,34,.94)}
-html[data-theme="dark"] .jr-day{background:#2d5196;color:#fff}
-html[data-theme="dark"] .jr-note,html[data-theme="dark"] .stop .note,html[data-theme="dark"] .bstop .note{color:#f7dea6}
-html[data-theme="dark"] .stop.stay{background:linear-gradient(135deg,rgba(127,212,139,.18),#1a2232)}
-html[data-theme="dark"] .backup-box{background:linear-gradient(160deg,#221e38 0%,#1a2232 100%);border-color:rgba(196,181,253,.38)}
-html[data-theme="dark"] .backup-box summary{color:#d4c7ff}
-html[data-theme="dark"] .backup-box summary .b-cnt,html[data-theme="dark"] .bstop .mode{background:rgba(196,181,253,.20);color:#d4c7ff}
-html[data-theme="dark"] .bstop{border-color:rgba(196,181,253,.35)}
-html[data-theme="dark"] .bstop .time{color:#d4c7ff}
-html[data-theme="dark"] .days button.active{background:linear-gradient(145deg,#3b64b3,#284785);border-color:#8ab4ff;color:#fff}
-html[data-theme="dark"] .btn{background:linear-gradient(145deg,#3b64b3,#284785);color:#fff}
-html[data-theme="dark"] .sum .box.hi{background:linear-gradient(145deg,rgba(138,180,255,.18),rgba(127,212,139,.14))}
+html[data-theme="dark"] nav.tabs{background:rgba(15,28,42,.90)}
+html[data-theme="dark"] .card.stay{background:linear-gradient(160deg,#132232 0%,#153147 100%);border-color:rgba(56,189,248,.22)}
+html[data-theme="dark"] .stop.stay{background:linear-gradient(135deg,#153147,#132232)}
+html[data-theme="dark"] .stop .note,html[data-theme="dark"] .bstop .note{color:#f3d59b}
+html[data-theme="dark"] .backup-box{background:linear-gradient(160deg,#1c1830 0%,#132232 100%);border-color:rgba(167,139,250,.35)}
+html[data-theme="dark"] .backup-box summary{color:#c4b5fd}
+html[data-theme="dark"] .backup-box summary .b-cnt,html[data-theme="dark"] .bstop .mode{background:rgba(167,139,250,.18);color:#c4b5fd}
+html[data-theme="dark"] .bstop{border-color:rgba(167,139,250,.32)}
+html[data-theme="dark"] .bstop .time{color:#c4b5fd}
+html[data-theme="dark"] .days button.active{background:linear-gradient(145deg,#0ea5e9,#0284c7);border-color:#38bdf8;color:#fff}
+html[data-theme="dark"] .btn{background:linear-gradient(145deg,#0ea5e9,#0284c7);color:#fff}
+html[data-theme="dark"] .sum .box.hi{background:linear-gradient(145deg,rgba(56,189,248,.16),rgba(20,184,166,.12))}
 @media (max-width:680px){
-  html[data-theme="dark"] nav.tabs button.active{background:rgba(138,180,255,.20);color:#bdd4ff}
+  html[data-theme="dark"] nav.tabs button.active{background:rgba(56,189,248,.18);color:#7dd3fc}
 }
 </style>
+<script>try{if(localStorage.getItem("okinawa2026_v2_theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
 </head>
 <body>
 <header class="hero">
   <div class="hero-inner">
     <div class="hero-top">
-      <div class="hero-eyebrow">⛩️ KANSAI WIDE · 9D8N</div>
+      <div class="hero-eyebrow">🌺 OKINAWA · 4D3N</div>
       <div class="hero-top-r">
-        <button type="button" class="hero-pill" id="themeBtn" title="切換淺色／深色／自動模式">☀️ 淺色</button>
+        <button type="button" class="hero-pill icon-pill" id="themeToggle" aria-label="切換淺色／深色模式" title="切換淺色／深色模式">🌙</button>
         <button type="button" class="hero-pill" id="syncChip" title="前往共編設定">
           <span class="dot"></span><span id="syncChipText">本機</span>
         </button>
       </div>
     </div>
     <div>
-      <h1>拾叄回目-關西廣域~兩個老灰鴨自助9日旅遊手冊</h1>
-      <p>2027/01/21（四）– 01/29（五）｜和歌山・岡山・神戶・京都・滋賀・大阪</p>
+      <h1>沖繩四天三夜旅遊手冊</h1>
+      <p>2026/12/26（六）– 12/29（二）｜那霸｜2 人不自駕</p>
     </div>
-    <div class="hero-actions">
+    <div class="hero-tools">
       <button type="button" class="hero-pill on" id="jumpNowBtn" title="自動定位到目前進行中或下一站行程" hidden>📍 跳到現在</button>
       <button type="button" class="hero-pill" id="searchBtn" title="全手冊快速搜尋">🔍 搜尋</button>
     </div>
@@ -1043,29 +1171,29 @@ html[data-theme="dark"] .sum .box.hi{background:linear-gradient(145deg,rgba(138,
     <div class="card pass">
       <div class="pass-top">
         <div class="pass-meta">
-          <span class="flight-code">去程 · TIGERAIR IT 212</span>
-          <span class="flight-date">2027/01/21（四）</span>
+          <span class="flight-code">去程 · PEACH MM922</span>
+          <span class="flight-date">2026/12/26（六）</span>
         </div>
         <div class="flight">
           <div class="port">
-            <div class="t">14:40</div>
-            <div class="ap">TPE<small>桃園機場 T1</small></div>
+            <div class="t">09:45</div>
+            <div class="ap">TPE<small>桃園 T1</small></div>
           </div>
           <div class="flight-mid">
             <div class="flight-line">✈</div>
-            <div class="flight-dur">2h 15m</div>
+            <div class="flight-dur">2h 40m</div>
           </div>
           <div class="port arr">
-            <div class="t">17:55</div>
-            <div class="ap">KIX<small>關西機場 T1</small></div>
+            <div class="t">12:25</div>
+            <div class="ap">OKA<small>那霸機場</small></div>
           </div>
         </div>
       </div>
       <div class="pass-tear"></div>
       <div class="pass-bot">
         <ul class="tips">
-          <li>建議 <b>11:40 前</b>抵達桃園 T1 排隊報到（起飛前 2.5–3 小時）</li>
-          <li>抵達關西機場後先至 JR 綠色窗口兌換周遊券與劃位</li>
+          <li>櫃台起飛前 50 分鐘關櫃，建議 <b>07:30 前</b>抵達 T1</li>
+          <li>國際線須至櫃台辦理報到</li>
         </ul>
       </div>
     </div>
@@ -1073,29 +1201,29 @@ html[data-theme="dark"] .sum .box.hi{background:linear-gradient(145deg,rgba(138,
     <div class="card pass">
       <div class="pass-top">
         <div class="pass-meta">
-          <span class="flight-code ret">回程 · TIGERAIR IT 211</span>
-          <span class="flight-date">2027/01/29（五）</span>
+          <span class="flight-code ret">回程 · PEACH MM925</span>
+          <span class="flight-date">2026/12/29（二）</span>
         </div>
         <div class="flight">
           <div class="port">
-            <div class="t">11:30</div>
-            <div class="ap">KIX<small>關西機場 T1</small></div>
+            <div class="t">13:35</div>
+            <div class="ap">OKA<small>那霸機場</small></div>
           </div>
           <div class="flight-mid">
             <div class="flight-line">✈</div>
-            <div class="flight-dur">3h 20m</div>
+            <div class="flight-dur">1h 45m</div>
           </div>
           <div class="port arr">
-            <div class="t">13:50</div>
-            <div class="ap">TPE<small>桃園機場 T1</small></div>
+            <div class="t">14:20</div>
+            <div class="ap">TPE<small>桃園 T1</small></div>
           </div>
         </div>
       </div>
       <div class="pass-tear"></div>
       <div class="pass-bot">
         <ul class="tips">
-          <li>搭 07:29 JR 天王寺往關西空港（08:17 抵達，時間充裕）</li>
-          <li>免稅液體超過 100ml 須托運；行動電源務必隨身</li>
+          <li>建議 <b>11:00 前</b>抵達那霸機場</li>
+          <li>手提行李 7kg（含免稅品）；行動電源須隨身</li>
         </ul>
       </div>
     </div>
@@ -1127,7 +1255,7 @@ html[data-theme="dark"] .sum .box.hi{background:linear-gradient(145deg,rgba(138,
 
   <div class="card">
     <div class="card-head">
-      <h2><span class="sec-ico">📶</span>eSIM 啟用碼與使用教學（登入可見）</h2>
+      <h2><span class="sec-ico">📶</span>eSIM 啟用碼與 QR 截圖（登入可見）</h2>
       <button type="button" class="btn sm" id="addEsim" hidden>＋ 新增 eSIM</button>
     </div>
     <div id="esimBox"></div>
@@ -1135,129 +1263,50 @@ html[data-theme="dark"] .sum .box.hi{background:linear-gradient(145deg,rgba(138,
       <label class="btn ghost sm" style="margin:0;cursor:pointer">＋ 上傳 eSIM QR 截圖<input type="file" id="esimImgFile" accept="image/*" multiple hidden></label>
       <span class="muted" id="esimImgMsg" aria-live="polite" style="align-self:center;font-size:.8rem"></span>
     </div>
-    <details class="fold-box" style="margin-top:12px">
-      <summary><span>📱 eSIM 圖文教學（12 張步驟圖・點圖可放大至 500%）</span><span class="chev">▼</span></summary>
-      <div class="fold-body">
-        <p class="muted" style="margin:4px 0 8px;font-size:.8rem">整理自 Notion「173 一起上網」官方 iPhone 圖文教學（已排好步驟 1→12 正序，離線也能點開放大看細節）。</p>
-        <div class="guide-sec">① 出發前 1 鍵安裝（步驟 1–4）</div>
-        <div class="guide-grid">
-          <div class="guide-card" data-zoom="esim-guide-01.jpg?v=2"><img src="esim-guide-01.jpg?v=2" alt="步驟 1：開啟啟用信" loading="lazy"><div class="guide-cap">1. 開啟 173 啟用信</div></div>
-          <div class="guide-card" data-zoom="esim-guide-02.jpg?v=2"><img src="esim-guide-02.jpg?v=2" alt="步驟 2：長按 QR 加入 eSIM" loading="lazy"><div class="guide-cap">2. 長按 QR 加入 eSIM</div></div>
-          <div class="guide-card" data-zoom="esim-guide-03.jpg?v=2"><img src="esim-guide-03.jpg?v=2" alt="步驟 3：繼續並選只限數據" loading="lazy"><div class="guide-cap">3. 點繼續選「只限數據」</div></div>
-          <div class="guide-card" data-zoom="esim-guide-04.jpg?v=2"><img src="esim-guide-04.jpg?v=2" alt="步驟 4：確認 eSIM 設定完成" loading="lazy"><div class="guide-cap">4. 確認 eSIM 設定完成</div></div>
-        </div>
-        <div class="guide-sec">② 備用掃碼安裝（步驟 5–6）</div>
-        <div class="guide-grid">
-          <div class="guide-card" data-zoom="esim-guide-05.jpg?v=2"><img src="esim-guide-05.jpg?v=2" alt="備用 1-2：加入 eSIM 使用行動條碼" loading="lazy"><div class="guide-cap">5. 行動服務→加入 eSIM</div></div>
-          <div class="guide-card" data-zoom="esim-guide-06.jpg?v=2"><img src="esim-guide-06.jpg?v=2" alt="備用 3-4：掃描 QR Code" loading="lazy"><div class="guide-cap">6. 掃描 QR 選只限數據</div></div>
-        </div>
-        <div class="guide-sec">③ 抵達日本後開啟上網（步驟 7–10）</div>
-        <div class="guide-grid">
-          <div class="guide-card" data-zoom="esim-guide-07.jpg?v=2"><img src="esim-guide-07.jpg?v=2" alt="啟用 1：設定→行動服務" loading="lazy"><div class="guide-cap">7. 落地進「行動服務」</div></div>
-          <div class="guide-card" data-zoom="esim-guide-08.jpg?v=2"><img src="esim-guide-08.jpg?v=2" alt="啟用 1-2：切換旅遊 eSIM" loading="lazy"><div class="guide-cap">8. 切換日本 eSIM 門號</div></div>
-          <div class="guide-card" data-zoom="esim-guide-09.jpg?v=2"><img src="esim-guide-09.jpg?v=2" alt="啟用 2：點選開啟此號碼" loading="lazy"><div class="guide-cap">9. 開啟此號碼</div></div>
-          <div class="guide-card" data-zoom="esim-guide-10.jpg?v=2"><img src="esim-guide-10.jpg?v=2" alt="啟用 3-4：開啟數據漫遊" loading="lazy"><div class="guide-cap">10. 開啟數據漫遊上網</div></div>
-        </div>
-        <div class="guide-sec">④ 注意事項與回國刪除（步驟 11–12）</div>
-        <div class="guide-grid">
-          <div class="guide-card" data-zoom="esim-guide-11.jpg?v=2"><img src="esim-guide-11.jpg?v=2" alt="注意事項與回國切回主要門號" loading="lazy"><div class="guide-cap">11. 注意事項＆切回原門號</div></div>
-          <div class="guide-card" data-zoom="esim-guide-12.jpg?v=2"><img src="esim-guide-12.jpg?v=2" alt="回國刪除使用完畢的 eSIM" loading="lazy"><div class="guide-cap">12. 回國刪除 eSIM</div></div>
-        </div>
-      </div>
-    </details>
   </div>
 
-  <div class="card">
+  <div class="card stay" id="hotelCard">
     <div class="card-head">
-      <h2><span class="sec-ico ok">🎫</span>JR Pass 憑證與私人票券（登入可見）</h2>
-      <button type="button" class="btn sm" id="addPassCode" hidden>＋ 新增票券代號</button>
+      <h2><span class="sec-ico">🛏️</span>里士滿酒店那霸久茂地</h2>
+      <div class="stop-acts">
+        <button class="btn ghost sm" type="button" id="hotelBigCard" title="放大出示給計程車司機看">🗣️ 給司機看</button>
+        <button class="btn ghost sm" type="button" id="editHotel">✏️ 編輯</button>
+      </div>
     </div>
-    <div id="jrPassBox"></div>
-    <div class="toolbar" id="passBar" style="margin:12px 0 0" hidden>
-      <label class="btn ghost sm" style="margin:0;cursor:pointer">＋ 上傳 JR Pass／票券截圖<input type="file" id="passFile" accept="image/*" multiple hidden></label>
-      <span class="muted" id="passMsg" aria-live="polite" style="align-self:center;font-size:.8rem"></span>
+    <div class="hotel-sub">リッチモンドホテル那覇久茂地 · 3 晚 · 2026/7 翻新開幕</div>
+    <div class="kv">
+      <b>入住日期</b><span>2026/12/26（六）</span>
+      <b>退房日期</b><span>2026/12/29（二）</span>
+      <b>Check-in</b><span id="ciView"></span>
+      <b>Check-out</b><span id="coView"></span>
+      <b>付款狀態</b><span><span class="tag ok">已付款</span> ¥39,769（1 間 × 3 晚含稅）<div class="muted" style="font-size:.78rem;margin-top:2px">入住時可能由飯店現場另收城市住宿稅</div></span>
+      <b>訂房備註</b><span id="hnView"></span>
+      <b>飯店地址</b><span>〒900-0015 沖縄県那覇市久茂地2-23-12 <a href="https://www.google.com/maps/search/?api=1&query=%E6%B2%96%E7%B8%84%E7%9C%8C%E9%82%A3%E8%A6%87%E5%B8%82%E4%B9%85%E8%8C%82%E5%9C%B02-23-12" target="_blank" rel="noopener noreferrer" class="tag" style="text-decoration:none;margin-left:4px">📍 地圖導航</a></span>
+      <b>最近車站</b><span>ゆいレール 美栄橋站，步行約 2–3 分</span>
+      <b>機場交通</b><span>那覇空港站搭單軌至美栄橋（約 15 分，320 円）</span>
     </div>
   </div>
 
   <div class="card">
-    <div class="card-head">
-      <h2><span class="sec-ico red">🚄</span>JR 指定席預約 &amp; 關西廣域周遊券</h2>
-      <div style="display:flex;gap:6px;flex-wrap:wrap">
-        <a href="https://www.westjr.co.jp/global/tc/ticket/pass/kansai_wide/" target="_blank" rel="noopener noreferrer" class="btn ghost sm" style="text-decoration:none">🗺️ 廣域路線圖 ↗</a>
-        <button type="button" class="btn sm" id="addJr">＋ 新增車次</button>
+    <h2><span class="sec-ico ok">📌</span>已預訂餐廳</h2>
+    <div class="book-row">
+      <div>
+        <div class="bk-t">焼肉家 かずちゃん 那覇国際通り店</div>
+        <div class="bk-m">2026/12/26（六）19:00 · 2 人</div>
       </div>
+      <span class="tag ok">已訂位</span>
     </div>
-    <p class="muted" style="margin:0 0 12px">集中查閱指定席與特急／新幹線班次；劃位完成後可點「✏️ 編輯」補上車廂與座位號，自動同步至旅伴手機。</p>
-    <div class="jr-list" id="jrList"></div>
-    <details class="fold-box">
-      <summary><span>📋 關西廣域周遊券可搭「在來線特急」＆使用提醒</span><span class="chev">▼</span></summary>
-      <div class="fold-body">
-        <div class="train-chips">
-          <span class="train-chip">KUROSHIO（新大阪–和歌山–白濱–新宮）</span>
-          <span class="train-chip">HASHIDATE（京都–天橋立–豐岡）</span>
-          <span class="train-chip">KINOSAKI（京都–福知山–城崎溫泉）</span>
-          <span class="train-chip">HAMAKAZE（大阪–濱坂–鳥取）</span>
-          <span class="train-chip">THUNDERBIRD（大阪–敦賀）</span>
-          <span class="train-chip">SHIRASAGI（米原–敦賀）</span>
-          <span class="train-chip">SUPER HAKUTO（京都–倉吉）</span>
-          <span class="train-chip">SUPER INABA（岡山–鳥取）</span>
-          <span class="train-chip">YAKUMO（岡山–出雲市）</span>
-          <span class="train-chip">RAKURAKU BIWAKO／HARIMA／YAMATO</span>
-          <span class="train-chip">山陽新幹線（新大阪–岡山）</span>
-          <span class="train-chip">京都丹後鐵道全線・和歌山電鐵（貴志川線）皆適用</span>
-        </div>
-        <ul class="tips" style="margin-top:10px">
-          <li><b>有效天數</b>：JR 關西廣域周遊券為<b>連續 5 日</b>有效，請於綠色窗口兌換時確認啟用起始日。</li>
-          <li><b>不可搭乘區間</b>：「新大阪 ↔ 京都」為東海道新幹線，不適用本票券，請於新大阪轉搭 JR 在來線新快速。</li>
-          <li><b>官方路線圖與適用範圍</b>：<a href="https://www.westjr.co.jp/global/tc/ticket/pass/kansai_wide/" target="_blank" rel="noopener noreferrer">JR 西日本關西廣域周遊券官網 ↗</a></li>
-        </ul>
-        <div class="jr-gal-grid" id="jrGal"></div>
-      </div>
-    </details>
   </div>
 
   <div class="card">
-    <div class="card-head">
-      <h2><span class="sec-ico ok">🛏️</span>8 晚住宿總覽（6 間飯店）</h2>
-      <span class="tag ok">點 ✏️ 可記私人訂單編號</span>
-    </div>
-    <p class="muted" style="margin:-4px 0 12px">飯店地址已附一鍵 Google 地圖導航；私人訂單編號、房型或 eSIM 代碼請登入共編後按「✏️ 編輯」存入私人雲端。</p>
-    <div class="hotel-grid" id="hotelList"></div>
-  </div>
-
-  <div class="card">
-    <h2><span class="sec-ico">✈️</span>日本出入境流程速查</h2>
-    <details class="fold-box" style="margin-top:4px">
-      <summary><span>🛬 一、入境日本 4 步驟（全程使用 VJW QR Code）</span><span class="chev">▼</span></summary>
-      <div class="fold-body">
-        <ol class="tips">
-          <li><b>檢疫</b>：直接走過紅外線體溫感測通道，免出示文件。</li>
-          <li><b>入境審查</b>：走外國人通道（或共同自助通關機），<b>每人各自</b>刷自己的護照與自己的 VJW QR Code。</li>
-          <li><b>領取托運行李</b>：依螢幕確認航班轉盤編號取件。</li>
-          <li><b>海關申報</b>：走綠色無申報／電子申報終端機掃 QR 與護照、人臉辨識通關（同行家人可由一人代表申報）。</li>
-        </ol>
-      </div>
-    </details>
-    <details class="fold-box">
-      <summary><span>🛫 二、出境日本 4 步驟（免開 QR Code，只刷護照）</span><span class="chev">▼</span></summary>
-      <div class="fold-body">
-        <ol class="tips">
-          <li><b>櫃檯報到托運</b>：免稅液體／化妝品／酒類超過 100ml 須托運；務必現場確認行李通過 X 光機再離開。</li>
-          <li><b>隨身安檢</b>：行動電源與鋰電池務必隨身攜帶；僅需登機證與護照。</li>
-          <li><b>海關確認</b>：一般旅客直接通過（超額現金或高價免稅品依規定主動申報）。</li>
-          <li><b>出境審查</b>：持台灣晶片護照直接走「人臉辨識自動通關閘門」，完全不需開 VJW。</li>
-        </ol>
-      </div>
-    </details>
-  </div>
-
-  <div class="card">
-    <h2><span class="sec-ico warn">⚠️</span>行前重點提醒</h2>
+    <h2><span class="sec-ico warn">⚠️</span>沖繩 4 日專屬行前提醒</h2>
     <ul class="tips">
-      <li><b>有馬溫泉太閤之湯 ¥2,700 數位套票</b>：切勿提前誤按「開始使用」，務必於 <b>01/25（一）早上三宮進站前</b>再啟用；平日無須補差價或入湯稅。</li>
-      <li><b>D7 琵琶湖轉乘</b>：長濱 → 近江塩津僅 <b>3 分鐘</b>轉乘，請提前至車門等候；雄琴溫泉回程免費接駁車請對齊 18:27 JR 班次。</li>
-      <li><b>1 月關西冬季保暖</b>：天橋立、伊根與琵琶湖沿岸海風強且可能降雪，建議洋蔥式穿搭、防風外套、圍巾手套與防滑好走鞋。</li>
-      <li><b>私人資料安全</b>：機票訂位代號、飯店確認號、eSIM 啟用碼與 VJW 截圖均不放公開頁面，登入白名單後才同步存取。</li>
+      <li><b>✈️ 樂桃航班與行李</b>：去程 MM922 建議 <b>07:30 前</b>到桃園 T1（起飛前 50 分關櫃）；回程 MM925 <b>11:00 前</b>到那霸機場。手提行李上限 <b>7kg</b>（含免稅品），行動電源務必隨身不可托運。</li>
+      <li><b>🚌 不自駕公車與付款</b>：沖繩路線公車<b>不能用 Suica</b>！請備足日圓現金（千元鈔＋零錢）與感應式信用卡；<b>D2 06:30</b> 就要出門走去泊高橋搭 06:46 やんばる急行巴士，建議前一晚先買好早餐。</li>
+      <li><b>📱 先裝叫車 App 與重查年末班次</b>：<b>D3 玉泉洞 → 玉家豐崎店</b>需搭計程車，出發前先裝好 <b>Uber / GO</b> 並綁卡；D3 去玉泉洞（54／83 號）與 19:00 iias 回飯店（55／56／98／TK02）及 D2 美國村末班車，請於出發前 1–2 天用 Yahoo!乗換案内重查年末班次。</li>
+      <li><b>💵 景點現金與預約重點</b>：<b>D1 19:00 焼肉家 かずちゃん</b>已訂位 2 人（18:45 出發）；<b>D2 部瀨名海中公園</b>套票 ¥2,100 <b>只收日圓現金</b>，當天早上先查官網確認玻璃船是否因風浪停駛（冬季末班 17:00）。</li>
+      <li><b>🛍️ 購物、免稅與寄物</b>：長腿 Kitty 在國際通 SHISAR-KAN 與文化屋雜貨店；D3 ASHIBINAA 1F 有置物櫃（¥200–500）；免稅新制為先付含稅、出境退稅，<b>同一張收據只要拆封吃掉一件就整張不能退</b>。</li>
+      <li><b>🧥 12 月冬季穿搭與離線預載</b>：12 月沖繩海風大不適合下水（海邊以散步看夕陽為主），帶防風薄外套與好走的鞋；出發前連 Wi-Fi 到「共編」點<b>一鍵全離線預載</b>，下飛機沒網路也能秒開 VJW QR 碼。</li>
     </ul>
   </div>
 </section>
@@ -1290,11 +1339,14 @@ html[data-theme="dark"] .sum .box.hi{background:linear-gradient(145deg,rgba(138,
   </details>
 
   <div class="card">
-    <h2><span class="sec-ico">💸</span>新增花費</h2>
+    <div class="card-head">
+      <h2><span class="sec-ico">💸</span>新增花費</h2>
+      <button class="btn ghost sm" type="button" id="editPeopleBtn">✏️ 編輯付款人</button>
+    </div>
     <form class="row" id="expForm">
-      <div><label for="eDate">日期</label><select id="eDate"><option>01/21</option><option>01/22</option><option>01/23</option><option>01/24</option><option>01/25</option><option>01/26</option><option>01/27</option><option>01/28</option><option>01/29</option><option>行前</option></select></div>
-      <div><label for="eItem">項目</label><input id="eItem" required maxlength="60" placeholder="例：有鄰庵和牛丼"></div>
-      <div><label for="eCat">分類</label><select id="eCat"><option>餐飲</option><option>交通</option><option>住宿</option><option>溫泉／門票</option><option>伴手禮</option><option>購物</option><option value="__custom">自行輸入…</option></select></div>
+      <div><label for="eDate">日期</label><select id="eDate"><option>12/26</option><option>12/27</option><option>12/28</option><option>12/29</option><option>行前</option></select></div>
+      <div><label for="eItem">項目</label><input id="eItem" required maxlength="60" placeholder="例：美麗海門票"></div>
+      <div><label for="eCat">分類</label><select id="eCat"><option>餐飲</option><option>交通</option><option>住宿</option><option>門票</option><option>伴手禮</option><option>購物</option><option value="__custom">自行輸入…</option></select></div>
       <div id="eCatCustomWrap" hidden><label for="eCatCustom">自訂分類</label><input id="eCatCustom" maxlength="20"></div>
       <div>
         <label>幣別（一鍵切換）</label>
@@ -1313,10 +1365,7 @@ html[data-theme="dark"] .sum .box.hi{background:linear-gradient(145deg,rgba(138,
   </div>
 
   <div class="card">
-    <div class="card-head">
-      <h2><span class="sec-ico ok">📊</span>花費統計與分攤</h2>
-      <button type="button" class="btn ghost sm" id="editPeopleBtn">✏️ 編輯付款人名單</button>
-    </div>
+    <h2><span class="sec-ico ok">📊</span>花費統計與分攤</h2>
     <div class="rate-bar">
       <span>匯率設定：1 JPY =</span>
       <input id="rate" aria-label="匯率" type="number" step="0.0001" min="0" placeholder="0.215">
@@ -1349,14 +1398,14 @@ html[data-theme="dark"] .sum .box.hi{background:linear-gradient(145deg,rgba(138,
 
   <div id="packPane">
     <div class="card">
-      <h2><span class="sec-ico">🧳</span>冬季關西行李清單</h2>
+      <h2><span class="sec-ico">🧳</span>行李清單</h2>
       <div class="progress-wrap">
         <div class="progress"><div id="packBar"></div></div>
         <span class="muted" id="packStat" aria-live="polite" style="white-space:nowrap;font-weight:700"></span>
       </div>
       <form class="row" id="packForm">
-        <div><label for="pName">物品名稱</label><input id="pName" required maxlength="60" placeholder="例：暖暖包"></div>
-        <div><label for="pCat">分類</label><select id="pCat"><option>證件票券</option><option>電子產品</option><option>冬季衣物</option><option>溫泉保養</option><option>藥品</option><option>其他</option></select></div>
+        <div><label for="pName">物品名稱</label><input id="pName" required maxlength="60" placeholder="例：太陽眼鏡"></div>
+        <div><label for="pCat">分類</label><select id="pCat"><option>證件文件</option><option>電子產品</option><option>衣物</option><option>盥洗保養</option><option>藥品</option><option>其他</option></select></div>
         <div><button class="btn" type="submit" style="width:100%">＋ 加入清單</button></div>
       </form>
     </div>
@@ -1365,17 +1414,17 @@ html[data-theme="dark"] .sum .box.hi{background:linear-gradient(145deg,rgba(138,
 
   <div id="shopPane" hidden>
     <div class="card">
-      <h2><span class="sec-ico red">🛍️</span>伴手禮／藥妝採買清單</h2>
+      <h2><span class="sec-ico">🛍️</span>伴手禮／藥妝採買清單</h2>
       <div class="progress-wrap">
         <div class="progress"><div id="shopBar"></div></div>
         <span class="muted" id="shopStat" aria-live="polite" style="white-space:nowrap;font-weight:700"></span>
       </div>
       <form class="row" id="shopForm">
-        <div><label for="shName">商品名稱</label><input id="shName" required maxlength="60" placeholder="例：合利他命 EX、年輪蛋糕"></div>
-        <div><label for="shFor">對象／地點（選填）</label><input id="shFor" maxlength="30" placeholder="例：爸媽、La Collina"></div>
+        <div><label for="shName">商品名稱</label><input id="shName" required maxlength="60" placeholder="例：御菓子御殿紅芋塔、合利他命"></div>
+        <div><label for="shFor">對象／地點（選填）</label><input id="shFor" maxlength="30" placeholder="例：家人、國際通藥妝"></div>
         <div><label for="shCur">幣別</label><select id="shCur"><option value="JPY">💴 日幣 JPY</option><option value="TWD">💵 台幣 TWD</option></select></div>
-        <div><label for="shAmt">預估金額（選填）</label><input id="shAmt" type="number" min="0" step="any" inputmode="decimal" placeholder="例：3980"></div>
-        <div><label for="shNote">備註（規格／數量）</label><input id="shNote" maxlength="120" placeholder="例：270 錠 × 2 瓶"></div>
+        <div><label for="shAmt">預估金額（選填）</label><input id="shAmt" type="number" min="0" step="any" inputmode="decimal" placeholder="例：2500"></div>
+        <div><label for="shNote">備註（規格／數量）</label><input id="shNote" maxlength="120" placeholder="例：10 入 × 2 盒"></div>
         <div>
           <label>參考圖片（選填）</label>
           <label class="btn ghost sm" style="width:100%;margin:0;cursor:pointer;min-height:44px">📷 選擇參考照片<input type="file" id="shImgFile" accept="image/*" hidden></label>
@@ -1393,8 +1442,8 @@ html[data-theme="dark"] .sum .box.hi{background:linear-gradient(145deg,rgba(138,
     <h2><span class="sec-ico">🤝</span>和旅伴一起編輯</h2>
     <div class="sync" id="syncState"></div>
 
-    <h3>🔒 雲端共編（關西專屬白名單登入）</h3>
-    <p class="muted" style="margin:0 0 10px">本旅程獨立鎖定關西專屬授權帳號（資料區隔碼 <code>kansai2027</code>），與其他旅程資料完全隔離，登入後約每 8 秒自動同步。</p>
+    <h3>🔒 雲端共編（限白名單帳號登入）</h3>
+    <p class="muted" style="margin:0 0 10px">資料庫已鎖定僅允許授權帳號讀寫，登入後手機與旅伴約每 8 秒自動同步文字與圖片。</p>
     <form class="row" id="syncForm">
       <div><label for="authEmail">帳號 Email</label><input id="authEmail" type="email" autocomplete="username" placeholder="輸入 Firebase 授權 Email" required></div>
       <div><label for="authPass">密碼</label><input id="authPass" type="password" autocomplete="current-password" placeholder="輸入密碼" required></div>
@@ -1427,7 +1476,7 @@ html[data-theme="dark"] .sum .box.hi{background:linear-gradient(145deg,rgba(138,
 
   <div class="card" id="offlineCard">
     <h2><span class="sec-ico ok">✈️</span>出發前全離線預載（免網路也能秒開）</h2>
-    <p class="muted" style="margin:0 0 10px">出發前連家裡或機場 Wi-Fi 按一下，將全部行程照片、eSIM 圖文教學與雲端 QR 碼一次下載到本機快取。</p>
+    <p class="muted" style="margin:0 0 10px">出發前連家裡或機場 Wi-Fi 按一下，將手冊主程式、行程圖片與雲端 QR 碼一次存到本機快取。</p>
     <div class="progress-wrap">
       <div class="progress"><div id="offlineBar"></div></div>
       <span class="muted" id="offlinePct" style="white-space:nowrap;font-weight:700">0%</span>
@@ -1441,7 +1490,7 @@ html[data-theme="dark"] .sum .box.hi{background:linear-gradient(145deg,rgba(138,
 
   <div class="card">
     <h2><span class="sec-ico warn">💾</span>備份與還原</h2>
-    <p class="muted" style="margin:0 0 10px">匯出檔包含所有行程、JR 指定席、住宿備註、連結、記帳與行李清單（不含本機上傳的照片檔），可隨時透過「匯入資料」還原。</p>
+    <p class="muted" style="margin:0 0 10px">匯出檔包含所有行程、連結、住宿備註、記帳與行李清單（不含本機上傳的照片檔），可隨時透過「匯入資料」還原。</p>
     <div class="toolbar" style="margin:4px 0 0">
       <button class="btn" type="button" id="printPdfBtn">🖨️ 匯出 PDF 行程表</button>
       <button class="btn ghost" type="button" id="exportBtn">匯出 JSON 備份</button>
@@ -1455,118 +1504,89 @@ html[data-theme="dark"] .sum .box.hi{background:linear-gradient(145deg,rgba(138,
     <h2><span class="sec-ico">📖</span>使用教學與功能總覽</h2>
     <h3>1. 每日行程、智慧定位與天氣連動</h3>
     <ul class="tips">
-      <li><b>📍 今天／下一站自動定位</b>：旅遊期間開啟手冊會自動切換到當天並捲動至正在進行的行程（保留紅＝移動／藍＝景點圓點色，外圍亮綠光暈），顯示 <b>🟢 進行中剩餘時間</b> 與下一站 <b>⏳ 還有多久</b> 倒數；任何分頁點頂部右上角「<b>📍 跳到現在</b>」皆可秒回當下行程。</li>
+      <li><b>📍 今天／下一站自動定位</b>：旅遊期間開啟手冊會自動切換到當天並捲動至正在進行的行程（保留橘＝移動／藍＝景點圓點色，外圍亮綠光暈），顯示 <b>🟢 進行中剩餘時間</b> 與下一站 <b>⏳ 還有多久</b> 倒數；任何分頁點頂部右上角「<b>📍 跳到現在</b>」皆可秒回當下行程。</li>
       <li><b>🌤️ 當地天氣與雨天備案</b>：每日摘要卡右上角顯示該天城市的氣溫與降雨機率（離線保留最後快取）；降雨機率 ≥ 50% 時自動出現「☔ 點我看雨天備案」按鈕。</li>
-      <li><b>✏️ 編輯、搬家與備案</b>：每站右上角按「✏️ 編輯」可修改、刪除（<b>誤刪有 5 秒「↩ 復原」按鈕</b>）或直接切換「<b>所屬日期</b>」一鍵搬家到別天（時間皆為純 24 小時制，輸入 <code>1430</code> 自動轉 <code>14:30</code>）。勾選「☂️ 設為備案」可收進當日折疊區並隨時「⬆️ 轉主行程」。</li>
-      <li><b>🗣️ 全螢幕大字卡（給司機／店員看）</b>：每間飯店附「🗣️ 給司機看」、每站行程附「🗣️」按鈕，點一下全螢幕白底超大黑字顯示（附一鍵複製），問路、搭計程車免縮放。</li>
-      <li><b>🔍 全手冊一鍵搜尋</b>：點頂部右上角「🔍 搜尋」可一次搜尋全部 9 天行程、備案、飯店與 JR 指定席並直接跳轉定位。</li>
+      <li><b>✏️ 編輯、搬家與備案</b>：每站右上角按「✏️ 編輯」可修改、刪除（<b>誤刪有 5 秒「↩ 復原」按鈕</b>）或直接切換「<b>所屬日期</b>」一鍵搬家到別天（時間採純 24 小時制，輸入 <code>1430</code> 自動轉 <code>14:30</code>）。勾選「☂️ 設為備案」可收進當日折疊區並隨時「⬆️ 轉主行程」。</li>
+      <li><b>🗣️ 全螢幕大字卡（給司機／店員看）</b>：飯店卡附「🗣️ 給司機看」、每站行程附「🗣️」按鈕，點一下全螢幕白底超大黑字顯示（附一鍵複製），搭計程車或問路免縮放。</li>
+      <li><b>🔍 全手冊一鍵搜尋</b>：點頂部右上角「🔍 搜尋」可一次搜尋全部 4 天行程、備案與住宿並直接跳轉定位。</li>
     </ul>
     <h3>2. 圖片檢視、拖曳排序與私人票券</h3>
     <ul class="tips">
-      <li><b>🔍 圖片 500% 縮放與下載</b>：點任何行程圖、教學圖或 QR 碼皆支援最高 500% 雙指縮放／滾輪／雙擊放大、拖曳平移、左右滑／方向鍵換張、點空白處關閉，工具列附「<b>⬇ 下載</b>」可存進手機相簿。</li>
-      <li><b>✋ 直接拖曳調整順序</b>：編輯行程圖庫與 VJW／eSIM／票券截圖皆支援電腦滑鼠與手機直接拖曳排序。</li>
-      <li><b>🔒 VJW、eSIM 與 JR 票券</b>：三者分開獨立上鎖管理，未登入時隱藏，登入關西白名單後可存啟用碼（一鍵複製）並上傳 QR 截圖；eSIM 內附 12 張滿解析度圖文步驟教學。</li>
+      <li><b>🔍 圖片 500% 縮放與下載</b>：點任何圖片或 QR 碼皆支援最高 500% 雙指縮放／滾輪／雙擊放大、拖曳平移、左右滑／方向鍵換張、點空白處關閉，工具列附「<b>⬇ 下載</b>」可存進手機相簿。</li>
+      <li><b>✋ 直接拖曳調整順序</b>：編輯行程圖庫與 VJW／eSIM 截圖卡片皆支援電腦滑鼠與手機直接拖曳排序。</li>
+      <li><b>🔒 VJW 與 eSIM 獨立上鎖</b>：未登入時鎖住隱藏；登入授權帳號後可存入 eSIM 啟用碼（一鍵複製）並上傳 VJW／eSIM QR 截圖同步至私人雲端。</li>
     </ul>
     <h3>3. 記帳、免稅計算機與自動結算</h3>
     <ul class="tips">
       <li><b>🧮 逛街免稅／匯率小計算機</b>：記帳頁頂部展開輸入日幣，可切換「含稅原價／免稅 ÷1.1」看台幣，一鍵「➕ 帶入下方記帳」。</li>
-      <li><b>💴／💵 幣別切換與付款人</b>：記帳可一鍵切換日幣／台幣並即時換算；可點「✏️ 編輯付款人名單」或直接「自行輸入…」。</li>
+      <li><b>💴／💵 幣別切換與付款人</b>：記帳可一鍵切換日幣／台幣並即時換算；點「✏️ 編輯付款人」修改名稱會同步更新既有明細，也可直接「自行輸入…」。</li>
       <li><b>🤝 自動結算與匯出 CSV</b>：自動算出誰該轉帳給誰多少錢（可標記「✓ 已結清」）；明細區提供分類篩選與「<b>📥 匯出 CSV</b>」（Excel 直接開啟不亂碼）。</li>
       <li><b>🛍️ 伴手禮／採買清單</b>：在「行李」頁可切換到「🛍️ 伴手禮／採買清單」，可附參考照片與預估金額，買到後點「<b>💸 轉記帳</b>」直接帶入記帳免重打。</li>
     </ul>
     <h3>4. 安裝手機 APP、PDF 匯出與離線預載</h3>
     <ul class="tips">
       <li><b>安裝主畫面與自動更新</b>：iPhone 用 Safari →「分享」→「加入主畫面」；Android 用 Chrome →「⋮」→「安裝應用程式」。有新版本時頂部會自動跳出「<b>✨ 有新版本，點此立即更新</b>」提示條。</li>
-      <li><b>🖨️ 匯出精美 PDF 行程表</b>：在「共編 → 備份與還原」點「<b>🖨️ 匯出 PDF 行程表</b>」，可一鍵存成完整 9 天行程＋住宿＋JR 指定席的乾淨 PDF 備份或列印紙本。</li>
-      <li><b>✈️ 一鍵全離線預載</b>：出發前連家裡或機場 Wi-Fi，到「共編」頁按「<b>📥 一鍵預載全部照片與資料</b>」跑到 100%，下飛機沒網路也能秒開全部照片、eSIM 教學與 VJW QR；回國後可按「<b>🗑️ 清除快取</b>」一鍵釋放空間（不影響行程與雲端資料）。</li>
-      <li><b>☁️ 雲端共編與隱私</b>：資料獨立存於 <code>kansai2027</code>（白名單保護，與沖繩完全隔離），頂部顯示「已同步／同步中／離線暫存」，離線修改恢復網路後自動補傳。</li>
+      <li><b>🖨️ 匯出精美 PDF 行程表</b>：在「共編 → 備份與還原」點「<b>🖨️ 匯出 PDF 行程表</b>」，可一鍵存成完整 4 天行程＋住宿的乾淨 PDF 備份或列印紙本。</li>
+      <li><b>✈️ 一鍵全離線預載</b>：出發前連家裡或機場 Wi-Fi，到「共編」頁按「<b>📥 一鍵預載全部照片與資料</b>」跑到 100%，下飛機沒網路也能秒開行程、圖片與 VJW QR；回國後可按「<b>🗑️ 清除快取</b>」一鍵釋放空間（不影響行程與雲端資料）。</li>
+      <li><b>☁️ 雲端共編與隱私</b>：本手冊綁定私有 Firebase 白名單，頂部顯示「已同步／同步中／離線暫存」，離線修改恢復網路後自動補傳。</li>
     </ul>
   </div>
 </section>
 </main>
 
-<!-- 行程編輯視窗 -->
 <dialog id="stopDlg"><form method="dialog" id="stopForm">
 <h2 id="stopDlgTitle">編輯行程</h2>
 <div class="two">
   <div><label for="sStart">開始時間（24h）</label><input id="sStart" class="time-in" type="text" inputmode="numeric" maxlength="5" placeholder="例：08:30" required></div>
   <div><label for="sEnd">結束時間（24h，可空白）</label><input id="sEnd" class="time-in" type="text" inputmode="numeric" maxlength="5" placeholder="例：14:30"></div>
 </div>
-<div><label for="sTitle">行程／景點</label><input id="sTitle" required maxlength="100"></div>
+<div><label for="sTitle">行程／景點</label><input id="sTitle" required maxlength="80"></div>
 <div><label for="sDay">所屬日期（可直接換天搬家）</label><select id="sDay"></select></div>
-<div class="two">
-  <div><label for="sMode">交通方式／類型</label><select id="sMode"><option>步行</option><option>JR特急</option><option>新幹線</option><option>JR電車</option><option>私鐵／地鐵</option><option>丹鐵</option><option>和歌山電鐵</option><option>觀光船／纜車</option><option>巴士</option><option>計程車</option><option>飛機</option><option>溫泉</option><option>參觀</option><option>用餐</option><option>購物</option><option value="__custom">自行輸入…</option></select></div>
-  <div><label for="sDur">預計停留／所需時間</label><input id="sDur" maxlength="24" placeholder="例：1.5 小時"></div>
-</div>
-<div id="sModeCustomWrap" hidden><label for="sModeCustom">自訂類型</label><input id="sModeCustom" maxlength="20"></div>
-<div><label for="sDetail">班次／細節</label><textarea id="sDetail" maxlength="600"></textarea></div>
-<div><label for="sNote">備註／提醒</label><textarea id="sNote" maxlength="500"></textarea></div>
+<div class="two"><div><label for="sMode">交通方式／類型</label><select id="sMode"><option>步行</option><option>巴士</option><option>步行＋巴士</option><option>單軌</option><option>單軌＋巴士</option><option>計程車</option><option>飛機</option><option>參觀</option><option>用餐</option><option>購物</option><option value="__custom">自行輸入…</option></select></div>
+<div><label for="sDur">預計停留／所需時間</label><input id="sDur" maxlength="20" placeholder="例：1.5 小時"></div></div>
+<div id="sModeCustomWrap" hidden><label for="sModeCustom">自訂交通方式</label><input id="sModeCustom" maxlength="20"></div>
+<div><label for="sDetail">班次／細節</label><textarea id="sDetail" maxlength="400"></textarea></div>
+<div><label for="sNote">備註／備案</label><textarea id="sNote" maxlength="400"></textarea></div>
 <div class="attach"><h3>🔗 連結（自動產生預覽）</h3>
 <div class="inline"><input id="sLinkUrl" type="url" inputmode="url" placeholder="貼上網址"><button class="btn sm" type="button" id="sLinkAdd">加入</button></div>
 <div class="muted" id="sLinkMsg" aria-live="polite"></div><div id="sLinks"></div></div>
 <div class="attach"><h3>🖼️ 圖片</h3>
-<label class="btn ghost sm" style="display:inline-flex;margin:0">選圖片<input type="file" id="sImgFile" accept="image/*" multiple hidden></label>
+<label class="btn ghost sm" style="display:inline-flex;margin:0">選圖片<input id="sImgFile" type="file" accept="image/*" multiple hidden></label>
 <div class="inline" style="margin-top:8px"><input id="sImgUrl" type="url" inputmode="url" placeholder="或貼上圖片網址"><button class="btn sm ghost" type="button" id="sImgUrlAdd">加入</button></div>
 <div class="muted" id="sImgMsg" aria-live="polite"></div><div class="thumbs" id="sImgs"></div></div>
-<label class="chk"><input type="checkbox" id="sMove"> 這是移動段（時間軸以鳥居朱紅色顯示）</label>
+<label class="chk"><input type="checkbox" id="sMove"> 這是移動段（時間軸以珊瑚橘色顯示）</label>
 <label class="chk"><input type="checkbox" id="sBackup"> ☂️ 設為備案（收錄於當日備案區，不干擾主時間軸）</label>
 <div class="msg" id="stopMsg" aria-live="polite"></div>
 <div class="toolbar" style="margin:4px 0 0"><button class="btn" type="submit" style="flex:1">儲存</button><button class="btn danger" type="button" id="stopDel" hidden>刪除</button><button class="btn ghost" type="button" id="stopCancel">取消</button></div>
 </form></dialog>
 
-<!-- JR 指定席編輯視窗 -->
-<dialog id="jrDlg"><form method="dialog" id="jrForm">
-<h2 id="jrDlgTitle">編輯 JR 指定席</h2>
-<div class="two">
-  <div><label for="jDate">乘車日期</label><select id="jDate"><option value="2027/01/21|D1">01/21（D1 四）</option><option value="2027/01/22|D2">01/22（D2 五）</option><option value="2027/01/23|D3">01/23（D3 六）</option><option value="2027/01/24|D4">01/24（D4 日）</option><option value="2027/01/25|D5">01/25（D5 一）</option><option value="2027/01/26|D6">01/26（D6 二）</option><option value="2027/01/27|D7">01/27（D7 三）</option><option value="2027/01/28|D8">01/28（D8 四）</option><option value="2027/01/29|D9">01/29（D9 五）</option></select></div>
-  <div><label for="jCost">花費</label><input id="jCost" maxlength="30" placeholder="例：¥0（JR Pass）"></div>
-</div>
-<div class="two">
-  <div><label for="jStart">發車時間（24h）</label><input id="jStart" class="time-in" type="text" inputmode="numeric" maxlength="5" placeholder="例：11:50" required></div>
-  <div><label for="jEnd">抵達時間（24h）</label><input id="jEnd" class="time-in" type="text" inputmode="numeric" maxlength="5" placeholder="例：12:08"></div>
-</div>
-<div><label for="jRoute">起訖地點</label><input id="jRoute" required maxlength="80" placeholder="例：JR 和歌山 → JR 日根野"></div>
-<div><label for="jTrain">車次名稱</label><input id="jTrain" required maxlength="80" placeholder="例：JR特急 くろしお 16号"></div>
-<div><label for="jSeat">座位／車廂狀態</label><input id="jSeat" maxlength="60" placeholder="例：3號車 5A・5B 或 指定席（待劃位）"></div>
-<div><label for="jNote">備註</label><input id="jNote" maxlength="200" placeholder="例：轉乘提醒或月台編號"></div>
-<div class="msg" id="jrMsg" aria-live="polite"></div>
-<div class="toolbar" style="margin:4px 0 0"><button class="btn" type="submit" style="flex:1">儲存</button><button class="btn danger" type="button" id="jrDel" hidden>刪除</button><button class="btn ghost" type="button" id="jrCancel">取消</button></div>
-</form></dialog>
-
-<!-- 當日主題／住宿視窗 -->
 <dialog id="dayDlg"><form method="dialog" id="dayForm"><h2>修改當日資訊</h2>
 <div><label for="dTheme">當日主題</label><input id="dTheme" maxlength="80"></div>
 <div><label for="dStay">當晚住宿</label><input id="dStay" maxlength="80"></div>
 <div class="toolbar" style="margin:4px 0 0"><button class="btn" type="submit" style="flex:1">儲存</button><button class="btn ghost" type="button" id="dayCancel">取消</button></div></form></dialog>
 
-<!-- eSIM／私人票券編輯視窗 -->
+<dialog id="hotelDlg"><form method="dialog" id="hotelForm"><h2>編輯住宿資訊</h2>
+<div class="two">
+  <div><label for="hCi">Check-in（24h）</label><input id="hCi" class="time-in" type="text" inputmode="numeric" maxlength="5" placeholder="14:00"></div>
+  <div><label for="hCo">Check-out（24h）</label><input id="hCo" class="time-in" type="text" inputmode="numeric" maxlength="5" placeholder="11:00"></div>
+</div>
+<div><label for="hNote">訂房備註</label><input id="hNote" maxlength="200" placeholder="例：訂單編號、房型（僅存私人雲端）"></div>
+<div class="toolbar" style="margin:4px 0 0"><button class="btn" type="submit" style="flex:1">儲存</button><button class="btn ghost" type="button" id="hotelCancel">取消</button></div></form></dialog>
+
+<dialog id="peopleDlg"><form method="dialog" id="peopleDlgForm"><h2>編輯付款人名稱</h2>
+<p class="muted" style="margin:0">修改後會同步更新已記帳明細中的對應名稱與兩人分攤。</p>
+<div><label for="pn1">旅伴 1 名稱</label><input id="pn1" maxlength="20" required></div>
+<div><label for="pn2">旅伴 2 名稱</label><input id="pn2" maxlength="20" required></div>
+<div class="toolbar" style="margin:4px 0 0"><button class="btn" type="submit" style="flex:1">儲存</button><button class="btn ghost" type="button" id="peopleCancel">取消</button></div></form></dialog>
+
 <dialog id="esimDlg"><form method="dialog" id="esimForm">
-<h2 id="esimDlgTitle">新增 eSIM／私人票券代碼</h2>
-<div><label for="esName">名稱</label><input id="esName" required maxlength="60" placeholder="例：旅伴 1 eSIM、JR Pass 憑證號、虎航訂位代號"></div>
-<div><label for="esCode">啟用碼／訂位代號</label><input id="esCode" required maxlength="160" placeholder="例：啟用碼、SM-DP+ 位址或確認編號"></div>
-<div><label for="esNote">備註（選填）</label><textarea id="esNote" maxlength="300" placeholder="例：9 日吃到飽、落地再開漫遊"></textarea></div>
+<h2 id="esimDlgTitle">新增 eSIM 代碼</h2>
+<div><label for="esName">名稱</label><input id="esName" required maxlength="60" placeholder="例：旅伴 1 eSIM、旅伴 2 eSIM"></div>
+<div><label for="esCode">啟用碼／SM-DP+ 位址</label><input id="esCode" required maxlength="160" placeholder="輸入啟用碼或確認編號"></div>
+<div><label for="esNote">備註（選填）</label><textarea id="esNote" maxlength="300" placeholder="例：4 日吃到飽、落地再開漫遊"></textarea></div>
 <div class="msg" id="esimMsg" aria-live="polite"></div>
 <div class="toolbar" style="margin:4px 0 0"><button class="btn" type="submit" style="flex:1">儲存</button><button class="btn danger" type="button" id="esimDel" hidden>刪除</button><button class="btn ghost" type="button" id="esimCancel">取消</button></div>
 </form></dialog>
-
-<!-- 付款人／旅伴名單編輯視窗 -->
-<dialog id="peopleDlg"><form method="dialog" id="peopleDlgForm">
-<h2>編輯付款人／旅伴名單</h2>
-<p class="muted" style="margin:0">修改名稱會同步到「誰付款」選單與分攤計算，也可新增或刪除旅伴。</p>
-<div id="peopleInputs" style="display:grid;gap:8px"></div>
-<div><button type="button" class="btn ghost sm" id="addPersonRow">＋ 新增一位旅伴</button></div>
-<div class="msg" id="peopleDlgMsg" aria-live="polite"></div>
-<div class="toolbar" style="margin:4px 0 0"><button class="btn" type="submit" style="flex:1">儲存名單</button><button class="btn ghost" type="button" id="peopleDlgCancel">取消</button></div>
-</form></dialog>
-
-<!-- 飯店私人備註視窗 -->
-<dialog id="hotelDlg"><form method="dialog" id="hotelForm"><h2 id="hotelDlgTitle">編輯住宿資訊</h2>
-<div class="two">
-  <div><label for="hCi">Check-in（24h）</label><input id="hCi" class="time-in" type="text" inputmode="numeric" maxlength="5" placeholder="15:00"></div>
-  <div><label for="hCo">Check-out（24h）</label><input id="hCo" class="time-in" type="text" inputmode="numeric" maxlength="5" placeholder="10:00"></div>
-</div>
-<div><label for="hNote">私人訂房備註（僅白名單雲端可見）</label><textarea id="hNote" maxlength="300" placeholder="例：訂單編號、房型、是否含餐、入住前寄物提醒"></textarea></div>
-<div class="toolbar" style="margin:4px 0 0"><button class="btn" type="submit" style="flex:1">儲存</button><button class="btn ghost" type="button" id="hotelCancel">取消</button></div></form></dialog>
 
 <dialog id="imgView" aria-label="圖片預覽">
   <div class="iv-bar">
@@ -1589,8 +1609,8 @@ html[data-theme="dark"] .sum .box.hi{background:linear-gradient(145deg,rgba(138,
     <h2>🔍 全手冊快速搜尋</h2>
     <button type="button" class="btn ghost sm" id="searchClose">關閉 ✕</button>
   </div>
-  <input id="qInput" type="search" placeholder="搜尋景點、餐廳、JR車次、飯店或備註（例：燒肉、行李、有馬）" autocomplete="off">
-  <div class="muted" id="searchMeta">輸入關鍵字即時搜尋全部 9 天行程、備案、飯店與 JR 指定席</div>
+  <input id="qInput" type="search" placeholder="搜尋景點、餐廳、巴士或備註（例：燒肉、美麗海、國際通）" autocomplete="off">
+  <div class="muted" id="searchMeta">輸入關鍵字即時搜尋全部 4 天行程、備案與住宿</div>
   <div class="search-list" id="searchList"></div>
 </form></dialog>
 
@@ -1608,40 +1628,54 @@ html[data-theme="dark"] .sum .box.hi{background:linear-gradient(145deg,rgba(138,
   </div>
 </dialog>
 
-<!-- AI 行程健檢視窗（A 模式一鍵複製 + B 模式白名單免費額度直問） -->
-<dialog id="aiDlg" aria-label="AI 行程健檢"><form method="dialog" onsubmit="return false">
+<!-- AI 行程助手視窗（懸浮開啟、可縮小保留對話、支援拍照／傳圖提問與連續追問） -->
+<dialog id="aiDlg" aria-label="AI 旅遊助手"><form method="dialog" onsubmit="return false">
   <div class="card-head" style="margin:0">
-    <h2>🤖 AI 行程防踩雷健檢</h2>
-    <button type="button" class="btn ghost sm" id="aiClose">關閉 ✕</button>
+    <h2>🤖 AI 旅遊助手</h2>
+    <div class="stop-acts">
+      <button type="button" class="btn ghost sm" id="aiResetBtn" title="清除目前對話重新開始">🔄 新對話</button>
+      <button type="button" class="btn ghost sm" id="aiMinBtn" title="縮小暫存，稍後可繼續對話">— 縮小</button>
+    </div>
   </div>
   <div class="cur-seg" id="aiScopeSeg" style="grid-template-columns:repeat(3,1fr)">
     <button type="button" data-scope="stop" id="aiScopeStop" hidden>🎯 這一站</button>
     <button type="button" class="active" data-scope="day">📅 今天</button>
-    <button type="button" data-scope="all">🗺️ 全部天數</button>
+    <button type="button" data-scope="all">🗺️ 全行程</button>
+    <button type="button" data-scope="free">💬 自由問</button>
   </div>
   <div class="ai-target" id="aiTarget" hidden></div>
-  <div>
-    <label for="aiQ">補充問題（選填，空白則做完整防踩雷體檢）</label>
-    <textarea id="aiQ" maxlength="300" placeholder="例：我把下午改去逛街，這樣來得及搭 18:09 回京都特急嗎？"></textarea>
-  </div>
-  <div class="toolbar" style="margin:0">
-    <button type="button" class="btn" id="aiRunBtn" style="flex:1" hidden>✨ APP 內免費 AI 健檢</button>
-    <button type="button" class="btn ghost" id="aiCopyBtn" style="flex:1">📋 一鍵複製問 Gemini／ChatGPT</button>
+  <div id="aiInitWrap" style="display:grid;gap:8px">
+    <div>
+      <label for="aiQ">問題或說明（選填；選「💬 自由問」可直接拍菜單／藥妝提問）</label>
+      <textarea id="aiQ" maxlength="300" placeholder="例：這張菜單推薦點什麼？／如果下雨改去逛街公車怎麼搭？"></textarea>
+    </div>
+    <div class="toolbar" style="margin:0">
+      <label class="btn ghost sm" style="margin:0;cursor:pointer">📷 拍照／附圖<input type="file" id="aiImgFile" accept="image/*" hidden></label>
+      <button type="button" class="btn" id="aiRunBtn" style="flex:1" hidden>✨ APP 內免費 AI</button>
+      <button type="button" class="btn ghost" id="aiCopyBtn" style="flex:1">📋 一鍵複製</button>
+    </div>
+    <div class="ai-img-prev" id="aiImgPrev" hidden></div>
   </div>
   <div class="muted" id="aiHint" style="font-size:.78rem"></div>
   <div class="ai-out" id="aiOut" hidden></div>
-  <div class="inline" id="aiFollowRow" hidden>
-    <input id="aiFollowIn" type="text" maxlength="300" placeholder="繼續追問（例：那改搭幾點的車比較保險？）">
-    <button type="button" class="btn sm" id="aiFollowBtn">追問</button>
+  <div id="aiFollowWrap" style="display:grid;gap:6px" hidden>
+    <div class="ai-img-prev" id="aiFollowImgPrev" hidden></div>
+    <div class="inline">
+      <label class="btn ghost sm" style="margin:0;cursor:pointer;flex:0 0 auto" title="追問附圖">📷<input type="file" id="aiFollowImgFile" accept="image/*" hidden></label>
+      <input id="aiFollowIn" type="text" maxlength="300" placeholder="繼續追問（可附圖片或文字）">
+      <button type="button" class="btn sm" id="aiFollowBtn">追問</button>
+    </div>
   </div>
 </form></dialog>
+
+<button type="button" class="btn ai-fab" id="aiFab" title="開啟 AI 旅遊助手">🤖 AI 助手</button>
 
 <div id="updateBar" hidden><div class="ub-txt"><span id="updateTitle">✨ 偵測到新版本</span><span class="ub-notes" id="updateNotes"></span></div><div class="ub-acts"><button type="button" id="updateReloadBtn">立即更新</button><button type="button" class="ub-later" id="updateLaterBtn" aria-label="稍後">✕</button></div></div>
 <div id="toastBar" role="status" aria-live="polite"><span id="toastMsg"></span><button type="button" id="toastUndo" hidden>↩ 復原</button></div>
 <div id="printSheet" aria-hidden="true"></div>
 
-<footer>資料來源：2027 關西廣域 9 日行程規劃（v38）。私人訂單編號與入境 QR 碼請登入雲端共編後存放。</footer>
-<script src="data.js?v=38"></script>
-<script src="app.js?v=38"></script>
+<footer>資料來源：沖繩四天三夜行程_v4.xlsx（v37，Yahoo!乗換案内）。「待確認」項目請出發前再查。</footer>
+<script src="data.js?v=37"></script>
+<script src="app.js?v=37"></script>
 </body>
 </html>
